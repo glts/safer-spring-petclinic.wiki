@@ -5,6 +5,7 @@ Hands-on tutorial for null-safe programming with the Checker Framework.
 * Tutorial
     * Our mission
     * Set up
+        * requirements: Java 1.8, Maven, Checker Framework (could do it just in IDE, but we want to learn this from the ground up, so pure Maven it is)
         * install checker framework
         * small tweaks to POM, Java version
     * First analysis
