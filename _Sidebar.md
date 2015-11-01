@@ -1,2 +1,3 @@
 *   Tutorial
     *   [[Our mission]]
+    *   [[Setup]]
