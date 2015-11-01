@@ -12,7 +12,8 @@ From this repo.
 
     git clone ...
 
-Now is a good time to check if we're starting out all green. Run the `install` Maven goal to
+Now is a good time to check if we're starting out all green. But before we do this let's make
+a first **[commit `e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)** and upgrade to Java 8 . Run the `install` Maven goal to
 compile, test, and install the web app locally. Then start the web server
 
     mvn install
@@ -46,3 +47,10 @@ Apart from that, it goes without saying that in many professional Java
 environments compiling with a different compiler is not an option. And if
 you're trying to convince your colleagues to get into checking, making it
 optional might actually be a boon.
+
+### Annotations
+
+I like this experiment to be as unintrusive as possible. Instead of the Checker
+Framework's nullness annotations I'm going to use the ones from JSR 305.
+I'm adding the relevant JAR in the dependencies section in **[commit `4f7f00c`](https://github.com/glts/safer-spring-petclinic/commit/4f7f00c1f827be8a460893f5db787d3d6d8a2304)**. (Don't worry about
+the missing `<version>`, Spring fills that in.)
