@@ -52,7 +52,7 @@ optional might actually be a boon.
 
 I like this experiment to be as unintrusive as possible. Instead of the Checker
 Framework's nullness annotations I'm going to use the ones from [JSR 305](https://jcp.org/en/jsr/detail?id=305).
-`@javax.annotation.Nullable` is less powerful than its sibling [`org.checkerframework.checker.nullness.qual.Nullable`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/Nullable.html) though. Only the Checker
+`javax.annotation.Nullable` is less powerful than its sibling [`org.checkerframework.checker.nullness.qual.Nullable`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/Nullable.html) though. Only the Checker
 Framework one supports usage as in `List<@Nullable String>`.
 
 Anyway, I'm adding the relevant JAR in the dependencies section in **[commit `4f7f00c`](https://github.com/glts/safer-spring-petclinic/commit/4f7f00c1f827be8a460893f5db787d3d6d8a2304)**. (Don't worry about
