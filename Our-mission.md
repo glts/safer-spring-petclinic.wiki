@@ -24,7 +24,7 @@ We're going to learn how to use the Checker Framework's Nullness Checker.
 We're going to learn this by integrating it into an existing (sufficiently)
 real-world project.
 
-As a project I picked the Spring Framework's Pet Clinic web app.
+As a project I picked the [Spring Framework](http://spring.io)'s [Pet Clinic](https://github.com/spring-projects/spring-petclinic) web app.
 While perhaps not the most appealing choice, the Pet Clinic does have some characteristics
 that make it a good candidate.
 
