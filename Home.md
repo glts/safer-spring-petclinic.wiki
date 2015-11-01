@@ -26,4 +26,8 @@ Hands-on tutorial for null-safe programming with the Checker Framework.
 
 * Summary
 
+* Further info
+    * Tooling
+    * References
+
 etc.
