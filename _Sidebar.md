@@ -1,2 +1,2 @@
 *   Tutorial
-    *   Our mission
+    *   [[Our mission]]
