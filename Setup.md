@@ -2,7 +2,7 @@
 
 Let's set things up and get started. I'm assuming you have the following ready.
 
-*   Java 1.8
+*   Java 8
 *   Maven
 *   a Unix-like environment -- though give or take some minor adjustments this tutorial should work on Windows, too
 
