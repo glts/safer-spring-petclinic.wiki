@@ -37,13 +37,12 @@ Checker Framework: compilation with checking is going to be separate from
 compilation for production.
 
 The class files produced by the Checker Framework's compiler with annotation
-processing is different from the class files output by the standard compiler.
-Annotation processors already used in a project's build process may interfere with
-the Checker Framework's annotation processors: this is the case with the petclinic,
-which already uses annotation processing in the persistence layer -- I did not
-manage to run the code produced by the Checker Framework compiler.
+processing are different from the class files output by the standard compiler.
+This may not be an issue depending on your situation. With annotation-heavy frameworks
+like Spring and Hibernate there is a possibility of friction -- as it is here:
+I did not manage to run the code produced by the Checker Framework compiler.
 
-Apart from that, it goes without saying that in many professional Java
+Furthermore, it goes without saying that in many professional Java
 environments compiling with a different compiler is not an option. And if
 you're trying to convince your colleagues to get into checking, making it
 optional might actually be a boon.
