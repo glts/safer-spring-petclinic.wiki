@@ -28,11 +28,14 @@ Hit Control-C to stop the web server, and turn the page for [next chapter].
 
 ## Install the Checker Framework
 
-Local installation in `/opt`.
+No, we're going to do this slightly differently. I like our use of the Checker
+Framework in this little project to be as unintrusive as possible.
+
+A plain Maven approach it is.
 
 ## Maven
 
-We're going to do this slightly differently from the suggested installation at
+We're going to do this a bit differently from the suggested installation at
 Checker Framework: compilation with checking is going to be separate from
 compilation for production.
 
@@ -49,10 +52,86 @@ optional might actually be a boon.
 
 ### Annotations
 
-I like this experiment to be as unintrusive as possible. Instead of the Checker
+Instead of the Checker
 Framework's nullness annotations I'm going to use the ones from [JSR 305](https://jcp.org/en/jsr/detail?id=305).
 `javax.annotation.Nullable` is less powerful than its sibling [`org.checkerframework.checker.nullness.qual.Nullable`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/Nullable.html) though. Only the Checker
 Framework one supports usage as in `List<@Nullable String>`.
 
 Anyway, I'm adding the relevant JAR in the dependencies section in **[commit `4f7f00c`](https://github.com/glts/safer-spring-petclinic/commit/4f7f00c1f827be8a460893f5db787d3d6d8a2304)**. (Don't worry about
 the missing `<version>`, Spring fills that in.)
+
+### The checker profile
+
+Now let's create a profile for running the Checker. This is a bit involved,
+but bear with me. It will pay off in the next chapter.
+
+Add a `<profiles>` section at the bottom of the POM (`pom.xml`), right above the final `<url>` tag.
+
+```xml
+<profiles>
+  <profile>
+    <id>checker</id>
+    <build>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.3</version>
+          <configuration>
+            <source>${java.version}</source>
+            <target>${java.version}</target>
+            <annotationProcessors>
+              <annotationProcessor>org.checkerframework.checker.nullness.NullnessChecker</annotationProcessor>
+            </annotationProcessors>
+            <compilerArgs>
+              <arg>-Xbootclasspath/p:${checkerframework.jdk8}</arg>
+              <arg>-Alint</arg>
+            </compilerArgs>
+          </configuration>
+        </plugin>
+      </plugins>
+    </build>
+  </profile>
+</profiles>
+```
+
+This is the `checker` profile. As you can see all this does is hook into the compilation
+process by adding an annotation processor. The `NullnessChecker` is the annotation
+processor that will perform the checking.
+
+We're passing it an additional flag `-Alint` ...
+
+The Checker Framework comes with an *annotated JDK*, and we're putting it on the classpath
+for the annotation processor. The annotated JDK has all method signatures in the JDK, but
+annotated with things like `@Nullable`. The annotated JDK isn't strictly necessary but
+it does help reduce false positives.
+
+If you know Maven, you'll have noticed that some things are still missing.
+
+...
+
+```xml
+<properties>
+  <checkerframework.jdk8>${org.checkerframework:jdk8:jar}</checkerframework.jdk8>
+</properties>
+```
+
+...
+
+```xml
+<dependencies>
+  <dependency>
+    <groupId>org.checkerframework</groupId>
+    <artifactId>checker</artifactId>
+    <version>1.9.7</version>
+  </dependency>
+  <dependency>
+    <groupId>org.checkerframework</groupId>
+    <artifactId>jdk8</artifactId>
+    <version>1.9.7</version>
+    <scope>provided</scope>
+  </dependency>
+</dependencies>
+```
+
+...
