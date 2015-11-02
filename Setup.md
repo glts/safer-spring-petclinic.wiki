@@ -57,6 +57,10 @@ Framework's nullness annotations I'm going to use the ones from [JSR 305](https:
 `javax.annotation.Nullable` is less powerful than its sibling [`org.checkerframework.checker.nullness.qual.Nullable`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/Nullable.html) though. Only the Checker
 Framework one supports usage as in `List<@Nullable String>`.
 
+And of course you might want to try other appetising annotations like `@Regex`.
+Don't forget to add the appropriate dependency in your `<dependencies>` section if you
+decide to go this route.
+
 Anyway, I'm adding the relevant JAR in the dependencies section in **[commit `4f7f00c`](https://github.com/glts/safer-spring-petclinic/commit/4f7f00c1f827be8a460893f5db787d3d6d8a2304)**. (Don't worry about
 the missing `<version>`, Spring fills that in.)
 
@@ -133,5 +137,3 @@ If you know Maven, you'll have noticed that some things are still missing.
   </dependency>
 </dependencies>
 ```
-
-...
