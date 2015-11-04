@@ -112,26 +112,4 @@ that the last name is now not null is necessary.
 
 I have committed all this in **commit HASH** LINK.
 
-All that remains now are a couple of real bugs [how many?]. Flip.
-
-
-NO! bad example, interaction with skipUses
-
-The following bit of code is from the `PetController` LINK.
-
-```java
-@RequestMapping(value = "/pets/new", method = RequestMethod.POST)
-public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult result, ModelMap model) {
-    if (StringUtils.hasLength(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null){
-        result.rejectValue("name", "duplicate", "already exists");
-    }
-    // ...
-}
-```
-
-Here, the error is towards the end of the long line, where `Owner.getPet(String, boolean)` does not accept
-a nullable first argument. But remember that we declared `Pet.getName` to be `@Nullable`.
-This line of code is correct, however: `StringUtils.hasLength(pet.getName())` guards against
-a null name.
-
-In this case we can split the conditional expressions and assert that the name is not null:
+All that remains now are a couple of real bugs, ten to be precise. Flip.
