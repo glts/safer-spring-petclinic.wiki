@@ -1,4 +1,4 @@
-Hands-on tutorial for null-safe programming with the Checker Framework.
+A hands-on, play-along tutorial for null-safe programming with the Checker Framework.
 
 * Intro
 
