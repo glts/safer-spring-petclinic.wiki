@@ -47,7 +47,7 @@ to exclude, you can simply copy and paste it into your POM.
 ```
 
 I've committed this flag in **commit HASH** LINK. I ask you to also ignore the Joda-Time
-library, use of which is responsible for two more errors.
+library, use of which is responsible for two more errors. See the small **commit HASH** LINK.
 
 ...
 
