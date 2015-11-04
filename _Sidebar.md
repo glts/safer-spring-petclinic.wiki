@@ -1,5 +1,7 @@
+Checker Framework tutorial
+
 *   [[Our mission]]
-*   Tutorial
+*   **Tutorial**
     *   [[Setup]]
     *   [[First run]]
     *   [[A bug discovered]]
