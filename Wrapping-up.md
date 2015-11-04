@@ -36,3 +36,13 @@ Not an improvement to be proud of – a better investment of time might
 have been to perform proper argument validation everywhere. (Defocusing for a
 moment it is not hard to see that the entire app isn't particularly robust.)
 We commit this in **commit HASH** LINK and move on. Five to go.
+
+...
+
+## Exercise for the reader: tests
+
+Tests have errors too.
+
+`mvn -Pchecker compile` to compile just the production source.
+
+My commits are here ...
