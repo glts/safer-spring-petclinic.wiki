@@ -37,3 +37,19 @@ is null-tolerant. We would have to check the documentation of this class to make
 the code is correct as it is.
 
 ... talk about skipUses
+
+One complication here is that our project is in the package `org.springframework.samples`,
+which is inside the package for the Spring Framework itself. I've extracted a list of packages
+to exclude, you can simply copy and paste it into your POM.
+
+```xml
+<arg>-AskipUses=org\.springframework\.beans\.|org\.springframework\.core\.|org\.springframework\.dao\.|org\.springframework\.data\.|org\.springframework\.format\.|org\.springframework\.jdbc\.|org\.springframework\.orm\.|org\.springframework\.stereotype\.|org\.springframework\.ui\.|org\.springframework\.util\.|org\.springframework\.validation\.|org\.springframework\.web\.</arg>
+```
+
+I've committed this flag in **commit HASH** LINK. I ask you to also ignore the Joda-Time
+library, use of which is responsible for two more errors.
+
+...
+
+With this configuration-only change we've managed to cut the number of errors
+in half. See for yourself by running `mvn -Pchecker install` and turn the page.
