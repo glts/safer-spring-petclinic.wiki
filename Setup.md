@@ -89,7 +89,6 @@ Add a `<profiles>` section at the bottom of the POM (`pom.xml`), right above the
             </annotationProcessors>
             <compilerArgs>
               <arg>-Xbootclasspath/p:${checkerframework.jdk8}</arg>
-              <arg>-Alint</arg>
             </compilerArgs>
           </configuration>
         </plugin>
@@ -102,8 +101,6 @@ Add a `<profiles>` section at the bottom of the POM (`pom.xml`), right above the
 This is the `checker` profile. As you can see all this does is hook into the compilation
 process by adding an annotation processor. The `NullnessChecker` is the annotation
 processor that will perform the checking.
-
-We're passing it an additional flag `-Alint` ...
 
 The Checker Framework comes with an *annotated JDK*, and we're putting it on the classpath
 for the annotation processor. The annotated JDK has all method signatures in the JDK, but
