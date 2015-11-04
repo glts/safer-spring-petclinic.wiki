@@ -22,10 +22,10 @@ public String toString() {
 }
 ```
 
-The error is
+For example, on the line with the last name the error is
 
 ```
-[argument.type.incompatible] incompatible types in argument.
+[151,49] [argument.type.incompatible] incompatible types in argument.
   found   : @Initialized @Nullable String
   required: @Initialized @NonNull Object
 ```
