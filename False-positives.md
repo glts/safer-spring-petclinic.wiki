@@ -91,7 +91,24 @@ private void loadPetsAndVisits(final Owner owner) {
 }
 ```
 
-another one
+The final error in this batch is in `OwnerController`. Blindingly obvious for
+us but the Checker needs a little help.
+
+```java
+// ...
+if (owner.getLastName() == null) {
+    owner.setLastName("");
+}
+
+Collection<Owner> results = this.clinicService.findOwnerByLastName(owner.getLastName());
+// ...
+```
+
+As before, `owner.getLastname` carries the `@Nullable` annotation, but `findOwnerByLastName` does
+not accept a null argument. It is true that we've just ruled out this case in the
+guard block above, but the checker does not understand the special relationship between the getters
+and setters. Once we're past the `owner.getLastName() == null` guard an assertion
+that the last name is now not null is necessary.
 
 I have committed all this in **commit HASH** LINK.
 
