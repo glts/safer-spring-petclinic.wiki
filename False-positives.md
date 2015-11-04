@@ -23,7 +23,7 @@ public class JpaPetRepositoryImpl implements PetRepository {
         return em.find(Pet.class, id);
     }
 
-    ...
+    // ...
 }
 ```
 
@@ -72,7 +72,7 @@ The error in `JdbcOwnerRepositoryImpl` is quite similar.
 public void loadPetsAndVisits(final Owner owner) {
     Map<String, Object> params = new HashMap<>();
     params.put("id", owner.getId());
-    ...
+    // ...
 }
 ```
 
@@ -87,7 +87,7 @@ private void loadPetsAndVisits(final Owner owner) {
     assert ownerId != null;
     Map<String, Object> params = new HashMap<>();
     params.put("id", ownerId);
-    ...
+    // ...
 }
 ```
 
@@ -108,7 +108,7 @@ public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult res
     if (StringUtils.hasLength(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null){
         result.rejectValue("name", "duplicate", "already exists");
     }
-    ...
+    // ...
 }
 ```
 
