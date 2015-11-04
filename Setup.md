@@ -3,8 +3,11 @@
 Let's set things up and get started. I'm assuming you have the following ready.
 
 *   Java 8
-*   Maven
-*   a Unix-like environment -- though give or take some minor adjustments this tutorial should work on Windows, too
+*   [Maven](https://maven.apache.org)
+*   a text editor or IDE you're comfortable with
+
+I'm running the command-line commands in a Unix-like environment -- give or take
+some minor adjustments this tutorial should also work on Windows.
 
 ## Get the code
 
