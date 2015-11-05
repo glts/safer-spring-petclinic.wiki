@@ -36,7 +36,9 @@ of the code recklessly passes in nullable references to `append`, this `ToString
 is null-tolerant. We would have to check the documentation of this class to make sure
 the code is correct as it is.
 
-... talk about skipUses
+talk about skipUses
+
+Mention -AuseSafeDefaultsForUnannotatedSourceCode as an alternative to skipUses
 
 One complication here is that our project is in the package `org.springframework.samples`,
 which is inside the package for the Spring Framework itself. I've extracted a list of packages
