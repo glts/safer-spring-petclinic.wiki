@@ -18,6 +18,9 @@ The idea then is that nothing is ever `null`. Coincidentally, that is also the a
 On the other hand, everything that may be `null`, is what deserves special marking.
 References that are possibly null need to stand out. There we will need to add the `@Nullable` annotation.
 
+Mention that non-null default is modern practice, but it can be difficult
+to apply modern practice to sloppy, null-everywhere legacy code.
+
 ## The Pet Clinic
 
 We're going to learn how to use the Checker Framework's Nullness Checker.
