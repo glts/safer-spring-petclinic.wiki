@@ -17,9 +17,13 @@ From this repo.
 
 Now is a good time to check if we're starting out all green. But before we do this let's make
 a first **[commit `e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)** and upgrade to Java 8 . Run the `install` Maven goal to
-compile, test, and install the web app locally. Then start the web server
+compile, test, and install the web app locally.
 
     mvn install
+
+The first time this can take quite a bit of time
+since Maven has to download all the dependencies for the project. Then start the web server
+
     mvn tomcat7:run
 
 You should see the 'BUILD SUCCESS' message at some point. Then go to `http://localhost:9966/petclinic/`
