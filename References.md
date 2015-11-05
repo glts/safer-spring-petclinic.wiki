@@ -9,4 +9,5 @@ Notes
 
 * http://wiki.eclipse.org/JDT_Core/Null_Analysis, see 'hints' quote 
 
+* David Hovemeyer, Jaime Spacco, William Pugh. 2005. Evaluating and Tuning a Static Analysis to Find Null Pointer Bugs. http://faculty.ycp.edu/~dhovemey/pubs/paste2005.pdf
 * JSR 305, Annotations for Software Defect Detection, 2006
