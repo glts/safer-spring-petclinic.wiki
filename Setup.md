@@ -1,44 +1,46 @@
 # Setup
 
-Let's set things up and get started. I'm assuming you have the following ready.
+Let’s set things up and get started. I’m assuming you have the following ready.
 
 *   Java 8
 *   [Maven](https://maven.apache.org)
 *   a text editor or IDE you're comfortable with
 
-I'm running the command-line commands in a Unix-like environment – give or take
+I’m running the command-line commands in a Unix-like environment – give or take
 some minor adjustments this tutorial should also work on Windows.
 
 ## Get the code
 
-From this repo.
+Clone this repository, then check out the initial commit. I have tagged it as
+`initial`.
 
-    git clone ...
+```
+git clone https://github.com/glts/safer-spring-petclinic.git
+git checkout initial
+```
 
-Now is a good time to check if we're starting out all green. But before we do this let's make
-a first **[commit `e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)** and upgrade to Java 8 . Run the `install` Maven goal to
-compile, test, and install the web app locally.
+This is our codebase. Now is a good time to check if we're starting out all
+green. Before we do this let's make a first **commit
+[`e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)**
+and upgrade to Java 8.
+
+Run the `install` Maven goal to see if the build is fine. (This compiles the
+production and test source, runs the tests, bundles up the WAR artefact run, and
+installs it in the local Maven repository.)
 
     mvn install
 
-The first time this can take quite a bit of time
-since Maven has to download all the dependencies for the project. Then start the web server
+The first time this can take quite a while because all the project's
+dependencies need to be downloaded. You should see the 'BUILD SUCCESS' message at some point.
+
+Then start the web server:
 
     mvn tomcat7:run
 
-You should see the 'BUILD SUCCESS' message at some point. Then go to `http://localhost:9966/petclinic/`
-and browse around to get familiar with the app.
+Open a browser at `http://localhost:9966/petclinic/`. This is the Pet Clinic.
 
-This is the Pet clinic.
-
-Hit Control-C to stop the web server, and turn the page for [next chapter].
-
-## Install the Checker Framework
-
-No, we're going to do this slightly differently. I like our use of the Checker
-Framework in this little project to be as unintrusive as possible.
-
-A plain Maven approach it is.
+You can browse around a little to get familiar with the app.
+Hit Control-C to stop the web server when you're done.
 
 ## Maven
 
@@ -48,21 +50,24 @@ compilation for production.
 
 The class files produced by the Checker Framework's compiler with annotation
 processing are different from the class files output by the standard compiler.
-This may not be an issue depending on your situation. With annotation-heavy frameworks
-like Spring and Hibernate there is a possibility of friction -- as it is here:
-I did not manage to run the code produced by the Checker Framework compiler.
+This may not be an issue depending on your situation. With annotation-heavy
+frameworks like Spring and Hibernate there is a possibility of friction -- as it
+is here: I did not manage to run the code produced by the Checker Framework
+compiler.
 
-Furthermore, it goes without saying that in many professional Java
-environments compiling with a different compiler is not an option. And if
-you're trying to convince your colleagues to get into checking, making it
-optional might actually be a boon.
+Furthermore, it goes without saying that in many professional Java environments
+compiling with a different compiler is not an option. And if you're trying to
+convince your colleagues to get into checking, making it optional might actually
+be a boon.
 
 ### Annotations
 
-Instead of the Checker
-Framework's nullness annotations I'm going to use the ones from [JSR 305](https://jcp.org/en/jsr/detail?id=305).
-`javax.annotation.Nullable` is less powerful than its sibling [`org.checkerframework.checker.nullness.qual.Nullable`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/Nullable.html) though. Only the Checker
-Framework one supports usage as in `List<@Nullable String>`.
+Instead of the Checker Framework's nullness annotations I'm going to use the
+ones from [JSR 305](https://jcp.org/en/jsr/detail?id=305).
+`javax.annotation.Nullable` is less powerful than its sibling
+[`org.checkerframework.checker.nullness.qual.Nullable`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/Nullable.html)
+though. Only the Checker Framework one supports usage as in `List<@Nullable
+String>`.
 
 And of course you might want to try other appetising annotations like `@Regex`.
 Don't forget to add the appropriate dependency in your `<dependencies>` section if you
@@ -141,3 +146,4 @@ If you know Maven, you'll have noticed that some things are still missing.
   </dependency>
 </dependencies>
 ```
+
