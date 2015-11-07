@@ -6,7 +6,7 @@ Let's set things up and get started. I'm assuming you have the following ready.
 *   [Maven](https://maven.apache.org)
 *   a text editor or IDE you're comfortable with
 
-I'm running the command-line commands in a Unix-like environment -- give or take
+I'm running the command-line commands in a Unix-like environment – give or take
 some minor adjustments this tutorial should also work on Windows.
 
 ## Get the code
