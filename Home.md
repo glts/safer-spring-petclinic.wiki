@@ -42,8 +42,8 @@ references may be null at a given point to make sure the code is correct.
 
 Wouldn't it be nice if this sort of reasoning about what may and may not be null
 at a given place in the code could somehow be expressed in code? And wouldn't it
-be nice to have a machine check the flow of possibly null and definitely
-non-null references for us, and establish whether the code is *correct* with
+be nice to have a machine check the flow of ‘possibly `null`’ and ‘definitely
+not `null`’ references for us, and establish whether the code is *correct* with
 respect to null?
 
 This is where the Checker Framework comes in.
@@ -53,8 +53,8 @@ This is where the Checker Framework comes in.
 The Checker Framework consists of a number of ‘checkers’ that hook into the
 compilation process. Each checker makes a promise to check something at compile
 time that would normally only be detected at run-time. There are checkers for
-nullness, for regexps, for format strings, and so on. For this to work, some
-things need to be made explicit through *annotations*.
+nullness, for regexps, for format strings, and so on. For this to work, we need
+to make some of our assumptions explicit through *annotations*.
 
 The [Regex
 Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#regex-checker),
@@ -68,8 +68,8 @@ expression.
 Provided that you have annotated your `@Regex`es properly, you get a *compile
 time* guarantee that no errors from mistaken use of regexps arise at runtime.
 
-The checker we're going to use is the Nullness Checker, and it promises to
-eliminate any errors like the `NullPointerException` we saw at the beginning.
+The checker we are going to use is the Nullness Checker, and its promise is to
+eliminate all errors like the `NullPointerException` we saw at the beginning.
 
 ## This tutorial
 
