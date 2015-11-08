@@ -75,27 +75,25 @@ private @NonNull List<@Nullable String> list;
 Anyway, I'm adding the relevant JAR in the `<dependencies>` section in the POM
 in my second **commit
 [`4f7f00c`](https://github.com/glts/safer-spring-petclinic/commit/4f7f00c1f827be8a460893f5db787d3d6d8a2304)**.
-(Don't worry about the missing `<version>`, Spring fills in a sensible value.)
 
 ## The `checker` profile
 
 The next step is to integrate the Checker Framework into our build, and activate
 the Nullness Checker.
 
-It's best to keep this stuff separate from the original build, so I am putting
-all Checker Framework stuff in a separate Maven profile.
+I think it's best to keep this stuff separate from the original build, so I am
+putting all Checker Framework stuff in a separate Maven profile.
 
-Keeping the Checker Framework separate is advisable for a number of reasons.
-First, the class files that the compiler produces when an annotation processor
-like the Nullness Checker is attached are different from the class files output
-without annotation processing. This may not be an issue depending on your
-situation – with annotation-heavy frameworks like Spring and Hibernate there is
-a possibility of unwanted interaction. Second, it goes without saying that in
-many professional environments compiling with a different Java compiler is not
-an option.
+Keeping the Checker Framework compilation separate is advisable for a number of
+reasons. First, the class files that the compiler produces when an annotation
+processor like the Nullness Checker is attached are different from the class
+files output without annotation processing. This may not be an issue depending
+on your situation – with annotation-heavy frameworks like Spring and Hibernate
+there is a possibility of unwanted interaction. Second, annotation processing
+slows the build down.
 
-Here is the `checker` profile. ... section at the bottom of the POM (`pom.xml`),
-right above the final `<url>` tag.
+Here is the `checker` profile. Add it at the bottom of the Maven POM, right
+above the final `<url>` tag.
 
 ```xml
 <profiles>
@@ -149,14 +147,18 @@ right above the final `<url>` tag.
 </profiles>
 ```
 
-This is the `checker` profile. As you can see all this does is hook into the
-compilation process by adding an annotation processor. The `NullnessChecker` is
-the annotation processor that will perform the checking.
+All this does is define a new profile `checker`, add two Checker Framework
+dependencies, and activate the `NullnessChecker` annotation processor during
+compilation.
 
-The Checker Framework comes with an *annotated JDK*, and we're putting it on the
-classpath for the annotation processor. The annotated JDK has all method
-signatures in the JDK, but annotated with things like `@Nullable`. The annotated
-JDK isn't strictly necessary but it does help reduce false positives.
+The dependencies are declared with `provided` scope, meaning that they won't be
+bundled in the final WAR artefact. We want to use them during compilation only.
 
-With that set up, the checker is ready. Run `mvn -Pchecker compile` and
-[[turn the page|First-run]].
+The Checker Framework comes with an *annotated JDK 8*, and we're putting it on
+the classpath for the annotation processor. The annotated JDK contains the
+method signatures in the JDK, annotated as appropriate with `@Nullable` and
+`@NonNull`. The annotated JDK isn't strictly necessary but it does help reduce
+false positives.
+
+With that set up, the checker profile is ready and can be activated with the
+`-P` flag. Run `mvn -Pchecker compile` and [[turn the page|First-run]].
