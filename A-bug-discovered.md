@@ -13,6 +13,8 @@ Another run of `mvn -Pchecker install`, another screen full of errors.
 37 errors! This could mean that we're on the right track though:
 We're shaking out the suspicious null references.
 
+## Suspicious code
+
 The first error is again in `NamedEntity`, and the suspicious code is in its `toString` method.
 
 ```
