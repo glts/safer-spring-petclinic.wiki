@@ -20,7 +20,7 @@ git checkout initial
 ```
 
 This is our codebase. Now is a good time to check if we're starting out all
-green. Before we do this let's make a first **commit
+green. Before we do, let's make a first **commit
 [`e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)**
 and upgrade to Java 8.
 
@@ -48,53 +48,86 @@ You can browse around a little to get familiar with the app. (‘Franklin’ is 
 name you can enter on the ‘Find Owners’ page.) Hit Control-C to stop the web
 server when you're done.
 
-## Maven
+## JSR 305 annotations
 
-We're going to do this a bit differently from the suggested installation at
-Checker Framework: compilation with checking is going to be separate from
-compilation for production.
+The annotations
+[`@Nullable`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/Nullable.html)
+and
+[`@NonNull`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/NonNull.html)
+are provided by the Checker Framework in the package
+`org.checkerframework.checker.nullness.qual`. However, I am going to use the
+equivalent annotations from the [JSR 305](https://jcp.org/en/jsr/detail?id=305)
+effort. JSR 305, ‘Annotations for Software Defect Detection’, was an attempt to
+standardise annotations like `@Nullable`. Unfortunately, this effort fizzled
+out. Still, it is the closest thing to a standard that we have today. (The
+official repository is at <https://code.google.com/p/jsr-305/>.)
 
-The class files produced by the Checker Framework's compiler with annotation
-processing are different from the class files output by the standard compiler.
-This may not be an issue depending on your situation. With annotation-heavy
-frameworks like Spring and Hibernate there is a possibility of friction -- as it
-is here: I did not manage to run the code produced by the Checker Framework
-compiler.
+The JSR 305 annotations have a nicer package name than the ones from the Checker
+Framework (`javax.annotation`), but bear in my mind that they are less powerful.
+Only the Checker Framework annotations can be applied to type use. The
+following, ‘a non-null List of nullable Strings’ cannot be expressed with the
+JSR 305 annotations.
 
-Furthermore, it goes without saying that in many professional Java environments
-compiling with a different compiler is not an option. And if you're trying to
-convince your colleagues to get into checking, making it optional might actually
-be a boon.
+```java
+private @NonNull List<@Nullable String> list;
+```
 
-### Annotations
+Anyway, I'm adding the relevant JAR in the `<dependencies>` section in the POM
+in my second **commit
+[`4f7f00c`](https://github.com/glts/safer-spring-petclinic/commit/4f7f00c1f827be8a460893f5db787d3d6d8a2304)**.
+(Don't worry about the missing `<version>`, Spring fills in a sensible value.)
 
-Instead of the Checker Framework's nullness annotations I'm going to use the
-ones from [JSR 305](https://jcp.org/en/jsr/detail?id=305).
-`javax.annotation.Nullable` is less powerful than its sibling
-[`org.checkerframework.checker.nullness.qual.Nullable`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/Nullable.html)
-though. Only the Checker Framework one supports usage as in `List<@Nullable
-String>`.
+## The `checker` profile
 
-And of course you might want to try other appetising annotations like `@Regex`.
-Don't forget to add the appropriate dependency in your `<dependencies>` section if you
-decide to go this route.
+The next step is to integrate the Checker Framework into our build, and activate
+the Nullness Checker.
 
-Anyway, I'm adding the relevant JAR in the dependencies section in **[commit `4f7f00c`](https://github.com/glts/safer-spring-petclinic/commit/4f7f00c1f827be8a460893f5db787d3d6d8a2304)**. (Don't worry about
-the missing `<version>`, Spring fills that in.)
+It's best to keep this stuff separate from the original build, so I am putting
+all Checker Framework stuff in a separate Maven profile.
 
-### The checker profile
+Keeping the Checker Framework separate is advisable for a number of reasons.
+First, the class files that the compiler produces when an annotation processor
+like the Nullness Checker is attached are different from the class files output
+without annotation processing. This may not be an issue depending on your
+situation – with annotation-heavy frameworks like Spring and Hibernate there is
+a possibility of unwanted interaction. Second, it goes without saying that in
+many professional environments compiling with a different Java compiler is not
+an option.
 
-Now let's create a profile for running the Checker. This is a bit involved,
-but bear with me. It will pay off in the next chapter.
-
-Add a `<profiles>` section at the bottom of the POM (`pom.xml`), right above the final `<url>` tag.
+Here is the `checker` profile. ... section at the bottom of the POM (`pom.xml`),
+right above the final `<url>` tag.
 
 ```xml
 <profiles>
   <profile>
     <id>checker</id>
+    <dependencies>
+      <dependency>
+        <groupId>org.checkerframework</groupId>
+        <artifactId>checker</artifactId>
+        <version>1.9.8</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.checkerframework</groupId>
+        <artifactId>jdk8</artifactId>
+        <version>1.9.8</version>
+        <scope>provided</scope>
+      </dependency>
+    </dependencies>
     <build>
       <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <executions>
+            <execution>
+              <goals>
+                <goal>properties</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
@@ -106,7 +139,7 @@ Add a `<profiles>` section at the bottom of the POM (`pom.xml`), right above the
               <annotationProcessor>org.checkerframework.checker.nullness.NullnessChecker</annotationProcessor>
             </annotationProcessors>
             <compilerArgs>
-              <arg>-Xbootclasspath/p:${checkerframework.jdk8}</arg>
+              <arg>-Xbootclasspath/p:${org.checkerframework:jdk8:jar}</arg>
             </compilerArgs>
           </configuration>
         </plugin>
@@ -116,39 +149,14 @@ Add a `<profiles>` section at the bottom of the POM (`pom.xml`), right above the
 </profiles>
 ```
 
-This is the `checker` profile. As you can see all this does is hook into the compilation
-process by adding an annotation processor. The `NullnessChecker` is the annotation
-processor that will perform the checking.
+This is the `checker` profile. As you can see all this does is hook into the
+compilation process by adding an annotation processor. The `NullnessChecker` is
+the annotation processor that will perform the checking.
 
-The Checker Framework comes with an *annotated JDK*, and we're putting it on the classpath
-for the annotation processor. The annotated JDK has all method signatures in the JDK, but
-annotated with things like `@Nullable`. The annotated JDK isn't strictly necessary but
-it does help reduce false positives.
+The Checker Framework comes with an *annotated JDK*, and we're putting it on the
+classpath for the annotation processor. The annotated JDK has all method
+signatures in the JDK, but annotated with things like `@Nullable`. The annotated
+JDK isn't strictly necessary but it does help reduce false positives.
 
-If you know Maven, you'll have noticed that some things are still missing.
-
-...
-
-```xml
-<properties>
-  <checkerframework.jdk8>${org.checkerframework:jdk8:jar}</checkerframework.jdk8>
-</properties>
-```
-
-...
-
-```xml
-<dependencies>
-  <dependency>
-    <groupId>org.checkerframework</groupId>
-    <artifactId>checker</artifactId>
-    <version>1.9.7</version>
-  </dependency>
-  <dependency>
-    <groupId>org.checkerframework</groupId>
-    <artifactId>jdk8</artifactId>
-    <version>1.9.7</version>
-    <scope>provided</scope>
-  </dependency>
-</dependencies>
-```
+With that set up, the checker is ready. Run `mvn -Pchecker compile` and
+[[turn the page|First-run]].
