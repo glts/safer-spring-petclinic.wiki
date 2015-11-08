@@ -1,4 +1,4 @@
-**[[Checker Framework tutorial|Home]]**
+**[[A Checker Framework tutorial|Home]]**
 
 *   [[Our mission]]
 *   Tutorial
