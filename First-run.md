@@ -1,7 +1,7 @@
 # First run
 
 After kicking off the compile job with `mvn -Pchecker compile` expect a fair bit
-of output. Here comes the first batch of nullness diagnostics.
+of output. Here comes the first batch of diagnostics.
 
 ## Annotating possible `null` references
 
