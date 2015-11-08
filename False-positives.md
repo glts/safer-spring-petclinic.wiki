@@ -33,52 +33,65 @@ public class JpaPetRepositoryImpl implements PetRepository {
 Indeed, `em` is not initialised, but it must also be non-null or else the call
 to `em.find` could never succeed.
 
-Dependency injection
+Well, we know that as long as the application is configured correctly, the
+`EntityManager` instance is going to be *injected* as part of the application
+wiring. Unfortunately, the Checker Framework doesn't know this and there is no
+clean way of expressing this.
 
-`@SuppressWarnings("initialization")` on the class I have suppressed the four
-similar instances in the repository classes in **commit HASH** LINK. With that
-we are down to 13 errors.
+In this case, suppression of warning is the only option. We can use the JDK
+[`@SuppressWarnings`](http://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html)
+annotation and supply the first part of the error message key as the value.
+
+```java
+    @PersistenceContext
+    @SuppressWarnings("initialization")
+    private EntityManager em;
+```
+
+I've made this change on all four instances of the error in **commit
+[`b5443b5`](https://github.com/glts/safer-spring-petclinic/commit/b5443b5b8f921739b53e9a604c7cc2b90d25253b)**.
+With that we are down to 13 errors.
 
 ## Using assertions
 
 Suppressing warnings is really the only option in situations like the above,
 where the programmer knows something about the application that the Checker
-cannot. However, it's good to explore all other means of gently guiding the
-Checker to the proper reasoning before applying the `@SuppressWarnings`
-chloroform.
+cannot. However, it's good to explore other means to steer the Checker towards
+the proper reasoning before applying the `@SuppressWarnings` chloroform.
 
-`assert` is an underused feature of the Java programming language.
+The `assert` statement is a useful but underused feature of Java. Combined with
+the flag `-AassumeAssertionsAreEnabled` it becomes a useful tool to express ...
 
-talk about assumeAssertionsEnabled
+I'm going to pick three interesting instances where `assert` ... the errors in
+the Controller classes and the errors in the corresponding JDBC repositories.
 
-I'm going to pick three interesting instances where `assert` ... the errors in the Controller
-classes and the errors in the corresponding JDBC repositories.
-
-Open `JdbcPetRepositoryImpl` on line 100 LINK.
+Open `JdbcPetRepositoryImpl` on [line
+100](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L100).
 
 ```java
-List<Visit> visits = this.visitRepository.findByPetId(pet.getId());
+        List<Visit> visits = this.visitRepository.findByPetId(pet.getId());
 ```
 
 The Checker complains that `pet.getId()` is nullable, but `findByPetId` does not
-accept a null argument. `pet` at this point will always be a `Pet` instance
-populated from the database, so it must have an ID – the ID cannot be null. We
-can express this knowledge about the code in an `assert` statement:
+accept a null argument. Inspecting the code we see that `pet` at this point will
+always be a `Pet` instance populated from the database, so it must have an ID –
+the ID cannot be `null`. We can express this knowledge about the code with an
+`assert` statement:
 
 ```java
-Integer petId = pet.getId();
-assert petId != null;
-List<Visit> visits = this.visitRepository.findByPetId(petId);
+        Integer petId = pet.getId();
+        assert petId != null;
+        List<Visit> visits = this.visitRepository.findByPetId(petId);
 ```
 
 The error in `JdbcOwnerRepositoryImpl` is quite similar.
 
 ```java
-public void loadPetsAndVisits(final Owner owner) {
-    Map<String, Object> params = new HashMap<>();
-    params.put("id", owner.getId());
-    // ...
-}
+    public void loadPetsAndVisits(final Owner owner) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("id", owner.getId());
+        // ...
+    }
 ```
 
 By default, values in `Map` must not be null, but `owner.getId` is annotated to
@@ -87,26 +100,26 @@ be `@Nullable`. `loadPetsAndVisits` is a method used only locally (make it
 database. Again we are sure, that given our knowledge of this code ...
 
 ```java
-private void loadPetsAndVisits(final Owner owner) {
-    Integer ownerId = owner.getId();
-    assert ownerId != null;
-    Map<String, Object> params = new HashMap<>();
-    params.put("id", ownerId);
-    // ...
-}
+    private void loadPetsAndVisits(final Owner owner) {
+        Integer ownerId = owner.getId();
+        assert ownerId != null;
+        Map<String, Object> params = new HashMap<>();
+        params.put("id", ownerId);
+        // ...
+    }
 ```
 
-The final error in this batch is in `OwnerController`. Blindingly obvious for
-us but the Checker needs a little help.
+The final error in this batch is in `OwnerController`. Blindingly obvious for us
+but the Checker needs a little help.
 
 ```java
-// ...
-if (owner.getLastName() == null) {
-    owner.setLastName("");
-}
-
-Collection<Owner> results = this.clinicService.findOwnerByLastName(owner.getLastName());
-// ...
+        // ...
+        if (owner.getLastName() == null) {
+            owner.setLastName("");
+        }
+        
+        Collection<Owner> results = this.clinicService.findOwnerByLastName(owner.getLastName());
+        // ...
 ```
 
 As before, `owner.getLastname` carries the `@Nullable` annotation, but
@@ -116,6 +129,10 @@ understand the special relationship between the getters and setters. Once we're
 past the `owner.getLastName() == null` guard an assertion that the last name is
 now not null is necessary.
 
-I have committed all this in **commit HASH** LINK.
+I have committed all this in **commit
+[da8d9aa](https://github.com/glts/safer-spring-petclinic/commit/da8d9aa69dd6e72257e0a836361268e797ed79b2)**.
 
-All that remains now are a couple of real bugs, ten to be precise. Flip.
+All that remains now are a couple of real bugs, ten to be precise.
+
+Give it a try yourself, I will discuss some of them on the
+[[next page|Wrapping-up]].
