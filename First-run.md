@@ -5,7 +5,7 @@ of output. Here comes the first batch of diagnostics.
 
 ## Annotating possible `null` references
 
-Scroll upwards through the verbose output for a bit, and there's this:
+Scroll upwards through the verbose output for a bit, and there is this:
 
 ```
 ...
@@ -34,16 +34,18 @@ Scroll upwards through the verbose output for a bit, and there's this:
 
 The checker found 18 errors.
 
-The ones at the top seem quite similar. 'Named entity', 'pet', 'owner' ... these
+The ones at the top seem quite similar. ‘Named entity’, ‘pet’, ‘owner’ ... these
 are the entities from the domain model of the Pet Clinic.
 
-Open the class in the first error message, `NamedEntity` LINK. The message says
-that the constructor doesn't initialise the field `name`. That is true, but why
-is this a problem?
+Open the class in the first error message,
+[`NamedEntity`](https://github.com/glts/safer-spring-petclinic/blob/71fe12968d3f90fbf9759f4edcc7852ea24a134f/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L30).
+The message says that the constructor doesn’t initialise the field `name`. That
+is true, but why is this a problem?
 
 ```java
 @MappedSuperclass
 public class NamedEntity extends BaseEntity {
+
     @Column(name = "name")
     private String name;
 
@@ -54,6 +56,7 @@ public class NamedEntity extends BaseEntity {
     public void setName(String name) {
         this.name = name;
     }
+
 }
 ```
 
@@ -101,7 +104,8 @@ in the same way. This amounts to annotating
 *   getters
 *   setters
 
-as `@Nullable`. I have committed my changes in **commit HASH**.
+as `@Nullable`. I have committed my changes in **commit
+[`55f641c`](https://github.com/glts/safer-spring-petclinic/commit/55f641cbf6d6cee7c809421e2863978da2370e78)**.
 
 As a side note on good design, When designing value classes like these it is
 usually best to make them immutable.
@@ -109,4 +113,4 @@ usually best to make them immutable.
 Moving on. The annotation work we had to do on the entities was quite big, but
 relax: this was already the bulk of `@Nullable` annotations in this tutorial.
 
-Run the checker again – `mvn -Pchecker compile` – ...
+Run the checker again – `mvn -Pchecker compile` – ...
