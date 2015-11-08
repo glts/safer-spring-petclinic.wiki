@@ -1,9 +1,9 @@
 # Our mission
 
-The goal of this tutorial is to learn how to use the Checker Framework –
-specifically the Nullness Checker – on a real-life project.
+The goal of this tutorial is to learn how to use the Checker Framework, and
+specifically the Nullness Checker on a real-life project.
 
-Ideally, once we’re done we can be sure that our code is totally safe from
+Ideally, once we’re done we can be sure that our code is safe from
 `NullPointerException`s.
 
 ## The Nullness Checker
@@ -43,14 +43,14 @@ Just to make sure we’re on the same page, a quick word on the idea of
 
 ## Null-safe programming
 
-The first rule of null-safe programming is *don't use `null`*. Others have
+The first rule of null-safe programming is *don’t use `null`*. Others have
 [explained this
 well](https://github.com/google/guava/wiki/UsingAndAvoidingNullExplained). The
-gist is if you don't use `null` you don't get `NullPointerException`s. A number
+gist is if you don’t use `null` you don’t get `NullPointerException`s. A number
 of strategies exist to avoid using `null`, such as using null-objects,
 preferring immutable value objects whose fields are never `null`, returning
 empty collections instead of `null`, and failing fast on `null` arguments -- we
-won't get into this topic here.
+won’t get into this topic here.
 
 The idea then is that nothing is ever `null`. Coincidentally, that is also the
 assumption of the Nullness Checker. The Nullness Checker assumes that every type
@@ -67,12 +67,12 @@ todo
 
 ## The Pet Clinic
 
-Enough theory, let's get started.
+Enough theory, let’s get started.
 
-So, our mission is to learn how to use the Nullness Checker, and we're going to
+So, our mission is to learn how to use the Nullness Checker, and we’re going to
 learn this by integrating it into a real-world (work with me) project.
 
-We're going to use the [Spring Framework](http://spring.io)'s [Pet
+We’re going to use the [Spring Framework](http://spring.io)’s [Pet
 Clinic](https://github.com/spring-projects/spring-petclinic) sample web app.
 
 The Pet Clinic is perhaps not the most appealing project, but it does have some
@@ -81,7 +81,7 @@ characteristics that make it a good candidate.
 *   The Pet Clinic has some typical enterprisey bits to it which many
     programmers must (for better or worse) work with every day.
 *   The Pet Clinic is a typical legacy software project. There is bound to be
-    some shoddy code in there and that's for the Checker Framework to chew into.
+    some shoddy code in there and that’s for the Checker Framework to chew into.
 
 Ok, on to checking out the code and setting up the project on the
 [[next page|Setup]].
