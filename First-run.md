@@ -1,6 +1,11 @@
 # First run
 
-Scrolling upwards through the verbose output for a bit, and there's this:
+After kicking off the compile job with `mvn -Pchecker compile` expect a fair bit
+of output. Here comes the first batch of nullness diagnostics.
+
+## Annotating possible `null` references
+
+Scroll upwards through the verbose output for a bit, and there's this:
 
 ```
 ...
@@ -29,11 +34,12 @@ Scrolling upwards through the verbose output for a bit, and there's this:
 
 The checker found 18 errors.
 
-The ones at the top seem quite similar. 'Named entity', 'pet', 'owner' ...
-these are the entities from the domain model of the Pet Clinic.
+The ones at the top seem quite similar. 'Named entity', 'pet', 'owner' ... these
+are the entities from the domain model of the Pet Clinic.
 
-Open the class in the first error message, `NamedEntity` LINK. The message says that the
-constructor doesn't initialize the field, `name`. That is true, but why is this a problem?
+Open the class in the first error message, `NamedEntity` LINK. The message says
+that the constructor doesn't initialise the field `name`. That is true, but why
+is this a problem?
 
 ```java
 @MappedSuperclass
@@ -42,7 +48,7 @@ public class NamedEntity extends BaseEntity {
     private String name;
 
     public String getName() {
-        return name;
+        return this.name;
     }
 
     public void setName(String name) {
@@ -51,10 +57,11 @@ public class NamedEntity extends BaseEntity {
 }
 ```
 
-...
-The reason is in the assumptions made in what I called 'null-safe programming': That
-assumption was nothing is ever null. But `name` is definitely null when we instantiate
-`NamedEntity`. therefore we must make the nullability explicit (nullable is the marked case).
+Recall that the Checker Framework assumes unannotated references to be non-null
+by default. We saw that this is a sane assumption in light of what I called
+null-safe programming. Here, `name` is definitely `null` when we instantiate
+`NamedEntity`. We must make the nullability explicit (nullable is the marked
+case).
 
 ```java
     @Column(name = "name")
@@ -62,10 +69,12 @@ assumption was nothing is ever null. But `name` is definitely null when we insta
     private String name;
 ```
 
-Mutable fields like this one often come with getters and setters.
-`@Nullable` will propagate outwards. If the field may be null, the getter
-may return null, and the setter may accept null (run the checker again
-to see if this reasoning is right).
+Mutable fields like this one often come with getters and setters. `@Nullable`
+will propagate outwards. If the field may be null, the getter may return null,
+and the setter may accept null (run the checker again to see if this reasoning
+is right).
+
+Again, we make explicit that these references may be `null`.
 
 ```java
     @Nullable public String getName() {
@@ -78,19 +87,26 @@ to see if this reasoning is right).
 ```
 
 By the way, for very short one-line methods like these I like putting the
-annotation inline. This is just a matter of taste.
+annotation inline, this is just a matter of taste.
 
-Proceeding this way with the other entities.
+## Iterate
 
-...
+Even on a small project like this one running the Checker takes time. When there
+are many similar errors, addressing them as a batch speeds things up.
 
-[A word on good design.] When designing value classes like these it is usually best to make them
-immutable.
+Try annotating all the entities in `org.springframework.samples.petclinic.model`
+in the same way. This amounts to annotating
 
-...
+*   fields
+*   getters
+*   setters
 
-Try annotating the entities yourself. I have committed my changes in **commit HASH**.
-It is quite a diff, but relax: this was already the bulk of `@Nullable` annotations
-in this tutorial.
+as `@Nullable`. I have committed my changes in **commit HASH**.
 
-While I run the checker on this annotated code, turn the page to ... LINK.
+As a side note on good design, When designing value classes like these it is
+usually best to make them immutable.
+
+Moving on. The annotation work we had to do on the entities was quite big, but
+relax: this was already the bulk of `@Nullable` annotations in this tutorial.
+
+Run the checker again – `mvn -Pchecker compile` – ...
