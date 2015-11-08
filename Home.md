@@ -1,4 +1,4 @@
-# Checker Framework tutorial
+# A Checker Framework tutorial
 
 Welcome!
 
