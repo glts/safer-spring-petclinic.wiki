@@ -74,7 +74,7 @@ private @NonNull List<@Nullable String> list;
 
 Anyway, I’m adding the relevant JAR in the `<dependencies>` section in the POM
 in my second **commit
-[`4f7f00c`](https://github.com/glts/safer-spring-petclinic/commit/4f7f00c1f827be8a460893f5db787d3d6d8a2304)**.
+[`7d039ae`](https://github.com/glts/safer-spring-petclinic/commit/7d039aea685824e4369d6a80c4799d7d03821ae1)**.
 If you use the Checker Framework annotations substitute the appropriate
 dependency instead:
 
@@ -102,8 +102,10 @@ on your situation – but with annotation-heavy frameworks like Spring and
 Hibernate there is a risk of unwanted interaction. Second, annotation processing
 slows the build down.
 
-Here is the `checker` profile. Add it at the bottom of the Maven POM, right
-above the final `<url>` tag.
+Here is the `checker` profile. You can see in my third **commit
+[`71fe129`](https://github.com/glts/safer-spring-petclinic/commit/71fe12968d3f90fbf9759f4edcc7852ea24a134f)**
+that I’ve added it at the bottom of the Maven POM, right above the final `<url>`
+tag.
 
 ```xml
 <profiles>
