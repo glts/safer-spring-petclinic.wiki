@@ -1,4 +1,4 @@
-# A Checker Framework tutorial
+# Checker Framework tutorial
 
 Welcome!
 
@@ -73,6 +73,17 @@ eliminate any errors like the `NullPointerException` we saw at the beginning.
 
 ## This tutorial
 
-todo
+This is an interactive tutorial for you to follow along, and I mean it.
 
-Mission statement on the next page.
+*   We will check out the code, set up a project, and set up the Checker
+    Framework.
+*   The Checker will find errors and we will interpret the diagnostics, discuss,
+    and fix some bugs.
+*   The entire play-along part is encapsulated nicely in the [Git
+    log](https://github.com/glts/safer-spring-petclinic/commits/master) for
+    reference.
+*   I promise to give a summary of achievements (annotations added, bugs fixed)
+    in the end. LINK
+
+With that said, we can proceed to the mission statement on the
+[[next page|Our-mission]].
