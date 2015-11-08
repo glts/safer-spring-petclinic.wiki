@@ -1,46 +1,51 @@
 # False positives
 
-We have silenced the errors to do with (unannotated) library usage.
+We have silenced the errors to do with use of unannotated libraries.
 
-However, some of the errors reported in our own code may also be
-false positives that we want to dismiss. For this we have mostly two
-means: suppressing the errors, and assertions.
+However, some of the errors reported in our own code may also be false positives
+that we want to dismiss. For this we have mostly two means: suppressing the
+errors, and assertions.
 
 ## Suppressing errors
 
-Scanning over the remaining errors you'll notice a few
-`[initialization.fields.uninitialized] the constructor does not initialize fields`
-errors. For example, `JpaPetRepositoryImpl` appears not to initialise the `em` field.
+Scanning over the remaining errors you'll notice a few errors saying
+`[initialization.fields.uninitialized] the constructor does not initialize
+fields`. For example, `JpaPetRepositoryImpl` appears not to initialise the `em`
+field.
 
 ```java
 @Repository
 public class JpaPetRepositoryImpl implements PetRepository {
+
     @PersistenceContext
     private EntityManager em;
 
     @Override
     public Pet findById(int id) {
-        return em.find(Pet.class, id);
+        return this.em.find(Pet.class, id);
     }
 
     // ...
+
 }
 ```
 
-Indeed, `em` is not initialised, but it must also be non-null or else the call to
-`em.find` could never succeed.
+Indeed, `em` is not initialised, but it must also be non-null or else the call
+to `em.find` could never succeed.
 
-talk about dependency injection
-`@SuppressWarnings("initialization.fields.uninitialized")` on the class
-I have suppressed the four similar instances in the repository classes in **commit HASH** LINK.
-With that we are down to 13 errors.
+Dependency injection
+
+`@SuppressWarnings("initialization")` on the class I have suppressed the four
+similar instances in the repository classes in **commit HASH** LINK. With that
+we are down to 13 errors.
 
 ## Using assertions
 
 Suppressing warnings is really the only option in situations like the above,
-where the programmer knows something about the application that the Checker cannot.
-However, it's good to explore all other means of gently guiding the Checker
-to the proper reasoning before applying the `@SuppressWarnings` chloroform.
+where the programmer knows something about the application that the Checker
+cannot. However, it's good to explore all other means of gently guiding the
+Checker to the proper reasoning before applying the `@SuppressWarnings`
+chloroform.
 
 `assert` is an underused feature of the Java programming language.
 
@@ -57,8 +62,8 @@ List<Visit> visits = this.visitRepository.findByPetId(pet.getId());
 
 The Checker complains that `pet.getId()` is nullable, but `findByPetId` does not
 accept a null argument. `pet` at this point will always be a `Pet` instance
-populated from the database, so it must have an ID – the ID cannot be null.
-We can express this knowledge about the code in an `assert` statement:
+populated from the database, so it must have an ID – the ID cannot be null. We
+can express this knowledge about the code in an `assert` statement:
 
 ```java
 Integer petId = pet.getId();
@@ -76,10 +81,10 @@ public void loadPetsAndVisits(final Owner owner) {
 }
 ```
 
-By default, values in `Map` must not be null, but `owner.getId` is annotated to be `@Nullable`.
-`loadPetsAndVisits` is a method used only locally (make it `private` now), and
-all paths to the method obtain the `owner` from the database.
-Again we are sure, that given our knowledge of this code ...
+By default, values in `Map` must not be null, but `owner.getId` is annotated to
+be `@Nullable`. `loadPetsAndVisits` is a method used only locally (make it
+`private` now), and all paths to the method obtain the `owner` from the
+database. Again we are sure, that given our knowledge of this code ...
 
 ```java
 private void loadPetsAndVisits(final Owner owner) {
@@ -104,11 +109,12 @@ Collection<Owner> results = this.clinicService.findOwnerByLastName(owner.getLast
 // ...
 ```
 
-As before, `owner.getLastname` carries the `@Nullable` annotation, but `findOwnerByLastName` does
-not accept a null argument. It is true that we've just ruled out this case in the
-guard block above, but the checker does not understand the special relationship between the getters
-and setters. Once we're past the `owner.getLastName() == null` guard an assertion
-that the last name is now not null is necessary.
+As before, `owner.getLastname` carries the `@Nullable` annotation, but
+`findOwnerByLastName` does not accept a null argument. It is true that we've
+just ruled out this case in the guard block above, but the checker does not
+understand the special relationship between the getters and setters. Once we're
+past the `owner.getLastName() == null` guard an assertion that the last name is
+now not null is necessary.
 
 I have committed all this in **commit HASH** LINK.
 
