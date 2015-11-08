@@ -2,7 +2,7 @@
 
 Welcome!
 
-This is a hands-on, play-along tutorial for null-safe programming with the
+This is a hands-on, play-along tutorial for null-safe Java programming with the
 [Checker Framework](http://checkerframework.org/).
 
 ## Why?
@@ -32,7 +32,7 @@ If you have been programming Java for any amount of time, the call to
 `makeSlug()` probably has you shifting around uneasily: this code may blow up
 with a `NullPointerException`.
 
-Though it doesn't make it explicit, `makeSlug` does not accept a `null`
+Though it doesn’t make it explicit, `makeSlug` does not accept a `null`
 argument. Just from reading the code we can see that at the point where
 `makeSlug(title)` gets evaluated, `title` might very well be `null`. Therefore
 the code is not correct.
@@ -40,8 +40,8 @@ the code is not correct.
 This is the kind of reasoning we do every day: read the code and track which
 references may be null at a given point to make sure the code is correct.
 
-Wouldn't it be nice if this sort of reasoning about what may and may not be null
-at a given place in the code could somehow be expressed in code? And wouldn't it
+Wouldn’t it be nice if this sort of reasoning about what may and may not be null
+at a given place in the code could somehow be expressed in code? And wouldn’t it
 be nice to have a machine check the flow of ‘possibly `null`’ and ‘definitely
 not `null`’ references for us, and establish whether the code is *correct* with
 respect to null?
@@ -50,11 +50,12 @@ This is where the Checker Framework comes in.
 
 ## The Checker Framework
 
-The Checker Framework consists of a number of ‘checkers’ that hook into the
-compilation process. Each checker makes a promise to check something at compile
-time that would normally only be detected at run-time. There are checkers for
-nullness, for regexps, for format strings, and so on. For this to work, we need
-to make some of our assumptions explicit through *annotations*.
+The [Checker Framework](http://checkerframework.org/) consists of a number of
+‘checkers’ that hook into the compilation process. Each checker makes a promise
+to check something at compile time that would normally only be detected at
+run-time. There are checkers for nullness, for regexps, for format strings, and
+so on. For this to work, we need to make some of our assumptions explicit
+through *annotations*.
 
 The [Regex
 Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#regex-checker),
@@ -73,7 +74,7 @@ eliminate all errors like the `NullPointerException` we saw at the beginning.
 
 ## This tutorial
 
-This is an interactive tutorial for you to follow along, and I mean it.
+This is an interactive tutorial for you to follow along on your machine.
 
 *   We will check out the code, set up a project, and set up the Checker
     Framework.
