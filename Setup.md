@@ -1,6 +1,6 @@
 # Setup
 
-Let’s set things up and get started. I’m assuming you have the following ready.
+I’m assuming you have the following ready.
 
 *   Java 8
 *   [Maven](https://maven.apache.org)
@@ -25,22 +25,28 @@ green. Before we do this let's make a first **commit
 and upgrade to Java 8.
 
 Run the `install` Maven goal to see if the build is fine. (This compiles the
-production and test source, runs the tests, bundles up the WAR artefact run, and
+production and test source, runs the tests, bundles up the WAR artefact, and
 installs it in the local Maven repository.)
 
-    mvn install
+```
+mvn install
+```
 
-The first time this can take quite a while because all the project's
-dependencies need to be downloaded. You should see the 'BUILD SUCCESS' message at some point.
+This can take quite a while the first time, because all the project's
+dependencies need to be downloaded. At some point you should see the 'BUILD
+SUCCESS' message.
 
 Then start the web server:
 
-    mvn tomcat7:run
+```
+mvn tomcat7:run
+```
 
 Open a browser at `http://localhost:9966/petclinic/`. This is the Pet Clinic.
 
-You can browse around a little to get familiar with the app.
-Hit Control-C to stop the web server when you're done.
+You can browse around a little to get familiar with the app. (‘Franklin’ is a
+name you can enter on the ‘Find Owners’ page.) Hit Control-C to stop the web
+server when you're done.
 
 ## Maven
 
@@ -146,4 +152,3 @@ If you know Maven, you'll have noticed that some things are still missing.
   </dependency>
 </dependencies>
 ```
-
