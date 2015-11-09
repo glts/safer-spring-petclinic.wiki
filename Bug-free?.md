@@ -1,12 +1,9 @@
 # Bug-free?
 
-discussion
+The job is done, we are bug-free – or are we? Before we discuss this question
+let us look at our achievements in numbers.
 
-skipUses silences legitimate warnings
-
-what it means for clients of our code
-
-## Summary
+## Some stats
 
 It might be interesting to look at some figures of our little project.
 
@@ -22,5 +19,24 @@ It might be interesting to look at some figures of our little project.
 
 Of the 47 `@Nullable` annotations that we introduced only two were outside of
 the mutable entity classes.
+
+mention nullness annotations per loc
+
+## What we have achieved
+
+The promise of the Nullness Checker was that when no more errors are reported no
+`NullPointerException`s can occur at run-time. I think we can say that the
+changes we made we did make with confidence.
+
+The warnings we suppressed were in the dependency injection mechanism ...
+
+However, the `-AskipUses` flag that we used to silence warnings in code that we
+don't control is a heavy tool. The result is that `NullPointerException`s are
+still possible, but they will only happen at the boundaries between our
+annotated system and the mistaken library use.
+
+Conversely, any future client modules designed to use our public APIs will be
+able to enjoy compile-time null-safety. I think we can be happy with this
+achievement.
 
 outlook, end, link to references
