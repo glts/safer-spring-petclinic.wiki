@@ -7,6 +7,6 @@
     *   [[A bug discovered]]
     *   [[Dealing with libraries]]
     *   [[False positives]]
-    *   [[Wrapping up]]
+    *   [[Bugs squashed]]
 *   [[Bug-free?]]
 *   [[References]]
