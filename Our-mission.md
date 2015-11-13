@@ -33,28 +33,41 @@ and the signature of `getTitle`, if it might return `null`, is properly
 public @Nullable String getTitle()
 ```
 
-Now needing to annotate every reference in our code as either `@Nullable` or
-`@NonNull` would quickly get tedious. Conveniently, the Nullness Checker makes a
-sane default assumption: every unannotated reference is assumed to be
-`@NonNull`.
+In a sense, these annotations are like an additional type system placed on top
+of the Java one, making it more precise. The idea being that something that has
+a type that’s includes the `null` value (the result of `getTitle`, `@Nullable
+String`) is not compatible with a type that cannot hold a `null` value (the
+argument of `makeSlug`, `@NonNull String`). We can think of these nullness
+annotations as constituting a ‘pluggable type system’.
 
-Just to make sure we’re on the same page, a quick word on the idea of
-‘null-safe’ programming.
+It would be pretty tedious if we had to annotate every reference in our code as
+either `@Nullable` or `@NonNull`. As a convenience, the Nullness Checker makes a
+reasonable default assumption about references: every unannotated reference is
+assumed to be `@NonNull`.
+
+Just to make sure we’re on the same page, a quick word on why assuming
+`@NonNull` by default makes sense: let's talk about null-safe programming
+practice.
 
 ## Null-safe programming
 
 The first rule of null-safe programming is *don’t use `null`*. Others have
 [explained this
 well](https://github.com/google/guava/wiki/UsingAndAvoidingNullExplained). The
-gist is if you don’t use `null` you don’t get `NullPointerException`s. A number
-of strategies exist to avoid using `null`, such as using null-objects,
-preferring immutable value objects whose fields are never `null`, returning
-empty collections instead of `null`, and failing fast on `null` arguments -- we
-won’t get into this topic here.
+banal truth is if you don’t use `null` you won’t get `NullPointerException`s. A
+number of strategies exist to avoid using `null`, such as using null-objects
+instead, preferring immutable value objects whose fields are never `null`,
+returning empty collections and `Optional` instead of `null`, and failing fast
+when receiving `null` arguments.
 
-The idea then is that nothing is ever `null`. Coincidentally, that is also the
-assumption of the Nullness Checker. The Nullness Checker assumes that every type
-use is non-null. In other words, it carries an implicit `@NonNull` annotation.
+So, if modern programming practice shuns `null` it follows that all references
+are not null by default: something that's nullable is exceptional – it is the
+marked case and deserves a special marking. When using the Nullness Checker, you
+can think of all type uses. The Nullness Checker assumes that every type use is
+non-null. In other words, it carries an implicit `@NonNull` annotation.
+
+Admittedly, this advice isn’t entirely practical: especially when we deal with
+legacy code, we'll find `null` to be used awfully expansively.
 
 On the other hand, everything that may be `null`, is what deserves special
 marking. References that are possibly null need to stand out. There we will need
