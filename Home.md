@@ -5,9 +5,12 @@ Welcome!
 This is a hands-on, play-along tutorial for null-safe Java programming with the
 [Checker Framework](http://checkerframework.org/).
 
-## Why?
+Read on for the what and why, or skip the talk to the hands-on part which begins
+with the [[Setup]].
 
-Suppose you have created a neat little utility that turns the String `A
+## Imagine …
+
+Imagine you have created a neat little utility that turns the string `A
 wonderful autumn afternoon` into `a-wonderful-autumn-afternoon`:
 
 ```java
@@ -28,9 +31,9 @@ Somewhere else in the app this utility is used to create a page title:
 
 What could go wrong?
 
-If you have been programming Java for any amount of time, the call to
-`makeSlug()` probably has you shifting around uneasily: this code may blow up
-with a `NullPointerException`.
+If you have been programming Java for any amount of time, that call to
+`makeSlug()` should make you a little queasy: this code may blow up with a
+`NullPointerException`.
 
 Though it doesn’t make it explicit, `makeSlug` does not accept a `null`
 argument. Just from reading the code we can see that at the point where
@@ -51,26 +54,31 @@ This is where the Checker Framework comes in.
 ## The Checker Framework
 
 The [Checker Framework](http://checkerframework.org/) consists of a number of
-‘checkers’ that hook into the compilation process. Each checker makes a promise
-to check something at compile time that would normally only be detected at
-run-time. There are checkers for nullness, for regexps, for format strings, and
-so on. For this to work, we need to make some of our assumptions explicit
+‘checkers’ (technically, [annotation
+processors](http://docs.oracle.com/javase/8/docs/api/javax/annotation/processing/package-summary.html))
+that hook into the compilation process. Each checker makes a promise to check
+something at compile time that would normally only be detected at run-time.
+There are checkers for nullness, for regexps, for format strings, and so on. For
+this to work, we need to make some of our knowledge about the code explicit
 through *annotations*.
 
 The [Regex
 Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#regex-checker),
-for example, checks the syntax and usage of Strings representing a regular
-expression.
+for example, checks the syntax and usage of strings representing regular
+expressions.
 
 ```java
-@Regex String digits = "\\d+";
+@Regex String digitPattern = "\\d+";
 ```
 
-Provided that you have annotated your `@Regex`es properly, you get a *compile
-time* guarantee that no errors from mistaken use of regexps arise at runtime.
+Provided that you have annotated your `@Regex` strings properly, you get a
+*compile time* guarantee that no errors from mistaken regexp syntax will arise
+at runtime.
 
-The checker we are going to use is the Nullness Checker, and its promise is to
-eliminate all errors like the `NullPointerException` we saw at the beginning.
+The checker we are going to use is the [Nullness
+Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#nullness-checker),
+and its promise is to eliminate all nullness errors like the
+`NullPointerException` we saw at the beginning.
 
 ## This tutorial
 
@@ -78,13 +86,13 @@ This is an interactive tutorial for you to follow along on your machine.
 
 *   We will check out the code, set up a project, and set up the Checker
     Framework.
-*   The Checker will find errors and we will interpret the diagnostics, discuss,
+*   The checker will find errors and we will interpret the diagnostics, discuss,
     and fix some bugs.
 *   The entire play-along part is encapsulated nicely in the [Git
     log](https://github.com/glts/safer-spring-petclinic/commits/master) for
     reference.
 *   I promise to give a summary of achievements (annotations added, bugs fixed)
-    in the end. LINK
+    [[at the end|Bug-free?]].
 
 With that said, we can proceed to the mission statement on the
 [[next page|Our-mission]].
