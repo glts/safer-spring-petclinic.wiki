@@ -16,6 +16,7 @@ Clone this repository and check out the initial commit. I have tagged it as
 
 ```
 git clone https://github.com/glts/safer-spring-petclinic.git
+cd safer-spring-petclinic
 git checkout initial
 ```
 
@@ -24,17 +25,16 @@ green. Before we do, let’s make a first **commit
 [`e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)**
 and upgrade to Java 8.
 
-In the project root, run the `install` Maven goal to see if the build is fine.
-(This compiles the production and test source, runs the tests, bundles up the
-WAR artefact, and installs it in the local Maven repository.)
+In the project root, run the `install` Maven goal.
 
 ```
 mvn install
 ```
 
-This can take quite a while the first time, because all the project’s
-dependencies need to be downloaded. At some point you should see the ‘BUILD
-SUCCESS’ message.
+(This compiles the production and test source, runs the tests, bundles up the
+WAR artefact, and installs it in the local Maven repository.) This can take
+quite a while the first time, because all the project’s dependencies need to be
+downloaded. At some point you should see the ‘BUILD SUCCESS’ message.
 
 Then start the web server:
 
