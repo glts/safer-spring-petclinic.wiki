@@ -158,11 +158,22 @@ A method that may return null is `@Nullable` and that’s what we need to make
 explicit by annotating it `@Nullable`. This is the fifteenth **commit
 [`1c3c1d6`](https://github.com/glts/safer-spring-petclinic/commit/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d)**.
 
-Next, `PetTypeFormatter` [line 53](https://github.com/glts/safer-spring-petclinic/blob/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L53).
 
-The sixteenth **commit [`963645b`](https://github.com/glts/safer-spring-petclinic/commit/963645b7291e4909f6fa997f46751022289b4441)**.
+So it has come to this, the final Checker error. A vague notion of déjà vu
+strikes us as we glance at
+[`PetTypeFormatter.print`](https://github.com/glts/safer-spring-petclinic/blob/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L53):
 
-todo
+```java
+    @Override
+    public String print(PetType petType, Locale locale) {
+        return petType.getName();
+    }
+```
+
+Haven’t we fixed this bug before. We did in our first bugfix commit
+([`ac6f454`](https://github.com/glts/safer-spring-petclinic/commit/ac6f454c48572468136c0b0eb5916037163ffe63)),
+and we apply the same fix in our sixteenth **commit
+[`963645b`](https://github.com/glts/safer-spring-petclinic/commit/963645b7291e4909f6fa997f46751022289b4441)**.
 
 And with that, finally, `mvn -Pchecker compile` succeeds. After 16 commits we
 have reached ‘BUILD SUCCESS’.
