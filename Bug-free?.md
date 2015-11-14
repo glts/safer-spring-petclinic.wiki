@@ -9,15 +9,15 @@ It might be interesting to look at some figures of our little project.
 
 *   1600 <abbr title="source lines of code">SLOC</abbr> (3200 <abbr
     title="lines of code">LOC</abbr>) analysed
-*   188 lines of
+*   187 lines of
     [churn](https://github.com/glts/safer-spring-petclinic/compare/initial...master)
-    in 18 commits
-*   47 `@Nullable` annotations
-*   9 bugs fixed, that is `NullPointerException`s averted
+    in 19 commits
+*   46 `@Nullable` annotations
+*   10 bugs fixed, that is possible `NullPointerException`s averted
 *   6 assertions added
 *   6 warning suppressed in code
 
-Of the 47 `@Nullable` annotations that we introduced only two were outside of
+Of the 46 `@Nullable` annotations that we introduced only one was outside of
 the mutable entity classes.
 
 mention nullness annotations per loc
