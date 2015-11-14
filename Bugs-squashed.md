@@ -169,6 +169,8 @@ have reached ‘BUILD SUCCESS’.
 
 Are we now bug-free? Some closing thoughts on the [[next page|Bug-free?]].
 
+***
+
 **An exercise for the reader.** `mvn -Pchecker install` still does not succeed,
 because we haven’t checked the *test* source yet. (`mvn compile` only compiles
 the production source.) Try resolving all errors in the tests too.
