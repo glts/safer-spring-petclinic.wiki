@@ -1,18 +1,23 @@
 # False positives
 
-We have silenced the errors to do with use of unannotated libraries.
+We have silenced the errors in foreign code. 17 errors remain, and they should
+all be in the Pet Clinic’s application code.
 
 However, some of the errors reported in our own code may also be false positives
-that we want to dismiss. For this we have mostly two means: suppressing the
+that we want to dismiss. For this we have basically two means: suppressing the
 errors, and assertions.
 
 ## Suppressing errors
 
-Scanning over the remaining errors you’ll notice a few errors saying
-`[initialization.fields.uninitialized] the constructor does not initialize
-fields`. For example,
+Scanning over the remaining errors you’ll notice a few saying `the constructor
+does not initialize fields`. For example,
 [`JpaPetRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/76f2ac65aeec574ebeb26cac4287840a66d6688b/src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java#L38)
 appears not to initialise the `em` field.
+
+```
+[ERROR] src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java:
+[38,8] [initialization.fields.uninitialized] the constructor does not initialize fields: em
+```
 
 ```java
 @Repository
@@ -32,7 +37,7 @@ public class JpaPetRepositoryImpl implements PetRepository {
 ```
 
 Indeed, `em` is not initialised, but it must also be non-null or else the call
-to `em.find` could never succeed.
+to `em.find` in `findById` could never succeed.
 
 Well, we know that as long as the application is configured correctly, the
 `EntityManager` instance is going to be *injected* as part of the application
@@ -41,7 +46,8 @@ clean way of expressing this.
 
 In this case, suppression of warning is the only option. We can use the JDK
 [`@SuppressWarnings`](http://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html)
-annotation and supply the first part of the error message key as the value.
+annotation and supply the name of the checker as the value (the `initialization`
+checker is part of the Nullness Checker).
 
 ```java
     @PersistenceContext
@@ -49,7 +55,8 @@ annotation and supply the first part of the error message key as the value.
     private EntityManager em;
 ```
 
-I’ve made this change on all four instances of the error in **commit
+I’ve made this change on all four injected `EntityManager` instances of the
+error in the ninth **commit
 [`b5443b5`](https://github.com/glts/safer-spring-petclinic/commit/b5443b5b8f921739b53e9a604c7cc2b90d25253b)**.
 With that we are down to 13 errors.
 
