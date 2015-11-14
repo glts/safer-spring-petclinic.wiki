@@ -155,7 +155,14 @@ protected @NonNull Integer mapForeignKey(@NonNull ResultSet rs)
 ```
 
 A method that may return null is `@Nullable` and that’s what we need to make
-explicit by annotating it `@Nullable`.
+explicit by annotating it `@Nullable`. This is the fifteenth **commit
+[`1c3c1d6`](https://github.com/glts/safer-spring-petclinic/commit/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d)**.
+
+Next, `PetTypeFormatter` [line 53](https://github.com/glts/safer-spring-petclinic/blob/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L53).
+
+The sixteenth **commit [`963645b`](https://github.com/glts/safer-spring-petclinic/commit/963645b7291e4909f6fa997f46751022289b4441)**.
+
+todo
 
 And with that, finally, `mvn -Pchecker compile` succeeds. After 16 commits we
 have reached ‘BUILD SUCCESS’.
@@ -169,8 +176,8 @@ the production source.) Try resolving all errors in the tests too.
 todo fix these commit hashes
 
 My solution is in the final three commits, **commit
-[`aaaaefd`](https://github.com/glts/safer-spring-petclinic/commit/aaaaefda991b9f436dc8b0a13ed9444d59cf5a45)**,
+[`6f0ede7`](https://github.com/glts/safer-spring-petclinic/commit/6f0ede741a32968bfc8fe19178689ef7f0779951)**,
 **commit
-[`a0a076a`](https://github.com/glts/safer-spring-petclinic/commit/a0a076a72111eb36db1ba059793506afcd9ca064)**,
+[`ca07903`](https://github.com/glts/safer-spring-petclinic/commit/ca07903300aa5403a35b4428ba10ca00044553a5)**,
 and **commit
-[`40d765d`](https://github.com/glts/safer-spring-petclinic/commit/40d765df7784d036e9949a75c171bd6b16c15aaf)**.
+[`9586c6c`](https://github.com/glts/safer-spring-petclinic/commit/9586c6c7c4f18b99cd1c8032d633e5a4635150a7)**.
