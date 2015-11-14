@@ -56,7 +56,7 @@ choice later. Convenience in this case means simply ignoring these errors.
 
 The Checker Framework's annotation processors can be configured with standard
 javac
-[`-A`](http://docs.oracle.com/javase/8/docs/technotes/tools/windows/javac.html#BHCDIFEE)
+[`-A`](http://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html#BHCDIFEE)
 command-line flags. Two of the more useful flags are
 
 *   [`-Alint`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#alint),
