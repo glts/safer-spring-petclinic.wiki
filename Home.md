@@ -5,8 +5,8 @@ Welcome!
 This is a hands-on, play-along tutorial for null-safe Java programming with the
 [Checker Framework](http://checkerframework.org/).
 
-Read on for the what and why, or skip the talk to the hands-on part which begins
-with the [[Setup]].
+Read on for the what and why, or skip to the practical part which begins with
+the [[Setup]].
 
 ## Imagine …
 
