@@ -24,7 +24,7 @@ types as either
 (never `null`). So, the signature of `makeSlug` from the introduction is really
 
 ```java
-public @NonNull String makeSlug(@NonNull String s)
+public static @NonNull String makeSlug(@NonNull String s)
 ```
 
 and the signature of `getTitle`, if it might return `null`, is properly
@@ -34,11 +34,12 @@ public @Nullable String getTitle()
 ```
 
 In a sense, these annotations are like an additional type system placed on top
-of the Java one, making it more precise. The idea being that something that has
-a type that’s includes the `null` value (the result of `getTitle`, `@Nullable
-String`) is not compatible with a type that cannot hold a `null` value (the
-argument of `makeSlug`, `@NonNull String`). We can think of these nullness
-annotations as constituting a ‘pluggable type system’.
+of the Java one, making it more precise. Something that has a type that includes
+the `null` value (the result of `getTitle`, `@Nullable String`) is not
+compatible with a type that cannot hold a `null` value (the argument of
+`makeSlug`, `@NonNull String`). We can think of these annotations as
+constituting a ‘pluggable type system’. The Nullness Checker operates by
+checking that the program is type-safe with respect to nullness.
 
 It would be pretty tedious if we had to annotate every reference in our code as
 either `@Nullable` or `@NonNull`. As a convenience, the Nullness Checker makes a
@@ -68,6 +69,9 @@ non-null. In other words, it carries an implicit `@NonNull` annotation.
 
 Admittedly, this advice isn’t entirely practical: especially when we deal with
 legacy code, we'll find `null` to be used awfully expansively.
+
+One of the questions I was most curious to learn was whether we’d see an
+explosion of annotations in the code, making it hard to read.
 
 On the other hand, everything that may be `null`, is what deserves special
 marking. References that are possibly null need to stand out. There we will need
