@@ -1,11 +1,11 @@
 # First run
 
-After kicking off the compile job with `mvn -Pchecker compile` expect a fair bit
-of output. Here comes the first batch of diagnostics.
+Maven likes to talk, so expect a fair bit of output produced by `mvn -Pchecker
+compile`. Here comes the first batch of diagnostics.
 
 ## Annotating possible `null` references
 
-Scroll upwards through the verbose output for a bit, and there is this:
+Scroll upwards over the verbose output for a bit, and there is this:
 
 ```
 ...
@@ -61,10 +61,18 @@ public class NamedEntity extends BaseEntity {
 ```
 
 Recall that the Checker Framework assumes unannotated references to be non-null
-by default. We saw that this is a sane assumption in light of what I called
-null-safe programming. Here, `name` is definitely `null` when we instantiate
-`NamedEntity`. We must make the nullability explicit (nullable is the marked
-case).
+by default. The ‘name’ field is implicitly of type `@NonNull String name`.
+
+A field can only be `@NonNull` if it is initialised to some non-null value. That
+doesn't happen here.
+
+```java
+NamedEntity noNameEntity = new NamedEntity();
+```
+
+`noNameEntity` will always have `name` set to null, making the `@NonNull`
+assumption incorrect. So, `name` is really `@Nullable` and we must make that
+explicit.
 
 ```java
     @Column(name = "name")
@@ -72,10 +80,9 @@ case).
     private String name;
 ```
 
-Mutable fields like this one often come with getters and setters. `@Nullable`
-will propagate outwards. If the field may be null, the getter may return null,
-and the setter may accept null (run the checker again to see if this reasoning
-is right).
+Mutable fields like this one often come with getters and setters. If the field
+may be null, the getter may return null, and the setter may accept null (run the
+checker again to see if this reasoning is right).
 
 Again, we make explicit that these references may be `null`.
 
