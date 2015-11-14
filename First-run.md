@@ -61,18 +61,17 @@ public class NamedEntity extends BaseEntity {
 ```
 
 Recall that the Checker Framework assumes unannotated references to be non-null
-by default. The ‘name’ field is implicitly of type `@NonNull String name`.
-
-A field can only be `@NonNull` if it is initialised to some non-null value. That
-doesn't happen here.
+by default. The ‘name’ field is implicitly of type `@NonNull String name`. But a
+field can only be `@NonNull` if it is initialised to some non-null value, and
+that doesn't happen here.
 
 ```java
 NamedEntity noNameEntity = new NamedEntity();
 ```
 
 `noNameEntity` will always have `name` set to null, making the `@NonNull`
-assumption incorrect. So, `name` is really `@Nullable` and we must make that
-explicit.
+assumption incorrect. So, `name` is really `@Nullable` and that is what we must
+now make explicit.
 
 ```java
     @Column(name = "name")
@@ -84,7 +83,7 @@ Mutable fields like this one often come with getters and setters. If the field
 may be null, the getter may return null, and the setter may accept null (run the
 checker again to see if this reasoning is right).
 
-Again, we make explicit that these references may be `null`.
+Again, we express the nullability of these references with `@Nullable`.
 
 ```java
     @Nullable public String getName() {
@@ -96,8 +95,18 @@ Again, we make explicit that these references may be `null`.
     }
 ```
 
-By the way, for very short one-line methods like these I like putting the
-annotation inline, this is just a matter of taste.
+Notice how I’m putting the annotation on the field and on the method. This is
+equivalent to putting the annotation on the type directly, as in the following
+snippet, and is mostly a matter of style. With the JSR 308 annotations I am
+using, type use annotation is not available to me, though.
+
+```java
+    private @Nullable String name;
+    public @Nullable String getName() { ... }
+```
+
+By the way, for very short one-line methods like these I like putting the method
+annotations inline, this is just a matter of taste.
 
 ## Iterate
 
@@ -111,13 +120,45 @@ in the same way. This amounts to annotating
 *   getters
 *   setters
 
-as `@Nullable`. I have committed my changes in **commit
+as `@Nullable`.
+
+I have committed my changes in **commit
 [`55f641c`](https://github.com/glts/safer-spring-petclinic/commit/55f641cbf6d6cee7c809421e2863978da2370e78)**.
 
-As a side note on good design, When designing value classes like these it is
-usually best to make them immutable.
+This commit is quite big. The annotation work we had to do on the entities was
+considerable, I count about 45 `@Nullable` annotations. The good news is that
+this was already the bulk of `@Nullable` annotations in this tutorial. Still,
+let’s take a moment to understand what required so much work.
 
-Moving on. The annotation work we had to do on the entities was quite big, but
-relax: this was already the bulk of `@Nullable` annotations in this tutorial.
+The annotations we introduced all had to be placed on the attributes of database
+entities. Enterprisey applications like the Pet Clinic often rely on the [Java
+Persistence
+API](https://jcp.org/aboutJava/communityprocess/final/jsr338/index.html) (JPA)
+to integrate with a persistence back-end. Unfortunately, the JPA is a venerable
+spec that is heavily dependent on mutable objects.
 
-Run the checker again – `mvn -Pchecker compile` – ...
+```java
+Pet pet = new Pet();
+pet.setName("Fip");
+pet.setOwner(owner);
+```
+
+From a modern programming perspective this is unfortunate. Nowadays we are much
+more aware of the benefits of immutable value classes. A modern design for an
+entity like `Pet` or `Owner` might include a builder or static factory and
+ensure that fields required to be non-null by the business domain could be
+enforced to be non-null on the language level.
+
+```java
+Pet pet = Pet.builder()
+        .withName("Fip")
+        .withOwner(owner)
+        .build();
+```
+
+Whenever a programming model conflicts with null-safe programming practice, then
+integrating the Checker Framework's conceptualisation of nullness will result in
+more work ...
+
+Let’s move on. Run the checker again on the improved code, `mvn -Pchecker
+compile`, we’re about to uncover [[a first bug|A-bug-discovered]].
