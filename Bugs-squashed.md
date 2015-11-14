@@ -2,13 +2,15 @@
 
 There are a few remaining bugs to squash before we can wrap this up.
 
+Run `mvn -Pchecker compile` and take a look at the errors around the middle.
+
 ## Missing null checks
 
-The ‘dereferences of possibly-null reference’ in
+The half a dozen reports of `dereference of possibly-null reference` in
 [`JdbcPetRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/da8d9aa69dd6e72257e0a836361268e797ed79b2/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L130-L132)
 and
 [`JdbcVisitRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/da8d9aa69dd6e72257e0a836361268e797ed79b2/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java#L76-L78)
-can be dealt with swiftly.
+all look very much the same and can be dealt with swiftly.
 
 Before:
 
@@ -22,7 +24,7 @@ Before:
     }
 ```
 
-And after:
+After:
 
 ```java
     private MapSqlParameterSource createVisitParameterSource(Visit visit) {
@@ -37,44 +39,68 @@ And after:
     }
 ```
 
-Not an improvement to be proud of – a better investment of time might have been
-to perform proper argument validation everywhere. (Defocusing for a moment it is
-not hard to see that the entire app doesn’t do particularly robust argument
-validation.) We commit this in **commit
+Rather lazy how the author of this code chained calls on nullable methods. We
+fix this broken code by adding the necessary null checks.
+
+This is not an improvement to be too proud of – a better investment of time
+might have been to perform proper argument validation everywhere. Defocusing for
+a moment it is not hard to see that the Pet Clinic codebase doesn’t do
+particularly robust argument validation.
+
+We commit this as the eleventh **commit
 [`2d795dd`](https://github.com/glts/safer-spring-petclinic/commit/2d795ddcfa6d7ff98ff46e5c3192c346b5123ad0)**
 and move on. Five to go.
 
 ## Unboxing of null
 
-Next on the list is a potential ‘unboxing of nullable’ in
-[`EntityUtils`](https://github.com/glts/safer-spring-petclinic/blob/2d795ddcfa6d7ff98ff46e5c3192c346b5123ad0/src/main/java/org/springframework/samples/petclinic/util/EntityUtils.java#L47).
+Next on the list is a potential ‘unboxing of nullable’ in `EntityUtils.getById`
+on [line
+47](https://github.com/glts/safer-spring-petclinic/blob/2d795ddcfa6d7ff98ff46e5c3192c346b5123ad0/src/main/java/org/springframework/samples/petclinic/util/EntityUtils.java#L47).
 
-```java
-entity.getId() == entityId
+```
+[ERROR] src/main/java/org/springframework/samples/petclinic/util/EntityUtils.java:
+[47,29] [unboxing.of.nullable] unboxing a possibly-null reference entity.getId()
 ```
 
-What happens when the entity’s ID is `null` ...
+```java
+        if (entity.getId() == entityId && entityClass.isInstance(entity)) {
+```
 
-This error is again due to poor argument validation. Still we can make the
-comparison null safe by boxing the primitive and then using `equals` instead of
-`==`.
+The first expression, `entity.getId() == entityId`, compares `Integer` to `int`.
+What’s wrong with that?
+
+Unboxing a boxed primitive can result in a `NullPointerException`. Don’t worry
+if you’re not familiar with this Java gotcha. The `==` comparison here will be
+done in `int`, requiring unboxing of the `Integer` object. In case
+`entity.getId()` is null we will attempt to unbox `null`, earning us a
+`NullPointerException`.
+
+This is another error that is ultimately due to poor argument validation. Let’s
+not worry and simply make the comparison null safe by boxing the primitive and
+then using `equals` instead of `==`. I propose this as the replacement
+expression:
 
 ```java
 Integer.valueOf(entityId).equals(entity.getId())
 ```
 
-Committing this as **commit
-[`fd848ce`](https://github.com/glts/safer-spring-petclinic/commit/fd848ce61e618e4045d15a08ed44ba43c8dad7df)**.
+Committing this as the twelfth **commit
+[`fd848ce`](https://github.com/glts/safer-spring-petclinic/commit/fd848ce61e618e4045d15a08ed44ba43c8dad7df)**,
+but not without making a mental note to write a test. Some day.
 
-After another **commit
-[`77ad340`](https://github.com/glts/safer-spring-petclinic/commit/77ad34043a58a938ff85c167d7a57f44287cde7e)**
-(bit tricky this one, can you explain why the fix works?), there is another
+## Success
+
+I will pass over the small change required in
+[`PetController`](https://github.com/glts/safer-spring-petclinic/blob/fd848ce61e618e4045d15a08ed44ba43c8dad7df/src/main/java/org/springframework/samples/petclinic/web/PetController.java#L80)
+which I committed in **commit
+[`77ad340`](https://github.com/glts/safer-spring-petclinic/commit/77ad34043a58a938ff85c167d7a57f44287cde7e)**.
+(Bit tricky this one, can you explain why the fix works?)
+
+, there is another
 possible null dereference in
 [`PetTypeFormatter`](https://github.com/glts/safer-spring-petclinic/blob/77ad34043a58a938ff85c167d7a57f44287cde7e/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L59).
 
 ... another NPE averted
-
-## Success
 
 It’s two left and we’re done
 
