@@ -74,18 +74,19 @@ the proper reasoning before applying the `@SuppressWarnings` chloroform.
 
 The [`assert`
 statement](http://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html)
-is a useful but underused feature of Java. `assert` is usually used to express some invariant,
-something we know to be true (unless our logic is faulty). The Checker Framework
-understands and honours propositions made with `assert`.
+is a useful but underused feature of Java. `assert` is usually used to express
+some invariant, something known to be true (unless our logic is faulty). The
+Checker Framework understands and honours propositions made with `assert`.
 
-Personally, I find `assert` works best when combined with the flag
-[`-AassumeAssertionsAreEnabled`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#type-refinement-assertions).
-Without this flag, the Checker Framework only considers `assert` statements that
-have a special string key as the message (see [this
-section](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#assumeassertion)
-in the manual). Personally, I prefer to forgo this special assertion message
-device and simply assume that assertions are enabled. (I also run all my JVMs
-with
+When using the Checker Framework, I find `assert` works best when combined with
+the
+[`-AassumeAssertionsAreEnabled`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#type-refinement-assertions)
+flag. Without this flag, the Checker Framework only considers `assert`
+statements that have a special
+[`"@AssumeAssertion(...)"`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#assumeassertion)
+string key as the message. Personally, I prefer to forgo this special assertion
+message device and simply assume that assertions are enabled. (I also run all my
+JVMs with
 [`-ea`](http://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html#BABDJJFI)
 but that may be just me.)
 
@@ -104,16 +105,22 @@ Let’s see how this works. Open `JdbcPetRepositoryImpl` on [line
             throw new ObjectRetrievalFailureException(Pet.class, id);
         }
 
-        // ...
+        // line 100:
+        List<Visit> visits = this.visitRepository.findByPetId(pet.getId());
+```
 
-        List<Visit> visits = this.visitRepository.findByPetId(pet.getId());   // line 100
+```
+[ERROR] src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java:
+[100,72] [argument.type.incompatible] incompatible types in argument.
+  found   : @Initialized @Nullable Integer
+  required: @Initialized @NonNull Integer
 ```
 
 The Checker complains that `pet.getId()` is nullable, but `findByPetId` does not
-accept a null argument. Inspecting the code we see that `pet` at this point will
-always be a `Pet` instance populated from the database, so it must have an ID –
-the ID cannot be `null`. We can express this knowledge about the code with an
-`assert` statement:
+accept a null argument. Inspecting the code we realise that `pet` at this point
+will always be a `Pet` instance populated from the database, so it must have an
+ID – the ID cannot be `null`. We can express this knowledge about the code with
+an `assert` statement:
 
 ```java
         Integer petId = pet.getId();
@@ -123,7 +130,7 @@ the ID cannot be `null`. We can express this knowledge about the code with an
 
 The error in `JdbcOwnerRepositoryImpl` on [line
 112](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java#L112)
-is quite similar.
+is similar.
 
 ```java
     public void loadPetsAndVisits(final Owner owner) {
@@ -134,9 +141,13 @@ is quite similar.
 ```
 
 By default, values in `Map` must not be null, but `owner.getId` is annotated to
-be `@Nullable`. `loadPetsAndVisits` is a method used only locally (make it
-`private`), and all paths to the method obtain the `owner` from the database.
-Again we are sure, that given our knowledge of this code ...
+be `@Nullable`.
+
+Try to track all incoming calls to `loadPetsAndVisits` in your text editor or
+IDE. You will find that this method is used only locally (make it `private`),
+and on all paths leading to it, `owner` has been populated with an owner from
+the database. Database primary keys are definitely not null, so again we are
+confident that `getId` cannot ever return null:
 
 ```java
     private void loadPetsAndVisits(final Owner owner) {
@@ -163,11 +174,11 @@ Blindingly obvious for us but the Checker needs a little help.
 ```
 
 As before, `owner.getLastname` carries the `@Nullable` annotation, but
-`findOwnerByLastName` does not accept a null argument. It is true that we’ve
-just ruled out this case in the guard block above, but the checker does not
-understand the special relationship between the getters and setters. Once we’re
-past the `owner.getLastName() == null` guard an assertion that the last name is
-now not null is necessary.
+`findOwnerByLastName` does not accept a null argument. Clearly, the `if
+(owner.getLastname() == null)` guard block has just ruled out a `null` last
+name, but the Checker does not understand the special relationship between the
+getters and setters. Once we’re past the `owner.getLastName() == null` guard an
+assertion that the last name is now not null is necessary.
 
 I have committed all this in the tenth **commit
 [da8d9aa](https://github.com/glts/safer-spring-petclinic/commit/da8d9aa69dd6e72257e0a836361268e797ed79b2)**.
