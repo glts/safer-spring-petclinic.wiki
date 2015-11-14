@@ -61,7 +61,7 @@ command-line flags. Two of the more useful flags are
 
 *   [`-Alint`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#alint),
     which turns on additional optional safety checks; and
-*   [`-Awarn`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#checker-options),
+*   [`-Awarns`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#checker-options),
     which turns errors into warnings, so that compilation succeeds
     notwithstanding any errors found.
 
