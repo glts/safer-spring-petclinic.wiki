@@ -58,8 +58,9 @@ well](https://github.com/google/guava/wiki/UsingAndAvoidingNullExplained). The
 banal truth is if you don’t use `null` you won’t get `NullPointerException`s. A
 number of strategies exist to avoid using `null`, such as using null-objects
 instead, preferring immutable value objects whose fields are never `null`,
-returning empty collections and `Optional` instead of `null`, and failing fast
-when receiving `null` arguments.
+returning empty collections or
+[`Optional`](http://docs.oracle.com/javase/8/docs/api/java/util/Optional.html)
+instead of `null`, and failing fast when receiving `null` arguments.
 
 So, if modern programming practice shuns `null` it follows that all references
 are not null by default: something that's nullable is exceptional – it is the
