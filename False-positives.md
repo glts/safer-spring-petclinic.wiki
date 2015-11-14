@@ -39,12 +39,17 @@ public class JpaPetRepositoryImpl implements PetRepository {
 Indeed, `em` is not initialised, but it must also be non-null or else the call
 to `em.find` in `findById` could never succeed.
 
-Well, we know that as long as the application is configured correctly, the
-`EntityManager` instance is going to be *injected* as part of the application
-wiring. Unfortunately, the Checker Framework doesn’t know this and there is no
+Well, we know that in JPA, which these repository classes use, an
+[`EntityManager`](http://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html)
+annotated with
+[`@PersistenceContext`](http://docs.oracle.com/javaee/7/api/javax/persistence/PersistenceContext.html)
+is meant to be *injected* at run-time during application wiring at start-up. We
+know that as long as the application is configured correctly, the application
+container will ensure that `em` holds a reference to an `EntityManager` at
+run-time. Unfortunately, the Checker Framework doesn’t know this and there is no
 clean way of expressing this.
 
-In this case, suppression of warning is the only option. We can use the JDK
+In this case, suppressing the error is the best option. We can use the JDK
 [`@SuppressWarnings`](http://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html)
 annotation and supply the name of the checker as the value (the `initialization`
 checker is part of the Nullness Checker).
@@ -55,8 +60,8 @@ checker is part of the Nullness Checker).
     private EntityManager em;
 ```
 
-I’ve made this change on all four injected `EntityManager` instances of the
-error in the ninth **commit
+I’ve made this change to all four injected `EntityManager` instances in the
+ninth **commit
 [`b5443b5`](https://github.com/glts/safer-spring-petclinic/commit/b5443b5b8f921739b53e9a604c7cc2b90d25253b)**.
 With that we are down to 13 errors.
 
@@ -69,13 +74,22 @@ the proper reasoning before applying the `@SuppressWarnings` chloroform.
 
 The [`assert`
 statement](http://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html)
-is a useful but underused feature of Java. Combined with the flag
-`-AassumeAssertionsAreEnabled` it becomes a useful tool to express ...
+is a useful but underused feature of Java. `assert` is usually used to express some invariant,
+something we know to be true (unless our logic is faulty). The Checker Framework
+understands and honours propositions made with `assert`.
 
-I’m going to pick three interesting instances where `assert` ... the errors in
-the Controller classes and the errors in the corresponding JDBC repositories.
+Personally, I find `assert` works best when combined with the flag
+[`-AassumeAssertionsAreEnabled`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#type-refinement-assertions).
+Without this flag, the Checker Framework only considers `assert` statements that
+have a special string key as the message (see [this
+section](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#assumeassertion)
+in the manual). Personally, I prefer to forgo this special assertion message
+device and simply assume that assertions are enabled. (I also run all my JVMs
+with
+[`-ea`](http://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html#BABDJJFI)
+but that may be just me.)
 
-Open `JdbcPetRepositoryImpl` on [line
+Let’s see how this works. Open `JdbcPetRepositoryImpl` on [line
 100](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L100).
 
 ```java
