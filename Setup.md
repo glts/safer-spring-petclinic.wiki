@@ -21,9 +21,17 @@ git checkout initial
 ```
 
 This is our codebase. Now is a good time to check if we’re starting out all
-green. Before we do, let’s make a first **commit
-[`e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)**
-and upgrade to Java 8.
+green.
+
+Before we do, let’s upgrade to Java 8. In the POM, change `java.version` to
+`1.8`. I’ve made that my first **commit
+[`e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)**.
+
+
+```diff
+-        <java.version>1.7</java.version>
++        <java.version>1.8</java.version>
+```
 
 In the project root, run the `install` Maven goal.
 
@@ -44,9 +52,8 @@ mvn tomcat7:run
 
 Open a browser at `http://localhost:9966/petclinic/`. This is the Pet Clinic.
 
-You can browse around a little to get familiar with the app. (‘Franklin’ is a
-name you can enter on the ‘Find Owners’ page.) Hit Control-C to stop the web
-server when you’re done.
+You can browse around a little to get familiar with the app. Hit Control-C to
+stop the web server when you’re done.
 
 ## JSR 305 annotations
 
@@ -57,10 +64,11 @@ and
 are provided by the Checker Framework in the package
 `org.checkerframework.checker.nullness.qual`. However, I am going to use the
 equivalent annotations from the [JSR 305](https://jcp.org/en/jsr/detail?id=305)
-effort. JSR 305, ‘Annotations for Software Defect Detection’, was an attempt to
-standardise annotations like `@Nullable`. Unfortunately, this effort fizzled
-out. Still, it is the closest thing to a standard that we have today. (The
-official repository is at <https://code.google.com/p/jsr-305/>.)
+effort instead. Nullness annotations have been reinvented a few times. JSR 305,
+‘Annotations for Software Defect Detection’, was an attempt to standardise these
+annotations. Unfortunately, this effort fizzled out. Still, it is the closest
+thing to a standard that we have today. (The official repository is at
+<https://code.google.com/p/jsr-305/>.)
 
 The JSR 305 annotations have a nicer package name (`javax.annotation`) than the
 ones from the Checker Framework, but bear in my mind that they are less
@@ -72,11 +80,20 @@ with the JSR 305 annotations.
 private @NonNull List<@Nullable String> list;
 ```
 
-Anyway, I’m adding the relevant JAR in the `<dependencies>` section in the POM
-in my second **commit
+Anyway, I’m adding the appropriate `<dependency>` in the POM in my second
+**commit
 [`7d039ae`](https://github.com/glts/safer-spring-petclinic/commit/7d039aea685824e4369d6a80c4799d7d03821ae1)**.
-If you use the Checker Framework annotations substitute the appropriate
-dependency instead:
+
+```xml
+<dependency>
+  <groupId>com.google.code.findbugs</groupId>
+  <artifactId>jsr305</artifactId>
+  <!-- no version necessary, provided by io.spring.platform:platform-bom -->
+</dependency>
+```
+
+If you decide to use the Checker Framework annotations substitute the
+corresponding dependency from the Checker Framework:
 
 ```xml
 <dependency>
@@ -164,8 +181,8 @@ dependencies, and activate the `NullnessChecker` annotation processor during
 compilation.
 
 The dependencies are declared with `provided` scope, meaning that they won’t be
-bundled with the final WAR artefact. We want to use them during compilation
-only.
+bundled with the final WAR artefact. Checking will be confined to the
+compilation phase.
 
 The Checker Framework comes with an *annotated JDK 8*, and we’re putting it on
 the classpath for the annotation processor. The annotated JDK contains the
