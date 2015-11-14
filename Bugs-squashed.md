@@ -76,7 +76,7 @@ done in `int`, requiring unboxing of the `Integer` object. In case
 `NullPointerException`.
 
 This is another error that is ultimately due to poor argument validation. Let’s
-not worry and simply make the comparison null safe by boxing the primitive and
+not worry and simply make the comparison null-safe by boxing the primitive and
 then using `equals` instead of `==`. I propose this as the replacement
 expression:
 
@@ -96,24 +96,77 @@ which I committed in **commit
 [`77ad340`](https://github.com/glts/safer-spring-petclinic/commit/77ad34043a58a938ff85c167d7a57f44287cde7e)**.
 (Bit tricky this one, can you explain why the fix works?)
 
-, there is another
-possible null dereference in
-[`PetTypeFormatter`](https://github.com/glts/safer-spring-petclinic/blob/77ad34043a58a938ff85c167d7a57f44287cde7e/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L59).
+todo explain it!
 
-... another NPE averted
+```java
+        if (StringUtils.hasLength(pet.getName()) && pet.isNew()
+                && owner.getPet(pet.getName(), true) != null) {
+            result.rejectValue("name", "duplicate", "already exists");
+        }
+```
 
-It’s two left and we’re done
+The Checker Framework reports another plain-as-day possible null dereference in
+`PetTypeFormatter.parse` on [line
+59](https://github.com/glts/safer-spring-petclinic/blob/77ad34043a58a938ff85c167d7a57f44287cde7e/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L59).
 
-...
+```java
+        for (PetType type : findPetTypes) {
+            if (type.getName().equals(text)) {    // line 59
+                return type;
+            }
+        }
+```
 
-Finally `mvn -Pchecker compile` succeeds. After 16 commits we have reached
-‘BUILD SUCCESS’.
+The JDK offers
+[`Objects.equals`](http://docs.oracle.com/javase/8/docs/api/java/util/Objects.html#equals-java.lang.Object-java.lang.Object-)
+for null-safe reference comparison, and it is just a perfect fit here.
+
+```diff
+-            if (type.getName().equals(text)) {
++            if (Objects.equals(type.getName(), text)) {
+```
+
+Committed as the fourteenth **commit
+[`07d0b64`](https://github.com/glts/safer-spring-petclinic/commit/07d0b6414c5c4d0aa2010b900569be9f18621e8b)**.
+Another `NullPointerException` averted.
+
+It’s two left and we’re done.
+
+```
+[ERROR] src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java:
+[44,20] [return.type.incompatible] incompatible types in return.
+  found   : null
+  required: @Initialized @NonNull Integer
+[ERROR] src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java:
+[53,31] [return.type.incompatible] incompatible types in return.
+  found   : @Initialized @Nullable String
+  required: @Initialized @NonNull String
+[INFO] 2 errors
+```
+
+The statement on [line
+44](https://github.com/glts/safer-spring-petclinic/blob/07d0b6414c5c4d0aa2010b900569be9f18621e8b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java#L44)
+of `JdbcPetVisitExtractor` reads `return null;`. states an return type
+incompatibility rather precisely. The method signature reads, with implied
+`@NonNull` added
+
+```java
+protected @NonNull Integer mapForeignKey(@NonNull ResultSet rs)
+```
+
+A method that may return null is `@Nullable` and that’s what we need to make
+explicit by annotating it `@Nullable`.
+
+And with that, finally, `mvn -Pchecker compile` succeeds. After 16 commits we
+have reached ‘BUILD SUCCESS’.
 
 Are we now bug-free? Some closing thoughts on the [[next page|Bug-free?]].
 
 **An exercise for the reader.** `mvn -Pchecker install` still does not succeed,
 because we haven’t checked the *test* source yet. (`mvn compile` only compiles
 the production source.) Try resolving all errors in the tests too.
+
+todo fix these commit hashes
 
 My solution is in the final three commits, **commit
 [`aaaaefd`](https://github.com/glts/safer-spring-petclinic/commit/aaaaefda991b9f436dc8b0a13ed9444d59cf5a45)**,
