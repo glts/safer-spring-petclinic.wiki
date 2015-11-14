@@ -170,23 +170,24 @@ strikes us as we glance at
     }
 ```
 
-Haven’t we fixed this bug before. We did in our first bugfix commit
-([`ac6f454`](https://github.com/glts/safer-spring-petclinic/commit/ac6f454c48572468136c0b0eb5916037163ffe63)),
-and we apply the same fix in our sixteenth **commit
+Haven’t we fixed this bug before? We did in our very first bugfix commit
+([`ac6f454`](https://github.com/glts/safer-spring-petclinic/commit/ac6f454c48572468136c0b0eb5916037163ffe63)).
+There we used `Objects.toString` to coerce the nullable return type of
+`getName()` to a non-null `String`. We can apply the same fix here and make this
+our sixteenth **commit
 [`963645b`](https://github.com/glts/safer-spring-petclinic/commit/963645b7291e4909f6fa997f46751022289b4441)**.
 
-And with that, finally, `mvn -Pchecker compile` succeeds. After 16 commits we
-have reached ‘BUILD SUCCESS’.
+And with that, finally, `mvn -Pchecker compile` succeeds. We have reached ‘BUILD
+SUCCESS’. A 1600 lines-of-code codebase made null-safe – it wasn't that much
+work after all.
 
 Are we now bug-free? Some closing thoughts on the [[next page|Bug-free?]].
 
-***
+----
 
 **An exercise for the reader.** `mvn -Pchecker install` still does not succeed,
 because we haven’t checked the *test* source yet. (`mvn compile` only compiles
 the production source.) Try resolving all errors in the tests too.
-
-todo fix these commit hashes
 
 My solution is in the final three commits, **commit
 [`6f0ede7`](https://github.com/glts/safer-spring-petclinic/commit/6f0ede741a32968bfc8fe19178689ef7f0779951)**,
