@@ -5,55 +5,58 @@ let us look at our achievements in numbers.
 
 ## Some stats
 
-It might be interesting to look at some figures of our little project.
+Here are some key figures about our little project.
 
 *   1600 <abbr title="source lines of code">SLOC</abbr> (3200 <abbr
     title="lines of code">LOC</abbr>) analysed
 *   187 lines of
     [churn](https://github.com/glts/safer-spring-petclinic/compare/initial...master)
     in 19 commits
-*   46 `@Nullable` annotations
+*   46 `@Nullable` annotations added
 *   10 bugs fixed, that is possible `NullPointerException`s averted
 *   6 assertions added
-*   6 warning suppressed in code
+*   6 nullness warnings suppressed in code
 
 Of the 46 `@Nullable` annotations that we introduced only one was outside of
-the mutable entity classes.
+the mutable entity classes. We talked about how state in the entity classes is
+nullable and mutable through and through, running in the face of the modern aim
+for immutability and non-nullness everywhere.
 
-mention nullness annotations per loc
+Disregarding the entity classes, I think we can be pretty happy with the
+results: we did prevent ten actual `NullPointerException`s, and paid for it with
+only a small handful of code changes.
 
 ## What we have achieved
 
 The promise of the Nullness Checker was that when no more errors are reported no
-`NullPointerException`s can occur at run-time. I think we can say that the
-changes we made we did make with confidence.
+`NullPointerException`s can occur at run-time.
 
-The warnings we suppressed were in the dependency injection mechanism ...
+I think we can say that the changes we made we did make with confidence. Errors
+suppressed through assertions or `@SuppressWarnings` all seemed to be safe.
+There are however two aspects that I think I must point out.
 
-However, the `-AskipUses` flag that we used to silence warnings in code that we
-don't control is a heavy tool. The result is that `NullPointerException`s are
-still possible, but they will only happen at the boundaries between our
-annotated system and the mistaken library use.
+*   `-AskipUses` flag that we used to silence warnings in code that we don't
+    control is a heavy tool. The result is that `NullPointerException`s are
+    still possible, but they will only happen at the boundaries between our
+    annotated system and the mistaken library use.
 
-Conversely, any future client modules designed to use our public APIs will be
-able to enjoy compile-time null-safety. I think we can be happy with this
-achievement.
+    Conversely, any future client modules designed to use our public APIs will
+    be able to enjoy compile-time null-safety. I think we can be happy with this
+    achievement. todo
 
-outlook, end, link to references
+*   Superficiality of improvements. The Pet Clinic codebase is now reasonably
+    null-safe, but if you have glanced over the code above and below the code
+    that we touched, you’ll have noticed that there are more problems.
 
-## Outlook
+    Argument validation is especially poor and Javadoc insofar as it does at all
+    exist often leaves it unspecified what may and may not be null. Here, the
+    code would profit from more extensive refactoring.
 
-At the time of writing, the Checker Framework has not yet arrived in the
-mainstream Java community. In any case, other competing or complementary static
-analysis tools are also worth investigating. Some well-known names with various
-scope are [SonarQube](http://www.sonarqube.org/),
-[FindBugs](http://findbugs.sourceforge.net/), [PMD](https://pmd.github.io/),
-[Error Prone](http://errorprone.info/).
+It is clear that an endeavour such as this one, making the Pet Clinic null-safe,
+is dependent on priorities and resources available.
 
-IDEs like
-[Eclipse](https://www.eclipse.org/eclipse/news/4.5/jdt.php#JavaCompiler) and
-[IntelliJ
-IDEA](http://blog.jetbrains.com/idea/2014/10/automatic-notnullnullablecontract-inference-in-intellij-idea-14/)
-have also gained excellent nullness inference capabilities in recent years. The
-Checker Framework plugin for Eclipse has worked well for me and can be used
-without even touching a Maven POM.
+todo
+
+Here the tutorial ends. I hope you enjoyed it!
+
+I have some additional links in the [[References]] section.
