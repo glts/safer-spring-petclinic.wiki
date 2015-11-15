@@ -1,3 +1,4 @@
+
 # Our mission
 
 The goal of this tutorial is to learn how to use the Checker Framework, and
@@ -41,10 +42,10 @@ String`). We can think of these annotations as constituting a ‘pluggable type
 system’. The Nullness Checker operates by checking that the program is type-safe
 with respect to nullness.
 
-Now, it would be pretty tedious if we had to annotate every reference in our
-code as either `@Nullable` or `@NonNull`. As a convenience, the Nullness Checker
-makes a reasonable default assumption about references: every unannotated
-reference is assumed to be `@NonNull`.
+Now, it would be pretty tedious if we had to annotate every reference type in
+our code as either `@Nullable` or `@NonNull`. As a convenience, the Nullness
+Checker makes a reasonable default assumption about references: every
+unannotated reference is assumed to be `@NonNull`.
 
 Just to make sure we’re on the same page, a quick word on why assuming
 `@NonNull` by default makes sense: let’s talk about null-safe programming
