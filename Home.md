@@ -88,15 +88,14 @@ and its promise is to eliminate all nullness errors like the
 
 This is an interactive tutorial for you to follow along on your machine.
 
-*   We will check out the code, set up a project, and set up the Checker
-    Framework.
-*   The checker will find errors and we will interpret the diagnostics, discuss,
-    and fix some bugs.
+*   We will set up a little real-world project and incorporate the Checker
+    Framework into the build. The Checker will report errors, and we will
+    interpret the diagnostics, discuss, and fix some bugs.
 *   The entire play-along part is encapsulated nicely in the [Git
     log](https://github.com/glts/safer-spring-petclinic/commits/master) for
     reference.
 *   I promise to give a summary of achievements (annotations added, bugs fixed)
     [[at the end|Bug-free?]].
 
-With that said, we can proceed to the mission statement on the
+With that said, let’s proceed to the mission statement on the
 [[next page|Our-mission]].
