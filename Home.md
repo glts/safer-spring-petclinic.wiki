@@ -56,8 +56,9 @@ This is where the Checker Framework comes in.
 The [Checker Framework](http://checkerframework.org/) is a static analysis tool
 for people who care deeply about safe, correct code.
 
-The Checker Framework consists of a number of ‘checkers’ (technically,
-[annotation
+The Checker Framework consists of a number of
+‘[checkers](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#introduction)’
+(technically, [annotation
 processors](http://docs.oracle.com/javase/8/docs/api/javax/annotation/processing/package-summary.html))
 that hook into the compilation process. Each checker makes a promise to check
 something at compile time that would normally only be detected at run-time.
