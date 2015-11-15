@@ -33,21 +33,21 @@ and the signature of `getTitle`, if it might return `null`, is properly
 public @Nullable String getTitle()
 ```
 
-In a sense, these annotations are like an additional type system placed on top
-of the Java one, making it more precise. Something that has a type that includes
-the `null` value (the result of `getTitle`, `@Nullable String`) is not
-compatible with a type that cannot hold a `null` value (the argument of
-`makeSlug`, `@NonNull String`). We can think of these annotations as
-constituting a ‘pluggable type system’. The Nullness Checker operates by
-checking that the program is type-safe with respect to nullness.
+In a sense, these annotations are like an additional, refined type system placed
+on top of the Java one. Something that has a type that includes the `null` value
+(the result of `getTitle`, `@Nullable String`) is evidently not compatible with
+a type that cannot hold a `null` value (the argument of `makeSlug`, `@NonNull
+String`). We can think of these annotations as constituting a ‘pluggable type
+system’. The Nullness Checker operates by checking that the program is type-safe
+with respect to nullness.
 
-It would be pretty tedious if we had to annotate every reference in our code as
-either `@Nullable` or `@NonNull`. As a convenience, the Nullness Checker makes a
-reasonable default assumption about references: every unannotated reference is
-assumed to be `@NonNull`.
+Now, it would be pretty tedious if we had to annotate every reference in our
+code as either `@Nullable` or `@NonNull`. As a convenience, the Nullness Checker
+makes a reasonable default assumption about references: every unannotated
+reference is assumed to be `@NonNull`.
 
 Just to make sure we’re on the same page, a quick word on why assuming
-`@NonNull` by default makes sense: let's talk about null-safe programming
+`@NonNull` by default makes sense: let’s talk about null-safe programming
 practice.
 
 ## Null-safe programming
