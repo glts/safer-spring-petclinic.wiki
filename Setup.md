@@ -1,6 +1,6 @@
 # Setup
 
-I’m assuming you have the following ready.
+Make sure you have the following ready.
 
 *   Java 8
 *   [Maven](https://maven.apache.org)
