@@ -28,6 +28,10 @@ only a small handful of code changes.
 
 ## What we have achieved
 
+In this project, we have integrated the Checker Framework’s Nullness Checker
+into our build and resolved all the errors that were reported. What have we
+achieved by doing this?
+
 The promise of the Nullness Checker was that when no more errors are reported no
 `NullPointerException`s can occur at run-time.
 
@@ -52,8 +56,36 @@ There are however two aspects that I think I must point out.
     exist often leaves it unspecified what may and may not be null. Here, the
     code would profit from more extensive refactoring.
 
+    For example, the following code in
+    [`Owner`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L125-L143)
+    is correct: `name` is dereferenced inside the method, and this is fine,
+    since `name` is of type `@NonNull String` implicitly. In theory this code is
+    perfectly sound, yet from reading the doc comment it is not at all clear
+    whether the creators of this (`public`!) method ever contemplated the case
+    of a `null` argument.
+
+    ```java
+    /**
+     * Return the Pet with the given name, or null if none found for this Owner.
+     *
+     * @param name to test
+     * @return true if pet name is already in use
+     */
+    @Nullable
+    public Pet getPet(String name, boolean ignoreNew) {
+        name = name.toLowerCase();
+        // ...
+    ```
+
+    If safety and correctness is at a prime, likely more work needs to be done.
+
 It is clear that an endeavour such as this one, making the Pet Clinic null-safe,
 is dependent on priorities and resources available.
+
+[quote from FAQ] using the checker framework has a cost ... If the property is
+important to you, is difficult for people to reason about, or has caused
+problems in the past, then you should run that checker. For other properties,
+the benefits may not repay the effort to use it.
 
 todo
 
