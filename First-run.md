@@ -97,7 +97,7 @@ Again, we express the nullability of these references with `@Nullable`.
 
 Notice how I’m putting the annotation on the field and on the method. This is
 equivalent to putting the annotation on the type directly, as in the following
-snippet, and is mostly a matter of style. With the JSR 308 annotations I am
+snippet, and is mostly a matter of style. With the JSR 305 annotations I am
 using, type use annotation is not available to me, though.
 
 ```java
