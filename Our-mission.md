@@ -92,7 +92,7 @@ Enough theory, let’s get started.
 So, our mission is to learn how to use the Nullness Checker, and we’re going to
 learn this by integrating it into a real-world (work with me) project.
 
-We’re going to use the [Spring Framework](http://spring.io)’s [Pet
+We’re going to use a snapshot of the [Spring Framework](http://spring.io)’s [Pet
 Clinic](https://github.com/spring-projects/spring-petclinic) sample web app.
 
 The Pet Clinic is perhaps not the most appealing project, but it does have some
