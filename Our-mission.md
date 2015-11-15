@@ -1,4 +1,3 @@
-
 # Our mission
 
 The goal of this tutorial is to learn how to use the Checker Framework, and
@@ -53,36 +52,38 @@ practice.
 
 ## Null-safe programming
 
-The first rule of null-safe programming is *don’t use `null`*. Others have
-[explained this
-well](https://github.com/google/guava/wiki/UsingAndAvoidingNullExplained). The
-banal truth is if you don’t use `null` you won’t get `NullPointerException`s. A
+The first rule of null-safe programming is *don’t use `null`*.
+
+Simply put, if you don’t use `null` you won’t get `NullPointerException`s.
+Experience tells us that code that doesn’t need to deal with `null` references
+is not only safer, but also more concise. Others have [explained this
+well](https://github.com/google/guava/wiki/UsingAndAvoidingNullExplained). A
 number of strategies exist to avoid using `null`, such as using null-objects
 instead, preferring immutable value objects whose fields are never `null`,
 returning empty collections or
 [`Optional`](http://docs.oracle.com/javase/8/docs/api/java/util/Optional.html)
-instead of `null`, and failing fast when receiving `null` arguments.
+instead of `null`, failing fast when receiving `null` arguments, and limiting
+the scope of nullable references when they cannot be avoided. We won’t go into
+this here, but do check the [[References]] for more on this topic.
 
-So, if modern programming practice shuns `null` it follows that all references
-are not null by default: something that's nullable is exceptional – it is the
-marked case and deserves a special marking. When using the Nullness Checker, you
-can think of all type uses. The Nullness Checker assumes that every type use is
-non-null. In other words, it carries an implicit `@NonNull` annotation.
+Now, not using `null` and making this a guiding principle enables a very useful
+assumption about the nullness of all references. We can assume that *by default,
+references are not `null`*. The marked case that we want to stand out in code is
+really the *nullable* reference. That’s where we must be on our toes and guard
+against attempts to dereference it. That’s where an annotation, `@Nullable`, is
+warranted.
 
-Admittedly, this advice isn’t entirely practical: especially when we deal with
-legacy code, we'll find `null` to be used awfully expansively.
+Helpfully, the Nullness Checker shares this attitude towards nullability. In the
+world view of the Nullness Checker, every type use carries an implicit
+`@NonNull` annotation. Nullable references need to be marked up as `@Nullable`.
+We’ll be reminded of this a couple of times in the course of this tutorial.
 
-One of the questions I was most curious to learn was whether we’d see an
-explosion of annotations in the code, making it hard to read.
-
-On the other hand, everything that may be `null`, is what deserves special
-marking. References that are possibly null need to stand out. There we will need
-to add the `@Nullable` annotation.
-
-Mention that non-null default is modern practice, but it can be difficult to
-apply modern practice to sloppy, null-everywhere legacy code.
-
-todo
+In real-world programming projects, maintaining a null-hostile position isn’t
+always practical, unfortunately: especially when dealing with legacy code, we
+often find `null` to be used awfully expansively. One of the more interesting
+questions we’re going to answer in this tutorial, is how null-safe programming
+practice, enforced at compile time works out on a real-world project: are we
+going to see an explosion of annotations, degrading the readability of our code?
 
 ## The Pet Clinic
 
