@@ -110,7 +110,9 @@ The next step is to integrate the Checker Framework into our build, and activate
 the Nullness Checker.
 
 I think it is best to keep this stuff separate from the original build, so I
-will create a separate Maven profile for compiling with the Checker Framework.
+will create a separate [Maven
+profile](https://maven.apache.org/guides/introduction/introduction-to-profiles.html)
+for compiling with the Checker Framework.
 
 Keeping the Checker Framework compilation separate makes sense for a number of
 reasons. First, the class files that the compiler produces when an annotation
