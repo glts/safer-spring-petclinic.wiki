@@ -53,14 +53,17 @@ This is where the Checker Framework comes in.
 
 ## The Checker Framework
 
-The [Checker Framework](http://checkerframework.org/) consists of a number of
-‘checkers’ (technically, [annotation
+The [Checker Framework](http://checkerframework.org/) is a static analysis tool
+for people who care deeply about safe, correct code.
+
+The Checker Framework consists of a number of ‘checkers’ (technically,
+[annotation
 processors](http://docs.oracle.com/javase/8/docs/api/javax/annotation/processing/package-summary.html))
 that hook into the compilation process. Each checker makes a promise to check
 something at compile time that would normally only be detected at run-time.
-There are checkers for nullness, for regexps, for format strings, and so on. For
-this to work, we need to make some of our knowledge about the code explicit
-through *annotations*.
+There are checkers for nullness, regexps, format strings, synchronisation locks,
+and so on. For this to work, we need to make some of our knowledge about the
+code explicit through *annotations*.
 
 The [Regex
 Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#regex-checker),
