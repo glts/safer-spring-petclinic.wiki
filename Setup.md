@@ -6,9 +6,6 @@ Make sure you have the following ready.
 *   [Maven](https://maven.apache.org)
 *   a text editor or IDE you’re comfortable with
 
-I’m running the command-line commands in a Unix-like environment – give or take
-some minor adjustments this tutorial should also work on Windows.
-
 ## Get the code
 
 Clone this repository and check out the initial commit. I have tagged it as
@@ -20,11 +17,12 @@ cd safer-spring-petclinic
 git checkout initial
 ```
 
-This is our codebase. Now is a good time to check if we’re starting out all
+This is our codebase. Now is a good time to check whether we’re starting out all
 green.
 
-Before we do, let’s upgrade to Java 8. In the POM, change `java.version` to
-`1.8`. I’ve made that my first **commit
+Before we do, let’s upgrade to Java 8. In the
+[POM](https://github.com/glts/safer-spring-petclinic/blob/1b0a29e6a31426588507b92642a146e78bf576a1/pom.xml#L15),
+change `java.version` to `1.8`. I’ve made that my first **commit
 [`e7ab16a`](https://github.com/glts/safer-spring-petclinic/commit/e7ab16a9ddd3ea9557a8d7d4623dd861d15aa188)**.
 
 
@@ -44,7 +42,7 @@ WAR artefact, and installs it in the local Maven repository.) This can take
 quite a while the first time, because all the project’s dependencies need to be
 downloaded. At some point you should see the ‘BUILD SUCCESS’ message.
 
-Then start the web server:
+Now start the web server:
 
 ```
 mvn tomcat7:run
@@ -62,14 +60,14 @@ The annotations
 and
 [`@NonNull`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/NonNull.html)
 are provided by the Checker Framework in the package
-`org.checkerframework.checker.nullness.qual`. However, I am going to use the
-equivalent annotations from the [JSR 305](https://jcp.org/en/jsr/detail?id=305)
-effort instead. Nullness annotations have been reinvented a few times. JSR 305,
-‘Annotations for Software Defect Detection’, was an attempt to standardise these
-annotations. Unfortunately, this effort fizzled out. Still, it is the closest
-thing to a standard that we have today and the Checker Framework understands
-them without trouble. (The official repository is at
-<https://code.google.com/p/jsr-305/>.)
+`org.checkerframework.checker.nullness.qual`. However, in this tutorial I am
+going to deviate a little and use the equivalent annotations from the [JSR
+305](https://jcp.org/en/jsr/detail?id=305) effort instead. Nullness annotations
+have been reinvented a few times. JSR 305, ‘Annotations for Software Defect
+Detection’, was an attempt to standardise these annotations. Unfortunately, this
+effort fizzled out. Still, it is the closest thing to a standard that we have
+today and the Checker Framework understands them without trouble. (The official
+repository is at <https://code.google.com/p/jsr-305/>.)
 
 The JSR 305 annotations have a nicer package name (`javax.annotation`) than the
 ones from the Checker Framework, but bear in my mind that they are less
@@ -93,7 +91,7 @@ Anyway, I’m adding the appropriate `<dependency>` in the POM in my second
 </dependency>
 ```
 
-If you decide to use the Checker Framework annotations substitute the
+Should you decide to use the Checker Framework annotations substitute the
 corresponding dependency from the Checker Framework:
 
 ```xml
@@ -183,17 +181,11 @@ All this does is define a new profile `checker`, add two Checker Framework
 dependencies, and activate the `NullnessChecker` annotation processor during
 compilation.
 
-The dependencies are declared with `provided` scope, meaning that they won’t be
-bundled with the final WAR artefact. Checking will be confined to the
-compilation phase.
+The Checker Framework comes with an annotated JDK 8, to be put on the classpath
+for the annotation processor. The annotated JDK contains the method signatures
+in the JDK, annotated as appropriate with `@Nullable` and `@NonNull`. The
+annotated JDK isn’t strictly necessary but it does help reduce false positives.
 
-The Checker Framework comes with an *annotated JDK 8*, and we’re putting it on
-the classpath for the annotation processor. The annotated JDK contains the
-method signatures in the JDK, annotated as appropriate with `@Nullable` and
-`@NonNull`. The annotated JDK isn’t strictly necessary but it does help reduce
-false positives.
-
-With that set up, the checker profile is ready and can be activated with the
-`-P` flag.
+With that set up, the `checker` profile is ready.
 
 Kick off the build with `mvn -Pchecker compile` and [[turn the page|First-run]].
