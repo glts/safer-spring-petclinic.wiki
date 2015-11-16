@@ -34,13 +34,13 @@ Scroll upwards over the verbose output for a bit, and there is this:
 
 The checker found 18 errors.
 
-The ones at the top seem quite similar. ‘Named entity’, ‘pet’, ‘owner’ ... these
+The ones at the top seem quite similar. ‘Named entity’, ‘pet’, ‘owner’ … these
 are the entities from the domain model of the Pet Clinic.
 
 Open the class in the first error message,
 [`NamedEntity`](https://github.com/glts/safer-spring-petclinic/blob/71fe12968d3f90fbf9759f4edcc7852ea24a134f/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L30).
-The message says that the constructor doesn’t initialise the field `name`. That
-is true, but why is this a problem?
+The message says that the constructor doesn’t initialise the field `name`. True,
+but why is this a problem?
 
 ```java
 @MappedSuperclass
@@ -63,15 +63,14 @@ public class NamedEntity extends BaseEntity {
 Recall that the Checker Framework assumes unannotated references to be non-null
 by default. The ‘name’ field is implicitly of type `@NonNull String name`. But a
 field can only be `@NonNull` if it is initialised to some non-null value, and
-that doesn't happen here.
+that doesn’t happen here.
 
 ```java
 NamedEntity noNameEntity = new NamedEntity();
 ```
 
-`noNameEntity` will always have `name` set to null, making the `@NonNull`
-assumption incorrect. So, `name` is really `@Nullable` and that is what we must
-now make explicit.
+`noNameEntity` will always have `name` set to null. Therefore, `name` is really
+`@Nullable` and that is what we must declare.
 
 ```java
     @Column(name = "name")
@@ -79,11 +78,9 @@ now make explicit.
     private String name;
 ```
 
-Mutable fields like this one often come with getters and setters. If the field
+Mutable fields like this one usually come with getters and setters. If the field
 may be null, the getter may return null, and the setter may accept null (run the
-checker again to see if this reasoning is right).
-
-Again, we express the nullability of these references with `@Nullable`.
+Checker again to see if this reasoning is right). So:
 
 ```java
     @Nullable public String getName() {
@@ -97,8 +94,8 @@ Again, we express the nullability of these references with `@Nullable`.
 
 Notice how I’m putting the annotation on the field and on the method. This is
 equivalent to putting the annotation on the type directly, as in the following
-snippet, and is mostly a matter of style. With the JSR 305 annotations I am
-using, type use annotation is not available to me, though.
+snippet, and is mostly a matter of style. (With the JSR 305 annotations I am
+using, type use annotation is not an option, though.)
 
 ```java
     private @Nullable String name;
@@ -106,7 +103,7 @@ using, type use annotation is not available to me, though.
 ```
 
 By the way, for very short one-line methods like these I like putting the method
-annotations inline, this is just a matter of taste.
+annotations inline, but that’s just a matter of taste.
 
 ## Iterate
 
@@ -135,7 +132,8 @@ entities. Enterprisey applications like the Pet Clinic often rely on the [Java
 Persistence
 API](https://jcp.org/aboutJava/communityprocess/final/jsr338/index.html) (JPA)
 to integrate with a persistence back-end. Unfortunately, the JPA is a venerable
-spec that is heavily dependent on mutable objects.
+old spec heavily dependent on *mutable* objects whose fields are *null by
+default*.
 
 ```java
 Pet pet = new Pet();
@@ -156,9 +154,9 @@ Pet pet = Pet.builder()
         .build();
 ```
 
-Whenever a programming model conflicts with null-safe programming practice, then
-integrating the Checker Framework's conceptualisation of nullness will result in
-more work ...
+The lesson here is that whenever a programming model is at odds with null-safe
+programming practice we talked about earlier, introducing nullness annotations
+can be a lot of work.
 
 Let’s move on. Run the checker again on the improved code, `mvn -Pchecker
 compile`, we’re about to uncover [[a first bug|A-bug-discovered]].
