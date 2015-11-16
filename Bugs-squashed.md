@@ -66,14 +66,15 @@ on [line
         if (entity.getId() == entityId && entityClass.isInstance(entity)) {
 ```
 
-The first expression, `entity.getId() == entityId`, compares `Integer` to `int`.
-What’s wrong with that?
+The conditional expression on the left, `entity.getId() == entityId`, compares
+`Integer` to `int`. What’s wrong with that?
 
-Unboxing a boxed primitive can result in a `NullPointerException`. Don’t worry
-if you’re not familiar with this Java gotcha. The `==` comparison here will be
-done in `int`, requiring unboxing of the `Integer` object. In case
-`entity.getId()` is null we will attempt to unbox `null`, earning us a
-`NullPointerException`.
+Unboxing a boxed primitive can result in a `NullPointerException` – a Java
+language ‘gotcha’ ([JLS
+5.2](http://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.2)). The
+`==` comparison here will be done in `int`, requiring unboxing of the `Integer`
+object. In case `entity.getId()` is null we will attempt to unbox `null`,
+earning us a `NullPointerException`.
 
 This is another error that is ultimately due to poor argument validation. Let’s
 not worry and simply make the comparison null-safe by boxing the primitive and
@@ -137,20 +138,20 @@ It’s two left and we’re done.
 
 The statement on [line
 44](https://github.com/glts/safer-spring-petclinic/blob/07d0b6414c5c4d0aa2010b900569be9f18621e8b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java#L44)
-of `JdbcPetVisitExtractor` reads `return null;`. states an return type
-incompatibility rather precisely. The method signature reads, with implied
-`@NonNull` added
+of `JdbcPetVisitExtractor.mapForeignKey` reads `return null;`. Clearly, null is
+incompatible with the non-null [return type
+`Integer`](https://github.com/glts/safer-spring-petclinic/blob/07d0b6414c5c4d0aa2010b900569be9f18621e8b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java#L42),
+read `@NonNull Integer`:
 
 ```java
 protected @NonNull Integer mapForeignKey(@NonNull ResultSet rs)
 ```
 
 A method that may return null is `@Nullable` and that’s what we need to make
-explicit by annotating it `@Nullable`. This is the fifteenth **commit
+explicit by annotating it as such. This is the fifteenth **commit
 [`1c3c1d6`](https://github.com/glts/safer-spring-petclinic/commit/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d)**.
 
-
-So it has come to this, the final Checker error. A vague notion of déjà vu
+So it has come to this: the final Checker error. A vague notion of déjà vu
 strikes us as we glance at
 [`PetTypeFormatter.print`](https://github.com/glts/safer-spring-petclinic/blob/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L53):
 
@@ -163,9 +164,9 @@ strikes us as we glance at
 
 Haven’t we fixed this bug before? We did in our very first bugfix commit
 ([`ac6f454`](https://github.com/glts/safer-spring-petclinic/commit/ac6f454c48572468136c0b0eb5916037163ffe63)).
-There we used `Objects.toString` to coerce the nullable return type of
-`getName()` to a non-null `String`. We can apply the same fix here and make this
-our sixteenth **commit
+There we used `Objects.toString` to coerce the nullable return type of `getName`
+to a non-null `String`. We can apply the same fix here and make this our
+sixteenth **commit
 [`963645b`](https://github.com/glts/safer-spring-petclinic/commit/963645b7291e4909f6fa997f46751022289b4441)**.
 
 And with that, finally, `mvn -Pchecker compile` succeeds. We have reached ‘BUILD
@@ -177,8 +178,11 @@ Are we now bug-free? Some closing thoughts on the [[next page|Bug-free?]].
 ----
 
 **An exercise for the reader.** `mvn -Pchecker install` still does not succeed,
-because we haven’t checked the *test* source yet. (`mvn compile` only compiles
-the production source.) Try resolving all errors in the tests too.
+because we haven’t checked the *test source* yet. The `compile` Maven goal only
+compiles the production source.
+
+Try resolving all errors in the tests too, by running `mvn -Pchecker
+test-compile`.
 
 My solution is in the final three commits, **commit
 [`6f0ede7`](https://github.com/glts/safer-spring-petclinic/commit/6f0ede741a32968bfc8fe19178689ef7f0779951)**,
