@@ -1,8 +1,8 @@
 # Dealing with libraries
 
 We have eliminated two errors and with that two bugs, but there are still 35
-more to go. But there’s a realisation to be had in the next few error messages,
-and it will cut down our work considerably.
+more to go. Fortunately, there’s a realisation to be had in the next few error
+messages, and it will cut down our work considerably.
 
 ## Unannotated libraries
 
@@ -37,7 +37,7 @@ For example, on the line with the last name the error is:
 The Checker seems to assume that the signature of `ToStringCreator.append` is
 
 ```java
-public @NonNull ToStringCreator append(@NonNull String fieldName, @NonNull Object value)
+public ToStringCreator append(@NonNull String fieldName, @NonNull Object value)
 ```
 
 The assumption that all references are non-null by default makes an other
