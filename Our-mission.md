@@ -59,12 +59,11 @@ Experience tells us that code that doesn’t need to deal with `null` references
 is not only safer, but also more concise. Others have [explained this
 well](https://github.com/google/guava/wiki/UsingAndAvoidingNullExplained). A
 number of strategies exist to avoid using `null`, such as using null-objects
-instead, preferring immutable value objects whose fields are never `null`,
-returning empty collections or
+instead, returning empty collections or
 [`Optional`](http://docs.oracle.com/javase/8/docs/api/java/util/Optional.html)
-instead of `null`, failing fast when receiving `null` arguments, and limiting
-the scope of nullable references when they cannot be avoided. We won’t go into
-this here, but do check the [[References]] for more on this topic.
+instead of `null`, failing fast when receiving `null` arguments, and insisting
+on limiting the scope of nullable references where they cannot be avoided. Check
+the [[References]] for more on this topic.
 
 Now, not using `null` and making this a guiding principle enables a very useful
 assumption about the nullness of all references. We can assume that *by default,
