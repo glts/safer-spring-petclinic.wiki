@@ -43,16 +43,18 @@ Well, we know that in JPA, which these repository classes use, an
 [`EntityManager`](http://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html)
 annotated with
 [`@PersistenceContext`](http://docs.oracle.com/javaee/7/api/javax/persistence/PersistenceContext.html)
-is meant to be *injected* at run-time during application wiring at start-up. We
-know that as long as the application is configured correctly, the application
-container will ensure that `em` holds a reference to an `EntityManager` at
-run-time. Unfortunately, the Checker Framework doesn’t know this and there is no
-clean way of expressing this.
+is meant to be *injected* during application wiring at start-up. We know that as
+long as the application is configured correctly, the application container will
+ensure that `em` holds a reference to an `EntityManager` at run-time.
+Unfortunately, the Checker Framework doesn’t know this and there is no clean way
+of expressing it.
 
 In this case, suppressing the error is the best option. We can use the JDK
 [`@SuppressWarnings`](http://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html)
-annotation and supply the name of the checker as the value (the `initialization`
-checker is part of the Nullness Checker).
+annotation and supply the appropriate suppression key as the value (the
+[Initialization
+Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#initialization-checker)
+is part of the Nullness Checker).
 
 ```java
     @PersistenceContext
@@ -84,9 +86,8 @@ the
 flag. Without this flag, the Checker Framework only considers `assert`
 statements that have a special
 [`"@AssumeAssertion(...)"`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#assumeassertion)
-string key as the message. Personally, I prefer to forgo this special assertion
-message device and simply assume that assertions are enabled. (I also run all my
-JVMs with
+string key as the message. Personally, I prefer to forgo this device and simply
+assume that assertions are enabled. (I also run all my JVMs with
 [`-ea`](http://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html#BABDJJFI)
 but that may be just me.)
 
@@ -140,7 +141,7 @@ is similar.
     }
 ```
 
-By default, values in `Map` must not be null, but `owner.getId` is annotated to
+By default, values in `Map` must not be null, but `Owner.getId` is annotated to
 be `@Nullable`.
 
 Try to track all incoming calls to `loadPetsAndVisits` in your text editor or
@@ -173,7 +174,7 @@ Blindingly obvious for us but the Checker needs a little help.
         // ...
 ```
 
-As before, `owner.getLastname` carries the `@Nullable` annotation, but
+As before, `Owner.getLastname` carries the `@Nullable` annotation, but
 `findOwnerByLastName` does not accept a null argument. Clearly, the `if
 (owner.getLastname() == null)` guard block has just ruled out a `null` last
 name, but the Checker does not understand the special relationship between the
@@ -183,7 +184,6 @@ assertion that the last name is now not null is necessary.
 I have committed all this in the tenth **commit
 [da8d9aa](https://github.com/glts/safer-spring-petclinic/commit/da8d9aa69dd6e72257e0a836361268e797ed79b2)**.
 
-All that remains now are a couple of real bugs, ten to be precise.
-
-Give it a try squashing them yourself or follow me to the discussion on the
-[[next page|Bugs-squashed]], before we wrap up.
+All that remains now is a bunch of real bugs. Give it a try squashing them
+yourself or follow me to the discussion on the [[next page|Bugs-squashed]],
+before we wrap up.
