@@ -10,8 +10,7 @@ Another run of `mvn -Pchecker compile`, another screen full of errors.
 [INFO] ------------------------------------------------------------------------
 ```
 
-37 errors! This could mean that we’re on the right track though: We’re shaking
-out the suspicious null references.
+Let’s take a look.
 
 ## Suspicious code
 
@@ -34,10 +33,10 @@ method](https://github.com/glts/safer-spring-petclinic/blob/55f641cbf6d6cee7c809
 ```
 
 The authors of this method intended ‘named entities’ like `Pet` and `Owner` to
-have their name as their string representation. Reasonable, but they forgot to
-think of a corner case that is now glaringly obvious for us: the name may be
-`null`. We’ve just annotated `getName` as `@Nullable` – but, as the diagnostic
-points out, `toString()` is not nullable and shouldn’t be.
+have their name as their string representation. Seems reasonable, but they
+forgot to think of a corner case that is now glaringly obvious for us: the name
+may be `null`. We’ve just annotated `getName` as `@Nullable` – but, as the
+diagnostic points out, `toString` is not nullable and shouldn’t be.
 
 Imagine that somebody were trying to sort pets by their string representation:
 
@@ -91,12 +90,9 @@ The next error on the screen is in `Owner` on [line
     }
 ```
 
-`getPet` is a public method and therefore a public API, and yet it makes
-assumptions about the current state of the object, which is entirely mutable.
-
-Suspicious. Clearly, if `pet.getName()` can return null, then calling
-`toLowerCase` on it is wrong. The obvious thing to do is to add a null check,
-and that is what I did in my sixth **commit
+A textbook case of a possible null dereference. Clearly, if `pet.getName()` can
+return null, calling `toLowerCase` on it is unsafe. The obvious thing to do is
+to add a null check, and that is what I did in my sixth **commit
 [`01d5c6b`](https://github.com/glts/safer-spring-petclinic/commit/01d5c6b06b5ae874cc0f69e80e583a1088a495af)**
 (again with a test).
 
