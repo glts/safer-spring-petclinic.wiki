@@ -1,9 +1,12 @@
 # References
 
-Some selected references follow.
+**Checker Framework.** [*The Checker Framework
+Manual*](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html),
+links to which I sprinkled throughout the text, is an excellent resource worth
+scrolling through.
 
-**`null`.** Tony Hoare, the inventor of the `null` reference has famously called
-his invention his [‘billion-dollar
+**`null`.** Tony Hoare, the inventor of the `null` reference famously called his
+invention his [‘billion-dollar
 mistake’](http://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare).
 Assorted remarks about the dangers of `null` are pervasive in the printed Java
 literature. Some useful online resources include the Guava wiki page [‘Using and
@@ -14,10 +17,10 @@ references really a bad thing?’](http://programmers.stackexchange.com/q/12777)
 and [‘If null is bad, why do modern languages implement
 it?’](http://programmers.stackexchange.com/q/237697). Discussions of the
 `Optional` class tend to remark on `null` and the problems associated with it:
-I’ve found the articles by Benjamin Winterberg, [‘Avoiding Null Checks in Java
-8’](http://winterbe.com/posts/2015/03/15/avoid-null-checks-in-java/), and by
-Edwin Dalorzo, [‘Java 8 Optional
-Objects’](http://blog.informatech.cr/2013/04/10/java-optional-objects/) useful.
+I’ve found the articles by Edwin Dalorzo, [‘Java 8 Optional
+Objects’](http://blog.informatech.cr/2013/04/10/java-optional-objects/), and
+Benjamin Winterberg, [‘Avoiding Null Checks in Java
+8’](http://winterbe.com/posts/2015/03/15/avoid-null-checks-in-java/), useful.
 Java platform developer Stuart Marks talks about `Optional` at [JavaOne
 2015](https://youtu.be/o10ETyiNIsM?t=1h9m23s).
 
@@ -26,9 +29,8 @@ Java community. In any case, other competing or complementary static analysis
 tools are also worth investigating. Some well-known names with various scope are
 [SonarQube](http://www.sonarqube.org/),
 [FindBugs](http://findbugs.sourceforge.net/), [PMD](https://pmd.github.io/),
-[Error Prone](http://errorprone.info/).
-
-IDEs like Eclipse and IntelliJ IDEA have gained excellent [nullness
+[Error Prone](http://errorprone.info/). IDEs like Eclipse and IntelliJ IDEA have
+gained excellent [nullness
 inference](http://wiki.eclipse.org/JDT_Core/Null_Analysis) capabilities over the
 years, and these are proudly being advertised, too
 ([Eclipse](https://www.eclipse.org/eclipse/news/4.5/jdt.php#JavaCompiler),
