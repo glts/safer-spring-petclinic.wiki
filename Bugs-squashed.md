@@ -39,8 +39,8 @@ After:
     }
 ```
 
-Rather lazy how the author of this code chained calls on nullable methods. We
-fix this broken code by adding the necessary null checks.
+The authors of this code got lazy when they chained these calls on nullable
+methods. We fix this broken code by adding the necessary null checks.
 
 This is not an improvement to be too proud of – a better investment of time
 might have been to perform proper argument validation everywhere. Defocusing for
@@ -94,16 +94,7 @@ I will pass over the small change required in
 [`PetController`](https://github.com/glts/safer-spring-petclinic/blob/fd848ce61e618e4045d15a08ed44ba43c8dad7df/src/main/java/org/springframework/samples/petclinic/web/PetController.java#L80)
 which I committed in **commit
 [`77ad340`](https://github.com/glts/safer-spring-petclinic/commit/77ad34043a58a938ff85c167d7a57f44287cde7e)**.
-(Bit tricky this one, can you explain why the fix works?)
-
-todo explain it!
-
-```java
-        if (StringUtils.hasLength(pet.getName()) && pet.isNew()
-                && owner.getPet(pet.getName(), true) != null) {
-            result.rejectValue("name", "duplicate", "already exists");
-        }
-```
+(Bit tricky this one, can you explain why the change silences the error?)
 
 The Checker Framework reports another plain-as-day possible null dereference in
 `PetTypeFormatter.parse` on [line
@@ -178,7 +169,7 @@ our sixteenth **commit
 [`963645b`](https://github.com/glts/safer-spring-petclinic/commit/963645b7291e4909f6fa997f46751022289b4441)**.
 
 And with that, finally, `mvn -Pchecker compile` succeeds. We have reached ‘BUILD
-SUCCESS’. A 1600 lines-of-code codebase made null-safe – it wasn't that much
+SUCCESS’. A 1600 lines-of-code codebase made null-safe – it wasn’t that much
 work after all.
 
 Are we now bug-free? Some closing thoughts on the [[next page|Bug-free?]].
