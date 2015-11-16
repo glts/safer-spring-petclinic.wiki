@@ -48,13 +48,13 @@ adheres to its non-null default interpretation.
 
 What to do?
 
-We haven't talked about the correctness/convenience trade-off yet. Here I'm
+We haven’t talked about the correctness/convenience trade-off yet. Here I’m
 going to choose convenience, and we will talk about the implications of this
 choice later. Convenience in this case means simply ignoring these errors.
 
 ## Ignoring library usage
 
-The Checker Framework's annotation processors can be configured with standard
+The Checker Framework’s annotation processors can be configured with standard
 javac
 [`-A`](http://docs.oracle.com/javase/8/docs/technotes/tools/unix/javac.html#BHCDIFEE)
 command-line flags. Two of the more useful flags are
@@ -85,7 +85,7 @@ in the POM, just after the other `<arg>` element.
 I’ve committed this flag in my seventh **commit
 [`1209ed3`](https://github.com/glts/safer-spring-petclinic/commit/1209ed3345dd7651e2efab12ec087751d4884d22)**.
 I ask you to also ignore the Joda-Time library, use of which is responsible for
-two more errors. See the small follow-up **commit
+two more errors: see the small follow-up **commit
 [`76f2ac6`](https://github.com/glts/safer-spring-petclinic/commit/76f2ac65aeec574ebeb26cac4287840a66d6688b)**.
 
 With this configuration-only change we’ve managed to cut the number of errors in
