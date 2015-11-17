@@ -1,9 +1,10 @@
+
 # Bug-free?
 
 The job is done, we are bug-free – or are we? Before we discuss this question
 let us look at our achievements in numbers.
 
-## Some stats
+## Stats
 
 Here are some key figures about our little project.
 
@@ -48,6 +49,17 @@ There are however two aspects that I think I must point out.
     be able to enjoy compile-time null-safety. I think we can be happy with this
     achievement. todo
 
+    if more work can be invested: stub files for used APIs, also some problems
+    like JdbcPetVisitExtractor.mapForeignKey [override.return.invalid] need to
+    be resolved: @Nullable overrides @NonNull!
+
+    some real programming errors were present before but masked due to skipUses:
+    example JdbcPetRowMapper.mapRow: result column with value `null` will be
+    turned into date = now, bc Joda-Time LocalDate(null) is now!
+
+        Date birthDate = rs.getDate("birth_date");
+        pet.setBirthDate(new LocalDate(birthDate));
+
 *   Superficiality of improvements. The Pet Clinic codebase is now reasonably
     null-safe, but if you have glanced over the code above and below the code
     that we touched, you’ll have noticed that there are more problems.
@@ -55,6 +67,9 @@ There are however two aspects that I think I must point out.
     Argument validation is especially poor and Javadoc insofar as it does at all
     exist often leaves it unspecified what may and may not be null. Here, the
     code would profit from more extensive refactoring.
+
+    a non-null parameter of a public is a *requirement* for clients: as long
+    as the requirement is satisfied we guarantee no NPE
 
     For example, the following code in
     [`Owner`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L125-L143)
