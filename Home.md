@@ -95,7 +95,7 @@ This is an interactive tutorial for you to follow along on your machine.
     log](https://github.com/glts/safer-spring-petclinic/commits/master) for
     reference.
 *   I promise to give a summary of achievements (annotations added, bugs fixed)
-    [[at the end|Bug-free?]].
+    [[at the end|Bug-free?#stats]].
 
 With that said, let’s proceed to the mission statement on the
 [[next page|Our-mission]].
