@@ -40,7 +40,7 @@ really did make the Pet Clinic code null-safe. Any clients relying on our
 annotated and checked public API get a guarantee that as long as the Null
 Checker reports no errors in their code, their code will be null-safe, too.
 
-However, there are two points that sabotage our ability to answer the titular
+However, there are two points that sabotage my willingness to answer the titular
 question with ‘Yes’.
 
 ## … and what we haven’t
@@ -52,13 +52,13 @@ errors without review invalidates the Checker’s promise**. As a matter of fact
 the boundaries between our annotated system and the mistaken library use, but
 basically, all bets are off.
 
-This is a disappointment. There are remedies for those willing to invest more
-time. Forking the library and annotating it is an option, but not a realistic
-one. Annotating just those library APIs that we actually use is a better option,
-and is possible by using [stub
+This is a disappointment, but there are remedies for those willing to invest
+more time. Forking the library and annotating it is an option, but not a
+realistic one. Annotating just those library APIs that we actually use is a
+better option, and is possible by using [stub
 classes](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#stub).
 
-For example, one of the errors that we suppressed is in this fragment from
+For example, one of the errors that `-AskipUses` hid is in this fragment from
 [`JdbcPetRowMapper.mapRow`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRowMapper.java#L38):
 
 ```java
@@ -73,7 +73,6 @@ For example, one of the errors that we suppressed is in this fragment from
   required: @Initialized @NonNull Object
 ```
 
-Here,
 [`LocalDate`](http://www.joda.org/joda-time/apidocs/org/joda/time/LocalDate.html)
 is a class from the Joda-Time library. `LocalDate` is not annotated, so the
 Checker assumes its constructor does not accept a null argument. The `birthDate`
@@ -95,24 +94,29 @@ class LocalDate {
 }
 ```
 
-This Checker error goes away, and we’re safe again.
+The Checker error goes away, and we’re safe again.
 
-A closer reading of the Javadoc reveals that the code is still wrong in another
-way. `new LocalDate(null)` creates a date representing the *current* date. So, a
-`NULL` date is going to be mapped to the current date, for all we know this
-cannot have been the intent of this code. The lesson here is that with some
-effort we can drop `-AskipUses` and make our code correct with respect to
-nullness, but not necessarily correct in terms of semantics.
+Unfortunately, the code is still broken in a more subtle way. `new
+LocalDate(null)` creates a date representing the *current* date. So, a `NULL`
+date in the database will be mapped to the current date in objectland, and for
+all we know this cannot have been the intent of this code. While we might get to
+the point where we can drop `-AskipUses` and be sure that the code is correct
+with respect to nullness, it doesn’t necessarily mean it is correct in terms of
+semantics.
 
 This brings us to the other item.
 
-Second, our **strict focus on null-safety has resulted in a certain
-superficiality of improvements**. The Pet Clinic codebase is now reasonably
-null-safe, but if you have glanced over the code above and below the code that
-we touched, you’ll have noticed that there are more problems.
+Second, a more personal lesson. In the course of this exercise, I realised how
+an **exclusive focus on null-safety issues can make improvements somewhat
+superficial**. As the example above illustrated, it is crucial to figure out an
+issue along with its larger context when addressing any errors reported by the
+Checker Framework.
 
-Argument validation in particular is done very negligently, and Javadoc insofar
-as it does at all exist often leaves unspecified what may and may not be null.
+The Pet Clinic codebase may now be reasonably null-safe, but if you have glanced
+at the code above and below those fragments we touched, you’ll have noticed that
+there are more problems. Argument validation in particular is done very
+negligently, and Javadoc – insofar as it does at all exist – often leaves
+unspecified what may and may not be null.
 
 For example, the following code in
 [`Owner`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L125-L143)
@@ -122,26 +126,24 @@ from reading the shoddy doc comment it is not at all clear whether the creators
 of this (public!) method ever contemplated the case of a `null` argument.
 
 ```java
-/**
- * Return the Pet with the given name, or null if none found for this Owner.
- *
- * @param name to test
- * @return true if pet name is already in use
- */
-@Nullable
-public Pet getPet(String name, boolean ignoreNew) {
-    name = name.toLowerCase();
-    // ...
+    /**
+     * Return the Pet with the given name, or null if none found for this Owner.
+     *
+     * @param name to test
+     * @return true if pet name is already in use
+     */
+    @Nullable
+    public Pet getPet(String name, boolean ignoreNew) {
+        name = name.toLowerCase();
+        // ...
+    }
 ```
 
-Here as elsewhere, the code would profit from more extensive refactoring.
+Here as elsewhere, the code would profit from more thorough refactoring done
+under a holistic approach.
 
-todo [finish by talking again about correctness/convenience trade-off]
-With that we end. In the wise words from the
-[FAQ](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#faq-first-checker),
-using the Checker Framework has a cost. We could invest more time and sweat, if
-we believed that the Pet Clinic were worth the investment. I’m happy to call it
-a day at this point.
+And with that we conclude. There’s always more work to do, but overall we were
+very successful and I’m happy to call it a day.
 
 Here the tutorial ends. I hope you enjoyed it!
 
