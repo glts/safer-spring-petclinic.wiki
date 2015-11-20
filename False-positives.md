@@ -68,19 +68,20 @@ With that we are down to 13 errors.
 
 ## Using assertions
 
-Suppressing warnings is really the only option in situations like the above,
-where the programmer knows something about the application that the Checker
-cannot. However, it’s good to explore other means to steer the Checker towards
-the proper reasoning before applying the `@SuppressWarnings` chloroform.
+Suppressing errors with `@SuppressWarnings` is the right approach in situations
+like the above, but there is something blunt about it. It’s good to explore
+other means to steer the Checker towards the proper reasoning before applying
+the `@SuppressWarnings` chloroform.
 
 The [`assert`
 statement](http://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html)
-is a useful but underused feature of Java. `assert` is usually used to express
-some invariant, something known to be true (unless our logic is faulty). The
-Checker Framework understands and honours propositions made with `assert`.
+is a useful but underused feature of Java. The purpose of an `assert` statement
+is to express some invariant, something known to be the case (unless our logic
+is faulty). The Checker Framework understands and honours propositions made with
+`assert`, so it sometimes presents an attractive alternative to
+`@SuppressWarnings`.
 
-When using the Checker Framework, I find `assert` works best when combined with
-the
+I find `assert` works best when combined with the
 [`-AassumeAssertionsAreEnabled`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#type-refinement-assertions)
 flag. Without this flag, the Checker Framework only considers `assert`
 statements that have a special
@@ -118,9 +119,9 @@ Let’s see how this works. Open `JdbcPetRepositoryImpl` on [line
 
 The Checker complains that `pet.getId()` is nullable, but `findByPetId` does not
 accept a null argument. Inspecting the code we realise that `pet` at this point
-will always be a `Pet` instance populated from the database, so it must have an
-ID – the ID cannot be `null`. We can express this knowledge about the code with
-an `assert` statement:
+will always be a `Pet` instance populated from the database. Since the ID of a
+database record cannot be null, neither can the ID of this `pet`. We can state
+this fact about the code with `assert`:
 
 ```java
         Integer petId = pet.getId();
@@ -128,7 +129,7 @@ an `assert` statement:
         List<Visit> visits = this.visitRepository.findByPetId(petId);
 ```
 
-The error in `JdbcOwnerRepositoryImpl` on [line
+The error in `JdbcOwnerRepositoryImpl.loadPetsAndVisits` on [line
 112](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java#L112)
 is similar.
 
@@ -140,10 +141,10 @@ is similar.
     }
 ```
 
-By default, values in `Map` must not be null, but `Owner.getId` is annotated to
-be `@Nullable`.
+By default, values in `Map` must not be null, but `Owner.getId` is annotated as
+being `@Nullable`.
 
-Try to track all incoming calls to `loadPetsAndVisits` in your text editor or
+Try tracking all incoming calls to `loadPetsAndVisits` in your text editor or
 IDE. You will find that this method is used only locally (make it `private`),
 and on all paths leading to it, `owner` has been populated with an owner from
 the database. Database primary keys are definitely not null, so again we are
