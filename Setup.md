@@ -51,7 +51,7 @@ mvn tomcat7:run
 Open a browser at `http://localhost:9966/petclinic/`. This is the Pet Clinic.
 
 You can browse around a little to get familiar with the app. Hit Control-C to
-stop the web server when you’re done.
+stop the server when you’re done.
 
 ## JSR 305 annotations
 
@@ -60,14 +60,14 @@ The annotations
 and
 [`@NonNull`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/nullness/qual/NonNull.html)
 are provided by the Checker Framework in the package
-`org.checkerframework.checker.nullness.qual`. However, in this tutorial I am
-going to deviate a little and use the equivalent annotations from the [JSR
+`org.checkerframework.checker.nullness.qual`. In this tutorial I am going to
+deviate a little and use the equivalent annotations from the [JSR
 305](https://jcp.org/en/jsr/detail?id=305) effort instead. Nullness annotations
-have been reinvented a few times. JSR 305, ‘Annotations for Software Defect
+have been reinvented a few times. ‘JSR 305: Annotations for Software Defect
 Detection’, was an attempt to standardise these annotations. Unfortunately, this
-effort fizzled out. Still, it is the closest thing to a standard that we have
-today and the Checker Framework understands them without trouble. (The official
-repository is at <https://code.google.com/p/jsr-305/>.)
+effort fizzled out. Still, these nullness annotations are the closest thing to a
+standard that we have today and the Checker Framework understands them without
+trouble.
 
 The JSR 305 annotations have a nicer package name (`javax.annotation`) than the
 ones from the Checker Framework, but bear in my mind that they are less
@@ -81,7 +81,7 @@ private @NonNull List<@Nullable String> list;
 
 Anyway, I’m adding the appropriate `<dependency>` in the POM in my second
 **commit
-[`7d039ae`](https://github.com/glts/safer-spring-petclinic/commit/7d039aea685824e4369d6a80c4799d7d03821ae1)**.
+[`7d039ae`](https://github.com/glts/safer-spring-petclinic/commit/7d039aea685824e4369d6a80c4799d7d03821ae1)**:
 
 ```xml
 <dependency>
@@ -92,7 +92,7 @@ Anyway, I’m adding the appropriate `<dependency>` in the POM in my second
 ```
 
 Should you decide to use the Checker Framework annotations substitute the
-corresponding dependency from the Checker Framework:
+following dependency instead:
 
 ```xml
 <dependency>
@@ -104,8 +104,7 @@ corresponding dependency from the Checker Framework:
 
 ## The `checker` profile
 
-The next step is to integrate the Checker Framework into our build, and activate
-the Nullness Checker.
+The next step is to integrate the Checker Framework into our build.
 
 I think it is best to keep this stuff separate from the original build, so I
 will create a separate [Maven
