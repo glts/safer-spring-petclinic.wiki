@@ -3,7 +3,7 @@
 Maven likes to talk, so expect a fair bit of output produced by `mvn -Pchecker
 compile`. Here comes the first batch of diagnostics.
 
-## Annotating possible `null` references
+## Annotating possible null references
 
 Scroll upwards over the verbose output for a bit, and there is this:
 
@@ -32,7 +32,7 @@ Scroll upwards over the verbose output for a bit, and there is this:
 [INFO] ------------------------------------------------------------------------
 ```
 
-The checker found 18 errors.
+The Checker found 18 errors.
 
 The ones at the top seem quite similar. ‘Named entity’, ‘pet’, ‘owner’ … these
 are the entities from the domain model of the Pet Clinic.
@@ -60,17 +60,17 @@ public class NamedEntity extends BaseEntity {
 }
 ```
 
-Recall that the Checker Framework assumes unannotated references to be non-null
-by default. The ‘name’ field is implicitly of type `@NonNull String name`. But a
-field can only be `@NonNull` if it is initialised to some non-null value, and
-that doesn’t happen here.
+Recall that the Checker Framework assumes unannotated reference types to be
+non-null by default. The ‘name’ field is really of type `@NonNull String name`.
+But a field can only be `@NonNull` if it is initialised to some non-null value,
+and that doesn’t happen here.
 
 ```java
 NamedEntity noNameEntity = new NamedEntity();
 ```
 
-`noNameEntity` will always have `name` set to null. Therefore, `name` is really
-`@Nullable` and that is what we must declare.
+`noNameEntity` will always have `name` set to `null`. There’s no denying that
+`name` is `@Nullable`, so that is what we must declare.
 
 ```java
     @Column(name = "name")
@@ -94,12 +94,12 @@ Checker again to see if this reasoning is right). So:
 
 Notice how I’m putting the annotation on the field and on the method. This is
 equivalent to putting the annotation on the type directly, as in the following
-snippet, and is mostly a matter of style. (With the JSR 305 annotations I am
-using, type use annotation is not an option, though.)
+snippet. (In my case, since I chose to go with the JSR 305 annotations, type use
+annotation is not an option.)
 
 ```java
     private @Nullable String name;
-    public @Nullable String getName() { ... }
+    public @Nullable String getName() { /* ... */ }
 ```
 
 By the way, for very short one-line methods like these I like putting the method
@@ -108,9 +108,10 @@ annotations inline, but that’s just a matter of taste.
 ## Iterate
 
 Even on a small project like this one running the Checker takes time. When there
-are many similar errors, addressing them as a batch speeds things up.
+are many similar errors, addressing them in a batch speeds things up.
 
-Try annotating all the entities in `org.springframework.samples.petclinic.model`
+Try annotating all the entities in
+[`org.springframework.samples.petclinic.model`](https://github.com/glts/safer-spring-petclinic/tree/71fe12968d3f90fbf9759f4edcc7852ea24a134f/src/main/java/org/springframework/samples/petclinic/model)
 in the same way. This amounts to annotating
 
 *   fields
