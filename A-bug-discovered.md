@@ -16,7 +16,7 @@ Let’s take a look.
 
 The first error is again in `NamedEntity`, and the suspicious code is in its
 [`toString`
-method](https://github.com/glts/safer-spring-petclinic/blob/55f641cbf6d6cee7c809421e2863978da2370e78/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L47).
+method](https://github.com/glts/safer-spring-petclinic/blob/55f641cbf6d6cee7c809421e2863978da2370e78/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L47):
 
 ```
 [ERROR] src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java:
@@ -91,10 +91,10 @@ The next error on the screen is in `Owner` on [line
 ```
 
 A textbook case of a possible null dereference. Clearly, if `pet.getName()` can
-return null, calling `toLowerCase` on it is unsafe. The obvious thing to do is
+return `null`, calling `toLowerCase` on it is unsafe. The obvious thing to do is
 to add a null check, and that is what I did in my sixth **commit
 [`01d5c6b`](https://github.com/glts/safer-spring-petclinic/commit/01d5c6b06b5ae874cc0f69e80e583a1088a495af)**
-(again with a test).
+(again with a test):
 
 ```java
                 String compName = pet.getName();
@@ -103,7 +103,7 @@ to add a null check, and that is what I did in my sixth **commit
                 }
 ```
 
-That’s two actual `NullPointerException` bugs fixed.
+That’s two actual `NullPointerException` bugs fixed!
 
 A lot left to do but we’re going to take a shortcut one the
 [[next page|Dealing-with-libraries]].
