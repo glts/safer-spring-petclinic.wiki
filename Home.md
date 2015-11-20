@@ -8,7 +8,7 @@ This is a hands-on, play-along tutorial for null-safe Java programming with the
 Read on for the what and why, or skip to the practical part which begins with
 the [[Setup]].
 
-## Imagine …
+## Imagine
 
 Imagine you have created a neat little utility that turns the string `A
 wonderful autumn afternoon` into `a-wonderful-autumn-afternoon`:
@@ -19,7 +19,7 @@ public static String makeSlug(String s) {
 }
 ```
 
-Somewhere else in the app this utility is used to create a page title:
+Somewhere else in the code this utility is used to create a page title:
 
 ```java
     String title = hasTitle()
@@ -35,26 +35,25 @@ If you have been programming Java for any amount of time, that call to
 `makeSlug()` should make you a little queasy: this code may blow up with a
 `NullPointerException`.
 
-Though it doesn’t make it explicit, `makeSlug` does not accept a `null`
-argument. Just from reading the code we can see that at the point where
-`makeSlug(title)` gets evaluated, `title` might very well be `null`. Therefore
-the code is not correct.
+Though it isn’t explicit about it, `makeSlug` does not accept a `null` argument.
+Just from reading the code we know that at the point where `makeSlug(title)`
+gets evaluated, `title` might very well be `null`. Therefore the code is not
+correct.
 
 This is the kind of reasoning we do every day: read the code and track which
 references may be null at a given point to make sure the code is correct.
 
 Wouldn’t it be nice if this sort of reasoning about what may and may not be null
-at a given place in the code could somehow be expressed in code? And wouldn’t it
-be nice to have a machine check the flow of ‘possibly `null`’ and ‘definitely
-not `null`’ references for us, and establish whether the code is *correct* with
-respect to null?
+could somehow be expressed in code? And wouldn’t it be nice to have a machine
+check the flow of ‘possibly `null`’ and ‘definitely not `null`’ references for
+us, and establish whether the code is *correct* with respect to null?
 
 This is where the Checker Framework comes in.
 
 ## The Checker Framework
 
 The [Checker Framework](http://checkerframework.org/) is a static analysis tool
-for people who care deeply about safe, correct code.
+for people who care about safe, correct code.
 
 The Checker Framework consists of a number of
 ‘[checkers](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#introduction)’
