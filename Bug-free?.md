@@ -17,13 +17,13 @@ Here are some key figures about our little project.
 *   6 assertions added
 *   6 `@SuppressWarnings` annotations added
 
-Of the 46 `@Nullable` annotations that we introduced only one was outside of
-the mutable entity classes. We talked about how state in the entity classes is
-nullable and mutable through and through, running in the face of the modern aim
-for immutability and non-nullness everywhere.
+Of the 46 `@Nullable` annotations that we introduced only one was outside of the
+mutable entity classes. We talked about how state in the entity classes is
+nullable (and mutable) through and through, flying in the face of the modern aim
+and the Checker’s preference for non-nullness (and immutability) everywhere.
 
-Disregarding the entity classes, I think we can be pretty happy with the
-results: we did prevent ten actual `NullPointerException`s, and paid for it with
+Disregarding the entity classes, I think we can be pretty pleased with the
+outcome: we did prevent ten actual `NullPointerException`s, and paid for it with
 only a small handful of code changes.
 
 ## What we have achieved …
@@ -33,21 +33,21 @@ and managed to resolve all the errors that were reported. What have we achieved
 by doing this?
 
 The promise of the Nullness Checker was that when no more errors are reported no
-`NullPointerException`s can occur at run-time. I believe we can say that all the
-code changes we made we did make with confidence. Errors suppressed through
-assertions or `@SuppressWarnings` did seem to be safe. Therefore, we really did
-make the application code null-safe. Any client relying on our, annotated and
-checked API gets a valid guarantee that as long as no errors are reported, their
-code will be null-safe, too.
+`NullPointerException`s can occur at run-time. I think we can say that all the
+code changes we made we did make with confidence. Our justification for
+suppressing an error seemed to be sound in each instance. On the face of it, we
+really did make the Pet Clinic code null-safe. Any clients relying on our
+annotated and checked public API get a guarantee that as long as the Null
+Checker reports no errors in their code, their code will be null-safe, too.
 
-There are however two points that sabotage our ability to answer the titular
+However, there are two points that sabotage our ability to answer the titular
 question with ‘Yes’.
 
 ## … and what we haven’t
 
 First, we used the `-AskipUses` flag to silence errors in foreign library code.
-`-AskipUses` is a heavy tool. I don’t wish to state the obvious, but
-**suppressing errors without review invalidates the Checker’s promise**:
+`-AskipUses` is a heavy tool. At the risk of stating the obvious, **suppressing
+errors without review invalidates the Checker’s promise**. As a matter of fact,
 `NullPointerException`s are still possible. Hopefully, they will surface only at
 the boundaries between our annotated system and the mistaken library use, but
 basically, all bets are off.
