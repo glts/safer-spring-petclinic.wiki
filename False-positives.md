@@ -3,14 +3,13 @@
 We have silenced the errors in foreign code. 17 errors remain, and they should
 all be in the Pet Clinic’s application code.
 
-However, some of the errors reported in our own code may also be false positives
-that we want to dismiss. For this we have basically two means: suppressing the
-errors, and assertions.
+Some of these errors may be false positives that we want to dismiss. For this we
+have basically two means: suppressing the errors, and assertions.
 
 ## Suppressing errors
 
-Scanning over the remaining errors you’ll notice a few saying `the constructor
-does not initialize fields`. For example,
+Scanning over the remaining errors you’ll notice a few saying ‘the constructor
+does not initialise fields’. For example,
 [`JpaPetRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/76f2ac65aeec574ebeb26cac4287840a66d6688b/src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java#L38)
 appears not to initialise the `em` field.
 
@@ -39,22 +38,22 @@ public class JpaPetRepositoryImpl implements PetRepository {
 Indeed, `em` is not initialised, but it must also be non-null or else the call
 to `em.find` in `findById` could never succeed.
 
-Well, we know that in JPA, which these repository classes use, an
+Well, we know that in <abbr title="Java Persistence API">JPA</abbr>, which these
+repository classes use, an
 [`EntityManager`](http://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html)
 annotated with
 [`@PersistenceContext`](http://docs.oracle.com/javaee/7/api/javax/persistence/PersistenceContext.html)
-is meant to be *injected* during application wiring at start-up. We know that as
-long as the application is configured correctly, the application container will
-ensure that `em` holds a reference to an `EntityManager` at run-time.
-Unfortunately, the Checker Framework doesn’t know this and there is no clean way
-of expressing it.
+is meant to be *injected* during application wiring at start-up. As long as the
+application is configured correctly, the application container ensures that `em`
+holds a reference to an `EntityManager` at run-time. Unfortunately, the Checker
+Framework can’t know this and there is no clean way of expressing it.
 
 In this case, suppressing the error is the best option. We can use the JDK
 [`@SuppressWarnings`](http://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html)
 annotation and supply the appropriate suppression key as the value (the
 [Initialization
 Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#initialization-checker)
-is part of the Nullness Checker).
+is part of the Nullness Checker):
 
 ```java
     @PersistenceContext
