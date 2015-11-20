@@ -35,16 +35,16 @@ public @Nullable String getTitle()
 
 In a sense, these annotations are like an additional, refined type system placed
 on top of the Java one. Something that has a type that includes the `null` value
-(the result of `getTitle`, `@Nullable String`) is evidently not compatible with
-a type that cannot hold a `null` value (the argument of `makeSlug`, `@NonNull
+(the result of `getTitle`, `@Nullable String`) is obviously not compatible with
+a type that cannot hold a `null` value (the parameter of `makeSlug`, `@NonNull
 String`). We can think of these annotations as constituting a ‘pluggable type
-system’. The Nullness Checker operates by checking that the program is type-safe
+system’. The Nullness Checker’s job is to make sure our program is type-safe
 with respect to nullness.
 
 Now, it would be pretty tedious if we had to annotate every reference type in
 our code as either `@Nullable` or `@NonNull`. As a convenience, the Nullness
-Checker makes a reasonable default assumption about references: every
-unannotated reference is assumed to be `@NonNull`.
+Checker makes a reasonable assumption about references: every unannotated
+reference is assumed to be `@NonNull` by default.
 
 Just to make sure we’re on the same page, a quick word on why assuming
 `@NonNull` by default makes sense: let’s talk about null-safe programming
@@ -55,8 +55,8 @@ practice.
 The first rule of null-safe programming is *don’t use `null`*.
 
 Simply put, if you don’t use `null` you won’t get `NullPointerException`s.
-Experience tells us that code that doesn’t need to deal with `null` references
-is not only safer, but also more concise. Others have [explained this
+Experience tells us that code that doesn’t need to deal with null references is
+not only safer, but also more concise. Others have [explained this
 well](https://github.com/google/guava/wiki/UsingAndAvoidingNullExplained). A
 number of strategies exist to avoid using `null`, such as using null-objects
 instead, returning empty collections or
@@ -73,33 +73,34 @@ against attempts to dereference it. That’s where an annotation, `@Nullable`, i
 warranted.
 
 Helpfully, the Nullness Checker shares this attitude towards nullability. In the
-world view of the Nullness Checker, every type use carries an implicit
-`@NonNull` annotation. Nullable references need to be marked up as `@Nullable`.
-We’ll be reminded of this a couple of times in the course of this tutorial.
+eyes of the Nullness Checker, every type use carries an implicit `@NonNull`
+annotation. It’s the nullable references that need to be marked up as
+`@Nullable`. We’ll be reminded of this a couple of times later on.
 
 In real-world programming projects, maintaining a null-hostile position isn’t
-always practical, unfortunately: especially when dealing with legacy code, we
-often find `null` to be used awfully expansively. One of the more interesting
-questions we’re going to answer in this tutorial, is how null-safe programming
-practice, enforced at compile time works out on a real-world project: are we
-going to see an explosion of annotations, degrading the readability of our code?
+always practical, unfortunately. Especially when dealing with legacy code, we
+often find `null` to be used an awful lot. One of the more interesting questions
+we’re going to answer is how null-safe programming practice, enforced at compile
+time works out on a real project: are we going to see an explosion of
+annotations, degrading the readability of our code?
 
 ## The Pet Clinic
 
 Enough theory, let’s get started.
 
-So, our mission is to learn how to use the Nullness Checker, and we’re going to
+Our mission is to learn how to use the Nullness Checker, and we’re going to
 learn this by integrating it into a real-world (work with me) project.
 
-We’re going to use a snapshot of the [Spring Framework](http://spring.io)’s [Pet
+The project we’re going to use is a snapshot of the [Spring
+Framework](http://spring.io)’s [Pet
 Clinic](https://github.com/spring-projects/spring-petclinic) sample web app.
 
-The Pet Clinic is perhaps not the most appealing project, but it does have some
-characteristics that make it a good candidate.
+The Pet Clinic isn’t a project anybody will be passionate about, but it has some
+characteristics that make it a good choice.
 
 *   The Pet Clinic has some typical enterprisey bits to it which many
     programmers must (for better or worse) work with every day.
-*   The Pet Clinic is a typical legacy software project. There is bound to be
+*   The Pet Clinic is a typical legacy software project. There’s bound to be
     some shoddy code in there and that’s for the Checker Framework to chew into.
 
 Ok, on to checking out the code and setting up the project on the
