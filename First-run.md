@@ -40,7 +40,7 @@ are the entities from the domain model of the Pet Clinic.
 Open the class in the first error message,
 [`NamedEntity`](https://github.com/glts/safer-spring-petclinic/blob/71fe12968d3f90fbf9759f4edcc7852ea24a134f/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L30).
 The message says that the constructor doesn’t initialise the field `name`. True,
-but why is this a problem?
+but what’s wrong with that?
 
 ```java
 @MappedSuperclass
@@ -63,14 +63,9 @@ public class NamedEntity extends BaseEntity {
 Recall that the Checker Framework assumes unannotated reference types to be
 non-null by default. The ‘name’ field is really of type `@NonNull String name`.
 But a field can only be `@NonNull` if it is initialised to some non-null value,
-and that doesn’t happen here.
-
-```java
-NamedEntity noNameEntity = new NamedEntity();
-```
-
-`noNameEntity` will always have `name` set to `null`. There’s no denying that
-`name` is `@Nullable`, so that is what we must declare.
+and that doesn’t happen here. A `new NamedEntity()` will always have its `name`
+set to `null`. There’s no denying that `name` is `@Nullable`, so that is what we
+must declare.
 
 ```java
     @Column(name = "name")
@@ -122,19 +117,17 @@ as `@Nullable`.
 
 I have committed my changes in **commit
 [`55f641c`](https://github.com/glts/safer-spring-petclinic/commit/55f641cbf6d6cee7c809421e2863978da2370e78)**.
-
 This commit is quite big. The annotation work we had to do on the entities was
-considerable, I count about 45 `@Nullable` annotations. The good news is that
-this was already the bulk of `@Nullable` annotations in this tutorial. Still,
-let’s take a moment to understand what required so much work.
+considerable: about 45 `@Nullable` annotations. The good news is that this was
+already the bulk of `@Nullable` annotations in this tutorial. Still, let’s take
+a moment to understand what required so much work.
 
 The annotations we introduced all had to be placed on the attributes of database
 entities. Enterprisey applications like the Pet Clinic often rely on the [Java
 Persistence
 API](https://jcp.org/aboutJava/communityprocess/final/jsr338/index.html) (JPA)
-to integrate with a persistence back-end. Unfortunately, the JPA is a venerable
-old spec heavily dependent on *mutable* objects whose fields are *null by
-default*.
+to integrate with a persistence back-end. JPA is a venerable old spec heavily
+dependent on *mutable objects* whose fields are *null by default*.
 
 ```java
 Pet pet = new Pet();
@@ -143,10 +136,10 @@ pet.setOwner(owner);
 ```
 
 From a modern programming perspective this is unfortunate. Nowadays we are much
-more aware of the benefits of immutable value classes. A modern design for an
-entity like `Pet` or `Owner` might include a builder or static factory and
-ensure that fields required to be non-null by the business domain could be
-enforced to be non-null on the language level.
+more aware of the benefits of *immutable value classes*. A modern design for an
+entity like `Pet` might include a builder or static factory to ensure that
+fields required to be non-null by the business domain are enforced to be
+non-null on the language level.
 
 ```java
 Pet pet = Pet.builder()
@@ -155,9 +148,9 @@ Pet pet = Pet.builder()
         .build();
 ```
 
-The lesson here is that whenever a programming model is at odds with null-safe
-programming practice we talked about earlier, introducing nullness annotations
-can be a lot of work.
+The lesson here is that whenever a programming model runs squarely in the face
+of the null-safe programming practices we talked about earlier, introducing
+nullness annotations can mean heavy toil.
 
-Let’s move on. Run the checker again on the improved code, `mvn -Pchecker
-compile`, we’re about to uncover [[a first bug|A-bug-discovered]].
+Let’s move on. Run the checker again on the improved code – `mvn -Pchecker
+compile` –, we’re about to uncover [[a first bug|A-bug-discovered]].
