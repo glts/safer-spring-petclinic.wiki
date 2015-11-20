@@ -114,10 +114,9 @@ for compiling with the Checker Framework.
 Keeping the Checker Framework compilation separate makes sense for a number of
 reasons. First, the class files that the compiler produces when an annotation
 processor like the Nullness Checker is attached are different from the class
-files output without annotation processing. This may not be an issue depending
-on your situation – but with annotation-heavy frameworks like Spring and
-Hibernate there is a risk of unwanted interaction. Second, annotation processing
-slows the build down.
+files produced without it. This may not be an issue depending on your situation
+– with annotation-heavy frameworks like Spring and Hibernate there is a risk of
+unwanted interaction. Second, annotation processing slows the build down.
 
 Here is the `checker` profile. You can see in my third **commit
 [`71fe129`](https://github.com/glts/safer-spring-petclinic/commit/71fe12968d3f90fbf9759f4edcc7852ea24a134f)**
@@ -176,15 +175,15 @@ tag.
 </profiles>
 ```
 
-All this does is define a new profile `checker`, add two Checker Framework
-dependencies, and activate the `NullnessChecker` annotation processor during
-compilation.
+All this does is define a new profile `checker`, add the Checker Framework
+dependencies, and register the `NullnessChecker` annotation processor.
 
-The Checker Framework comes with an annotated JDK 8, to be put on the classpath
-for the annotation processor. The annotated JDK contains the method signatures
-in the JDK, annotated as appropriate with `@Nullable` and `@NonNull`. The
-annotated JDK isn’t strictly necessary but it does help reduce false positives.
+The Checker Framework comes with an ‘annotated JDK 8’, to be put on the
+`bootclasspath` for the annotation processor. The annotated JDK contains the
+method signatures of the JDK, annotated as appropriate with `@Nullable` and
+`@NonNull`. The annotated JDK isn’t strictly necessary but it does help reduce
+false positives, so there goes.
 
-With that set up, the `checker` profile is ready.
+With that set up, the `checker` profile is ready to go.
 
 Kick off the build with `mvn -Pchecker compile` and [[turn the page|First-run]].
