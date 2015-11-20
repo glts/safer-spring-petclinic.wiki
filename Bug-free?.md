@@ -117,10 +117,9 @@ as it does at all exist often leaves unspecified what may and may not be null.
 For example, the following code in
 [`Owner`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L125-L143)
 is correct: `name` is dereferenced inside the method, and this is fine, since
-`name` is of type `String`, read `@NonNull String`. In theory this code is
-perfectly sound, yet from reading the shoddy doc comment it is not at all clear
-whether the creators of this (public!) method ever contemplated the case of a
-`null` argument.
+`name` is of type `@NonNull String`. In theory this code is perfectly sound, yet
+from reading the shoddy doc comment it is not at all clear whether the creators
+of this (public!) method ever contemplated the case of a `null` argument.
 
 ```java
 /**
