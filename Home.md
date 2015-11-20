@@ -61,9 +61,9 @@ The Checker Framework consists of a number of
 processors](http://docs.oracle.com/javase/8/docs/api/javax/annotation/processing/package-summary.html))
 that hook into the compilation process. Each checker makes a promise to check
 something at compile time that would normally only be detected at run-time.
-There are checkers for nullness, regexps, format strings, synchronisation locks,
-and so on. For this to work, we need to make some of our knowledge about the
-code explicit through *annotations*.
+There are checkers for nullness, regex syntax, format strings, synchronisation
+locks, and so on. To make this checking work, we need to make some of our
+knowledge about the code explicit through *annotations*.
 
 The [Regex
 Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#regex-checker),
@@ -74,9 +74,9 @@ expressions.
 @Regex String digitPattern = "\\d+";
 ```
 
-Provided that you have annotated your `@Regex` strings properly, you get a
-*compile time* guarantee that no errors from mistaken regexp syntax will arise
-at runtime.
+Provided that `@Regex` strings are all annotated properly, you get a *compile
+time* guarantee that no errors from mistaken regex syntax will arise at
+run-time.
 
 The checker we are going to use is the [Nullness
 Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#nullness-checker),
@@ -96,8 +96,7 @@ This is an interactive tutorial for you to follow along on your machine.
 *   I promise to give a summary of achievements (annotations added, bugs fixed)
     [[at the end|Bug-free?#stats]].
 
-With that said, let’s proceed to the mission statement on the
-[[next page|Our-mission]].
+On to the mission statement on the [[next page|Our-mission]].
 
 ----
 
