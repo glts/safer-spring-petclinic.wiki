@@ -62,8 +62,15 @@ For example, one of the errors that we suppressed is in this fragment from
 [`JdbcPetRowMapper.mapRow`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRowMapper.java#L38):
 
 ```java
-Date birthDate = rs.getDate("birth_date");
-pet.setBirthDate(new LocalDate(birthDate));
+        Date birthDate = rs.getDate("birth_date");
+        pet.setBirthDate(new LocalDate(birthDate));   // line 38
+```
+
+```
+[ERROR] src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRowMapper.java:
+[38,40] [argument.type.incompatible] incompatible types in argument.
+  found   : @Initialized @Nullable Date
+  required: @Initialized @NonNull Object
 ```
 
 Here,
