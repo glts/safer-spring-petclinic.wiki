@@ -1,12 +1,12 @@
 # Bugs squashed
 
-There are a few remaining bugs to squash before we can wrap this up.
+There are a few remaining bugs to squash before we can wrap up.
 
 Run `mvn -Pchecker compile` and take a look at the errors around the middle.
 
 ## Missing null checks
 
-The half a dozen reports of `dereference of possibly-null reference` in
+The half a dozen reports of ‘dereference of possibly-null reference’ in
 [`JdbcPetRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/da8d9aa69dd6e72257e0a836361268e797ed79b2/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L130-L132)
 and
 [`JdbcVisitRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/da8d9aa69dd6e72257e0a836361268e797ed79b2/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java#L76-L78)
@@ -43,13 +43,13 @@ The authors of this code got lazy when they chained these calls on nullable
 methods. We fix this broken code by adding the necessary null checks.
 
 This is not an improvement to be too proud of – a better investment of time
-might have been to perform proper argument validation everywhere. Defocusing for
-a moment it is not hard to see that the Pet Clinic codebase doesn’t do
-particularly robust argument validation.
+might have been to perform proper argument validation further up. From a wider
+angle, it is not hard to see that the Pet Clinic code isn’t particularly keen on
+robust argument validation.
 
 We commit this as the eleventh **commit
 [`2d795dd`](https://github.com/glts/safer-spring-petclinic/commit/2d795ddcfa6d7ff98ff46e5c3192c346b5123ad0)**
-and move on. Five to go.
+and move on.
 
 ## Unboxing of null
 
