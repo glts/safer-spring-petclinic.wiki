@@ -1,4 +1,3 @@
-
 # Bug-free?
 
 The job is done, we are bug-free – or are we? Before we discuss this question
@@ -8,15 +7,15 @@ let us look at our achievements in numbers.
 
 Here are some key figures about our little project.
 
-*   1600 <abbr title="source lines of code">SLOC</abbr> (3200 <abbr
-    title="lines of code">LOC</abbr>) analysed
+*   1600 <abbr title="source lines of code">sloc</abbr> (3200 <abbr
+    title="lines of code">loc</abbr>) analysed
 *   187 lines of
     [churn](https://github.com/glts/safer-spring-petclinic/compare/initial...master)
     in 19 commits
 *   46 `@Nullable` annotations added
 *   10 bugs fixed, that is possible `NullPointerException`s averted
 *   6 assertions added
-*   6 nullness warnings suppressed in code
+*   6 `@SuppressWarnings` annotations added
 
 Of the 46 `@Nullable` annotations that we introduced only one was outside of
 the mutable entity classes. We talked about how state in the entity classes is
@@ -27,82 +26,116 @@ Disregarding the entity classes, I think we can be pretty happy with the
 results: we did prevent ten actual `NullPointerException`s, and paid for it with
 only a small handful of code changes.
 
-## What we have achieved
+## What we have achieved …
 
-In this project, we have integrated the Checker Framework’s Nullness Checker
-into our build and resolved all the errors that were reported. What have we
-achieved by doing this?
+In this project, we ran the Checker Framework’s Nullness Checker on our codebase
+and managed to resolve all the errors that were reported. What have we achieved
+by doing this?
 
 The promise of the Nullness Checker was that when no more errors are reported no
-`NullPointerException`s can occur at run-time.
+`NullPointerException`s can occur at run-time. I believe we can say that all the
+code changes we made we did make with confidence. Errors suppressed through
+assertions or `@SuppressWarnings` did seem to be safe. Therefore, we really did
+make the application code null-safe. Any client relying on our, annotated and
+checked API gets a valid guarantee that as long as no errors are reported, their
+code will be null-safe, too.
 
-I think we can say that the changes we made we did make with confidence. Errors
-suppressed through assertions or `@SuppressWarnings` all seemed to be safe.
-There are however two aspects that I think I must point out.
+There are however two points that sabotage our ability to answer the titular
+question with ‘Yes’.
 
-*   `-AskipUses` flag that we used to silence warnings in code that we don't
-    control is a heavy tool. The result is that `NullPointerException`s are
-    still possible, but they will only happen at the boundaries between our
-    annotated system and the mistaken library use.
+## … and what we haven’t
 
-    Conversely, any future client modules designed to use our public APIs will
-    be able to enjoy compile-time null-safety. I think we can be happy with this
-    achievement. todo
+First, we used the `-AskipUses` flag to silence errors in foreign library code.
+`-AskipUses` is a heavy tool. I don’t wish to state the obvious, but
+**suppressing errors without review invalidates the Checker’s promise**:
+`NullPointerException`s are still possible. Hopefully, they will surface only at
+the boundaries between our annotated system and the mistaken library use, but
+basically, all bets are off.
 
-    if more work can be invested: stub files for used APIs, also some problems
-    like JdbcPetVisitExtractor.mapForeignKey [override.return.invalid] need to
-    be resolved: @Nullable overrides @NonNull!
+This is a disappointment. There are remedies for those willing to invest more
+time. Forking the library and annotating it is an option, but not a realistic
+one. Annotating just those library APIs that we actually use is a better option,
+and is possible by using [stub
+classes](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#stub).
 
-    some real programming errors were present before but masked due to skipUses:
-    example JdbcPetRowMapper.mapRow: result column with value `null` will be
-    turned into date = now, bc Joda-Time LocalDate(null) is now!
+For example, one of the errors that we suppressed is in this fragment from
+[`JdbcPetRowMapper.mapRow`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRowMapper.java#L38):
 
-        Date birthDate = rs.getDate("birth_date");
-        pet.setBirthDate(new LocalDate(birthDate));
+```java
+Date birthDate = rs.getDate("birth_date");
+pet.setBirthDate(new LocalDate(birthDate));
+```
 
-*   Superficiality of improvements. The Pet Clinic codebase is now reasonably
-    null-safe, but if you have glanced over the code above and below the code
-    that we touched, you’ll have noticed that there are more problems.
+Here,
+[`LocalDate`](http://www.joda.org/joda-time/apidocs/org/joda/time/LocalDate.html)
+is a class from the Joda-Time library. `LocalDate` is not annotated, so the
+Checker assumes its constructor does not accept a null argument. The `birthDate`
+that we got out of the result set on the line before, however, will be `null` if
+the database record has a null birthdate for some reason. That is, the birthdate
+`Date` is `@Nullable` – hence the error.
 
-    Argument validation is especially poor and Javadoc insofar as it does at all
-    exist often leaves it unspecified what may and may not be null. Here, the
-    code would profit from more extensive refactoring.
+Now, according to the Javadoc, the [`LocalDate`
+constructor](http://www.joda.org/joda-time/apidocs/org/joda/time/LocalDate.html#LocalDate-java.lang.Object-)
+handles null arguments just fine. We are therefore perfectly in the right to
+introduce a stub class for `LocalDate` that declares the constructor argument
+nullable:
 
-    a non-null parameter of a public is a *requirement* for clients: as long
-    as the requirement is satisfied we guarantee no NPE
+```java
+package org.joda.time;
 
-    For example, the following code in
-    [`Owner`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L125-L143)
-    is correct: `name` is dereferenced inside the method, and this is fine,
-    since `name` is of type `@NonNull String` implicitly. In theory this code is
-    perfectly sound, yet from reading the doc comment it is not at all clear
-    whether the creators of this (`public`!) method ever contemplated the case
-    of a `null` argument.
+class LocalDate {
+    LocalDate(@Nullable Object instant);
+}
+```
 
-    ```java
-    /**
-     * Return the Pet with the given name, or null if none found for this Owner.
-     *
-     * @param name to test
-     * @return true if pet name is already in use
-     */
-    @Nullable
-    public Pet getPet(String name, boolean ignoreNew) {
-        name = name.toLowerCase();
-        // ...
-    ```
+This Checker error goes away, and we’re safe again.
 
-    If safety and correctness is at a prime, likely more work needs to be done.
+A closer reading of the Javadoc reveals that the code is still wrong in another
+way. `new LocalDate(null)` creates a date representing the *current* date. So, a
+`NULL` date is going to be mapped to the current date, for all we know this
+cannot have been the intent of this code. The lesson here is that with some
+effort we can drop `-AskipUses` and make our code correct with respect to
+nullness, but not necessarily correct in terms of semantics.
 
-It is clear that an endeavour such as this one, making the Pet Clinic null-safe,
-is dependent on priorities and resources available.
+This brings us to the other item.
 
-[quote from FAQ] using the checker framework has a cost ... If the property is
-important to you, is difficult for people to reason about, or has caused
-problems in the past, then you should run that checker. For other properties,
-the benefits may not repay the effort to use it.
+Second, our **strict focus on null-safety has resulted in a certain
+superficiality of improvements**. The Pet Clinic codebase is now reasonably
+null-safe, but if you have glanced over the code above and below the code that
+we touched, you’ll have noticed that there are more problems.
 
-todo
+Argument validation in particular is done very negligently, and Javadoc insofar
+as it does at all exist often leaves unspecified what may and may not be null.
+
+For example, the following code in
+[`Owner`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L125-L143)
+is correct: `name` is dereferenced inside the method, and this is fine, since
+`name` is of type `String`, read `@NonNull String`. In theory this code is
+perfectly sound, yet from reading the shoddy doc comment it is not at all clear
+whether the creators of this (public!) method ever contemplated the case of a
+`null` argument.
+
+```java
+/**
+ * Return the Pet with the given name, or null if none found for this Owner.
+ *
+ * @param name to test
+ * @return true if pet name is already in use
+ */
+@Nullable
+public Pet getPet(String name, boolean ignoreNew) {
+    name = name.toLowerCase();
+    // ...
+```
+
+Here as elsewhere, the code would profit from more extensive refactoring.
+
+todo [finish by talking again about correctness/convenience trade-off]
+With that we end. In the wise words from the
+[FAQ](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#faq-first-checker),
+using the Checker Framework has a cost. We could invest more time and sweat, if
+we believed that the Pet Clinic were worth the investment. I’m happy to call it
+a day at this point.
 
 Here the tutorial ends. I hope you enjoyed it!
 
