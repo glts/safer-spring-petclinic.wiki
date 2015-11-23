@@ -38,7 +38,7 @@ public class JpaPetRepositoryImpl implements PetRepository {
 Indeed, `em` is not initialised, but it must also be non-null or else the call
 to `em.find` in `findById` could never succeed.
 
-Well, we know that in a <abbr title="Java Persistence API">JPA</abbr> context an
+Well, we know that in a JPA context an
 [`EntityManager`](http://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html)
 annotated with
 [`@PersistenceContext`](http://docs.oracle.com/javaee/7/api/javax/persistence/PersistenceContext.html)
