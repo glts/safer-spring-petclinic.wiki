@@ -62,13 +62,12 @@ processors](http://docs.oracle.com/javase/8/docs/api/javax/annotation/processing
 that hook into the compilation process. Each checker makes a promise to check
 something at compile time that would normally only be detected at run-time.
 There are checkers for nullness, regex syntax, format strings, synchronisation
-locks, and so on. To make this checking work, we need to make some of our
-knowledge about the code explicit through *annotations*.
+locks, and so on.
 
-The [Regex
-Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#regex-checker),
-for example, checks the syntax and usage of strings representing regular
-expressions.
+To make this checking work, we need to make some of our knowledge about the code
+explicit through *annotations*. As an example, the [Regex
+Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#regex-checker)
+checks the syntax and usage of strings representing regular expressions.
 
 ```java
 @Regex String digitPattern = "\\d+";
