@@ -69,8 +69,8 @@ on [line
 The left-hand side of the conditional expression, `entity.getId() == entityId`,
 awkwardly compares `Integer` to `int`.
 
-Well, unboxing a boxed primitive can result in a `NullPointerException` – a Java
-language pitfall ([JLS
+Well, unboxing a boxed primitive can result in a `NullPointerException` – a
+pitfall of Java ([JLS
 5.2](http://docs.oracle.com/javase/specs/jls/se8/html/jls-5.html#jls-5.2)). The
 `==` comparison here will be done in `int`, requiring unboxing of the `Integer`
 object. In case `entity.getId()` is null we will attempt to unbox `null`,
