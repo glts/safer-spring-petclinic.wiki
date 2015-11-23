@@ -65,7 +65,7 @@ deviate a little and use the equivalent annotations from the [JSR
 have been [reinvented a couple of times](http://stackoverflow.com/q/4963300).
 ‘JSR 305: Annotations for Software Defect Detection’, was an attempt to
 standardise such annotations. Unfortunately, this effort fizzled out. Still,
-these nullness annotations are the closest thing to a standard that we have
+the JSR 305 annotations are the closest thing to a standard that we have
 today and the Checker Framework understands them without trouble.
 
 The JSR 305 annotations have a nicer package name (`javax.annotation`) than the
