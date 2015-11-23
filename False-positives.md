@@ -74,7 +74,7 @@ The [`assert`
 statement](http://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html)
 is a powerful but underused feature of Java. The purpose of an `assert`
 statement is to express some invariant, something known to be the case (unless
-our logic is faulty). Because the Checker Framework understands and honours
+the logic is faulty). Because the Checker Framework understands and honours
 propositions made with `assert`, it sometimes serves as an attractive
 alternative to `@SuppressWarnings`.
 
