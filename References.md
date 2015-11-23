@@ -29,13 +29,13 @@ community, it may be a good idea to investigate competing or complementary
 tools. Some well-known names (of various scope) are
 [SonarQube](http://www.sonarqube.org/),
 [FindBugs](http://findbugs.sourceforge.net/), [PMD](https://pmd.github.io/), and
-[Error Prone](http://errorprone.info/). IDEs like Eclipse and IntelliJ IDEA have
-gained excellent [nullness
+[Error Prone](http://errorprone.info/). IDEs have gained excellent [nullness
 inference](http://wiki.eclipse.org/JDT_Core/Null_Analysis) capabilities over the
 years, and these are proudly being advertised, too
 ([Eclipse](https://www.eclipse.org/eclipse/news/4.5/jdt.php#JavaCompiler),
 [IntelliJ
-IDEA](http://blog.jetbrains.com/idea/2014/10/automatic-notnullnullablecontract-inference-in-intellij-idea-14/)).
+IDEA](http://blog.jetbrains.com/idea/2014/10/automatic-notnullnullablecontract-inference-in-intellij-idea-14/),
+[NetBeans](https://blogs.oracle.com/geertjan/entry/netbeans_ide_7_3_knows)).
 The Checker Framework plugin for Eclipse works well out of the box and can be
 used without even touching the Maven POM.
 
