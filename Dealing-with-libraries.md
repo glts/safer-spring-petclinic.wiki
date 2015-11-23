@@ -8,7 +8,7 @@ messages, and it will cut down our work considerably.
 
 The topmost errors are again in
 [`Owner`](https://github.com/glts/safer-spring-petclinic/blob/01d5c6b06b5ae874cc0f69e80e583a1088a495af/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L149-L155).
-The Checker reports an error on almost every call to `ToStringCreator.append` in
+The checker reports an error on almost every call to `ToStringCreator.append` in
 the following code.
 
 ```java
@@ -26,7 +26,7 @@ the following code.
     }
 ```
 
-For example, on line 151 the error is this:
+For example, this is the error reported on line 151:
 
 ```
 [151,49] [argument.type.incompatible] incompatible types in argument.
@@ -34,8 +34,8 @@ For example, on line 151 the error is this:
   required: @Initialized @NonNull Object
 ```
 
-The Checker seems to assume that the signature of `ToStringCreator.append` is
-really:
+It looks like the checker assumes that the signature of `ToStringCreator.append`
+is really this:
 
 ```java
 public ToStringCreator append(@NonNull String fieldName, @NonNull Object value)
@@ -49,8 +49,8 @@ Framework library, which is not annotated for nullness.
 What to do? Unsurprisingly, since unannotated libraries are the norm, the
 Checker Framework manual dedicates an [entire
 chapter](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#annotating-libraries)
-to addressing this conundrum. Here, let’s go with the cheapest option: simply
-ignore these errors.
+to this conundrum. Here, let’s go with the cheapest option: simply ignore the
+errors.
 
 ## Ignoring library usage
 
@@ -60,21 +60,21 @@ javac
 command-line flags. Two of the more useful flags are
 
 *   [`-Alint`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#alint),
-    which turns on additional optional checks; and
+    which turns on additional optional checks, and
 *   [`-Awarns`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#checker-options),
     which turns errors into warnings, so that compilation succeeds
     notwithstanding any errors found.
 
 The flag most useful for our current task is
 [`-AskipUses`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#askipuses).
-`-AskipUses` instructs the Checker to ignore problems with usage of code below a
+`-AskipUses` instructs the checker to ignore problems with usage of code below a
 certain package. In the case of Spring Framework usage, the package to ignore is
 `org.springframework`.
 
-One complication here is that our project, the Pet Clinic, lives in the package
-`org.springframework.samples`, which is inside the package for the Spring
-Framework itself. Instead of excluding `org.springframework` we’ll have to
-exclude all Spring packages that are not `org.springframework.samples`. A bit
+One small complication here is that our project, the Pet Clinic, lives in the
+package `org.springframework.samples`, which is inside the package for the
+Spring Framework itself. Instead of excluding `org.springframework` we’ll have
+to exclude all Spring packages that are not `org.springframework.samples`. A bit
 tedious, so do feel free to copy and paste the list of packages I’ve prepared
 here. This goes in the compiler configuration in the POM, just after the other
 `<arg>` element.
@@ -85,8 +85,8 @@ here. This goes in the compiler configuration in the POM, just after the other
 
 I’ve committed this flag in my seventh **commit
 [`1209ed3`](https://github.com/glts/safer-spring-petclinic/commit/1209ed3345dd7651e2efab12ec087751d4884d22)**.
-I ask you to also ignore the Joda-Time library, use of which is responsible for
-two more errors: see the small follow-up **commit
+I ask you to also ignore the Joda-Time library, which is responsible for two
+more errors: see the small follow-up **commit
 [`76f2ac6`](https://github.com/glts/safer-spring-petclinic/commit/76f2ac65aeec574ebeb26cac4287840a66d6688b)**.
 
 With this configuration-only change we’ve managed to cut the number of errors in
