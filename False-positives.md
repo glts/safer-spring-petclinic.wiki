@@ -1,7 +1,7 @@
 # False positives
 
-We have silenced the errors in foreign code. 17 errors remain, and they should
-all be in the Pet Clinic’s application code.
+We’ve silenced the errors in foreign code. 17 errors remain, and they should all
+be in the Pet Clinic’s application code.
 
 Some of these errors may be false positives that we want to dismiss. For this we
 have basically two means: suppressing the errors, and assertions.
@@ -38,8 +38,7 @@ public class JpaPetRepositoryImpl implements PetRepository {
 Indeed, `em` is not initialised, but it must also be non-null or else the call
 to `em.find` in `findById` could never succeed.
 
-Well, we know that in <abbr title="Java Persistence API">JPA</abbr>, which these
-repository classes use, an
+Well, we know that in a <abbr title="Java Persistence API">JPA</abbr> context an
 [`EntityManager`](http://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html)
 annotated with
 [`@PersistenceContext`](http://docs.oracle.com/javaee/7/api/javax/persistence/PersistenceContext.html)
@@ -48,7 +47,7 @@ application is configured correctly, the application container ensures that `em`
 holds a reference to an `EntityManager` at run-time. Unfortunately, the Checker
 Framework can’t know this and there is no clean way of expressing it.
 
-In this case, suppressing the error is the best option. We can use the JDK
+In this case, suppressing the error is the best option. We use the JDK’s
 [`@SuppressWarnings`](http://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html)
 annotation and supply the appropriate suppression key as the value (the
 [Initialization
@@ -64,22 +63,20 @@ is part of the Nullness Checker):
 I’ve made this change to all four injected `EntityManager` instances in the
 ninth **commit
 [`b5443b5`](https://github.com/glts/safer-spring-petclinic/commit/b5443b5b8f921739b53e9a604c7cc2b90d25253b)**.
-With that we are down to 13 errors.
 
 ## Using assertions
 
 Suppressing errors with `@SuppressWarnings` is the right approach in situations
 like the above, but there is something blunt about it. It’s good to explore
-other means to steer the Checker towards the proper reasoning before applying
-the `@SuppressWarnings` chloroform.
+other means to steer the checker towards the proper reasoning first.
 
 The [`assert`
 statement](http://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html)
-is a useful but underused feature of Java. The purpose of an `assert` statement
-is to express some invariant, something known to be the case (unless our logic
-is faulty). The Checker Framework understands and honours propositions made with
-`assert`, so it sometimes presents an attractive alternative to
-`@SuppressWarnings`.
+is a powerful but underused feature of Java. The purpose of an `assert`
+statement is to express some invariant, something known to be the case (unless
+our logic is faulty). Because the Checker Framework understands and honours
+propositions made with `assert`, it sometimes serves as an attractive
+alternative to `@SuppressWarnings`.
 
 I find `assert` works best when combined with the
 [`-AassumeAssertionsAreEnabled`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#type-refinement-assertions)
@@ -91,7 +88,7 @@ assume that assertions are enabled. (I also run all my JVMs with
 [`-ea`](http://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html#BABDJJFI)
 but that may be just me.)
 
-Let’s see how this works. Open `JdbcPetRepositoryImpl` on [line
+Let’s see how it works. Open `JdbcPetRepositoryImpl` on [line
 100](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L100).
 
 ```java
@@ -117,7 +114,7 @@ Let’s see how this works. Open `JdbcPetRepositoryImpl` on [line
   required: @Initialized @NonNull Integer
 ```
 
-The Checker complains that `pet.getId()` is nullable, but `findByPetId` does not
+The checker complains that `pet.getId()` is nullable, but `findByPetId` does not
 accept a null argument. Inspecting the code we realise that `pet` at this point
 will always be a `Pet` instance populated from the database. Since the ID of a
 database record cannot be null, neither can the ID of this `pet`. We can state
@@ -141,13 +138,13 @@ is similar.
     }
 ```
 
-By default, values in `Map` must not be null, but `Owner.getId` is annotated as
-being `@Nullable`.
+By default, values in a `Map` must not be null, but `Owner.getId` is annotated
+as being `@Nullable`.
 
 Try tracking all incoming calls to `loadPetsAndVisits` in your text editor or
-IDE. You will find that this method is used only locally (make it `private`),
-and on all paths leading to it, `owner` has been populated with an owner from
-the database. Database primary keys are definitely not null, so again we are
+IDE. You’ll find that this method is used only locally (make it `private`), and
+on all paths leading to it, `owner` has been populated with an owner from the
+database. Again, database primary keys are definitely not null, so again we are
 confident that `getId` cannot ever return null:
 
 ```java
@@ -162,7 +159,7 @@ confident that `getId` cannot ever return null:
 
 The final error in this batch is in `OwnerController` on [line
 90](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/web/OwnerController.java#L90).
-Blindingly obvious for us but the Checker needs a little help.
+Blindingly obvious for us but the checker needs a little help.
 
 ```java
         // ...
@@ -177,13 +174,13 @@ Blindingly obvious for us but the Checker needs a little help.
 As before, `Owner.getLastname` carries the `@Nullable` annotation, but
 `findOwnerByLastName` does not accept a null argument. Clearly, the `if
 (owner.getLastname() == null)` guard block has just ruled out a `null` last
-name, but the Checker does not understand the special relationship between the
+name, but the checker does not understand the special relationship between the
 getters and setters. Once we’re past the `owner.getLastName() == null` guard an
 assertion that the last name is now not null is necessary.
 
 I have committed all this in the tenth **commit
 [da8d9aa](https://github.com/glts/safer-spring-petclinic/commit/da8d9aa69dd6e72257e0a836361268e797ed79b2)**.
 
-All that remains now is a bunch of real bugs. Give it a try squashing them
+All that remains now is a couple of real bugs. Give it a try squashing them
 yourself or follow me to the discussion on the [[next page|Bugs-squashed]],
 before we wrap up.
