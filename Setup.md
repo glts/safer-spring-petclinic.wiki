@@ -37,10 +37,9 @@ In the project root, run the `install` Maven goal.
 mvn install
 ```
 
-(This compiles the production and test source, runs the tests, bundles up the
-WAR artefact, and installs it in the local Maven repository.) This can take
-quite a while the first time, because all the project’s dependencies need to be
-downloaded. At some point you should see the ‘BUILD SUCCESS’ message.
+This can take quite a while the first time, because all the project’s
+dependencies need to be downloaded. At some point you should see the ‘BUILD
+SUCCESS’ message.
 
 Now start the web server:
 
@@ -64,11 +63,10 @@ are provided by the Checker Framework in the package
 deviate a little and use the equivalent annotations from the [JSR
 305](https://jcp.org/en/jsr/detail?id=305) effort instead. Nullness annotations
 have been [reinvented a couple of times](http://stackoverflow.com/q/4963300).
-‘JSR 305: Annotations for Software Defect
-Detection’, was an attempt to standardise these annotations. Unfortunately, this
-effort fizzled out. Still, these nullness annotations are the closest thing to a
-standard that we have today and the Checker Framework understands them without
-trouble.
+‘JSR 305: Annotations for Software Defect Detection’, was an attempt to
+standardise such annotations. Unfortunately, this effort fizzled out. Still,
+these nullness annotations are the closest thing to a standard that we have
+today and the Checker Framework understands them without trouble.
 
 The JSR 305 annotations have a nicer package name (`javax.annotation`) than the
 ones from the Checker Framework, but bear in my mind that they are less
@@ -113,15 +111,15 @@ profile](https://maven.apache.org/guides/introduction/introduction-to-profiles.h
 for compiling with the Checker Framework.
 
 Keeping the Checker Framework compilation separate makes sense for a number of
-reasons. First, the class files that the compiler produces when an annotation
-processor like the Nullness Checker is attached are different from the class
-files produced without it. This may not be an issue depending on your situation
-– with annotation-heavy frameworks like Spring and Hibernate there is a risk of
-unwanted interaction. Second, annotation processing slows the build down.
+reasons. The most important reason is that the class files that the compiler
+produces when an annotation processor like the Nullness Checker is attached are
+different from the class files produced without it. This is usually not an
+issue, but with annotation-heavy frameworks like Spring and Hibernate there is a
+small risk of unwanted interaction.
 
 Here is the `checker` profile. You can see in my third **commit
 [`71fe129`](https://github.com/glts/safer-spring-petclinic/commit/71fe12968d3f90fbf9759f4edcc7852ea24a134f)**
-that I’ve added it at the bottom of the Maven POM, right above the final `<url>`
+that I’ve added it at the bottom of the Maven POM, just before the final `<url>`
 tag.
 
 ```xml
