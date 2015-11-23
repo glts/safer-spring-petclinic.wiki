@@ -162,13 +162,11 @@ The final error in this batch is in `OwnerController` on [line
 Blindingly obvious for us but the checker needs a little help.
 
 ```java
-        // ...
         if (owner.getLastName() == null) {
             owner.setLastName("");
         }
 
         Collection<Owner> results = this.clinicService.findOwnerByLastName(owner.getLastName());
-        // ...
 ```
 
 As before, `Owner.getLastname` carries the `@Nullable` annotation, but
