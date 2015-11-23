@@ -45,7 +45,7 @@ List<Pet> pets = ...
 pets.sort(Comparator.comparing(Pet::toString));
 ```
 
-It might not be obvious, but this code will blow up with a
+It might not be obvious, but the sort operation will blow up with a
 `NullPointerException` as soon as a pet with no name is encountered.
 
 Fixing this is easy with the JDK’s
