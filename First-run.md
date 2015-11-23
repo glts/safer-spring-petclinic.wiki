@@ -89,7 +89,7 @@ checker again to see if this reasoning is right). Thus:
 
 Notice how I’m putting the annotation on the field and on the method. This is
 equivalent to putting the annotation on the type directly, as in the following
-snippet. (Since I chose to go with the JSR 305 annotations, though, type use
+snippet. (Since I chose to go with the JSR 305 annotations though, type use
 annotation is not an option.)
 
 ```java
