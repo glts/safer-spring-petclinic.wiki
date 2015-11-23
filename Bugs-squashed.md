@@ -145,7 +145,7 @@ of `JdbcPetVisitExtractor.mapForeignKey` reads `return null;`. A return value
 protected @NonNull Integer mapForeignKey(@NonNull ResultSet rs)
 ```
 
-The method is `@Nullable` and that’s what must be made explicit here by
+The method is `@Nullable` and that’s what must be made explicit by
 annotating it as such. This is my fifteenth **commit
 [`1c3c1d6`](https://github.com/glts/safer-spring-petclinic/commit/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d)**.
 
