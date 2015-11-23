@@ -32,7 +32,7 @@ Scroll upwards over the verbose output for a bit, and there is this:
 [INFO] ------------------------------------------------------------------------
 ```
 
-The Checker found 18 errors.
+The checker found 18 errors.
 
 The ones at the top seem quite similar. ‘Named entity’, ‘pet’, ‘owner’ … these
 are the entities from the domain model of the Pet Clinic.
@@ -60,12 +60,12 @@ public class NamedEntity extends BaseEntity {
 }
 ```
 
-Recall that the Checker Framework assumes unannotated reference types to be
-non-null by default. The ‘name’ field is really of type `@NonNull String name`.
-But a field can only be `@NonNull` if it is initialised to some non-null value,
+Recall that the Checker Framework assumes that unannotated reference types are
+non-null by default. So, the ‘name’ field is really of type `@NonNull String` –
+but a field can only be `@NonNull` if it is initialised to some non-null value,
 and that doesn’t happen here. A `new NamedEntity()` will always have its `name`
-set to `null`. There’s no denying that `name` is `@Nullable`, so that is what we
-must declare.
+set to `null`. There’s no denying that `name` is `@Nullable`, and that is what
+we must declare:
 
 ```java
     @Column(name = "name")
@@ -75,7 +75,7 @@ must declare.
 
 Mutable fields like this one usually come with getters and setters. If the field
 may be null, the getter may return null, and the setter may accept null (run the
-Checker again to see if this reasoning is right). So:
+checker again to see if this reasoning is right). Thus:
 
 ```java
     @Nullable public String getName() {
@@ -89,7 +89,7 @@ Checker again to see if this reasoning is right). So:
 
 Notice how I’m putting the annotation on the field and on the method. This is
 equivalent to putting the annotation on the type directly, as in the following
-snippet. (In my case, since I chose to go with the JSR 305 annotations, type use
+snippet. (Since I chose to go with the JSR 305 annotations, though, type use
 annotation is not an option.)
 
 ```java
@@ -102,8 +102,8 @@ annotations inline, but that’s just a matter of taste.
 
 ## Iterate
 
-Even on a small project like this one running the Checker takes time. When there
-are many similar errors, addressing them in a batch speeds things up.
+Even for a small project like this one running the checker takes time. When
+there are many similar errors, addressing them in a batch speeds things up.
 
 Try annotating all the entities in
 [`org.springframework.samples.petclinic.model`](https://github.com/glts/safer-spring-petclinic/tree/71fe12968d3f90fbf9759f4edcc7852ea24a134f/src/main/java/org/springframework/samples/petclinic/model)
@@ -123,11 +123,11 @@ already the bulk of `@Nullable` annotations in this tutorial. Still, let’s tak
 a moment to understand what required so much work.
 
 The annotations we introduced all had to be placed on the attributes of database
-entities. Enterprisey applications like the Pet Clinic often rely on the [Java
+entities. The entities of the Pet Clinic follow the conventions of the [Java
 Persistence
-API](https://jcp.org/aboutJava/communityprocess/final/jsr338/index.html) (JPA)
-to integrate with a persistence back-end. JPA is a venerable old spec heavily
-dependent on *mutable objects* whose fields are *null by default*.
+API](https://jcp.org/aboutJava/communityprocess/final/jsr338/index.html) (JPA).
+JPA is a venerable old spec heavily dependent on *mutable objects* whose fields
+are *null by default*.
 
 ```java
 Pet pet = new Pet();
@@ -136,10 +136,10 @@ pet.setOwner(owner);
 ```
 
 From a modern programming perspective this is unfortunate. Nowadays we are much
-more aware of the benefits of *immutable value classes*. A modern design for an
-entity like `Pet` might include a builder or static factory to ensure that
-fields required to be non-null by the business domain are enforced to be
-non-null on the language level.
+more aware of the benefits of immutable value classes. A modern design for a
+`Pet` entity might include a builder or static factory to ensure that fields
+required to be non-null by the business domain are enforced to be non-null on
+the language level.
 
 ```java
 Pet pet = Pet.builder()
@@ -150,7 +150,7 @@ Pet pet = Pet.builder()
 
 The lesson here is that whenever a programming model runs squarely in the face
 of the null-safe programming practices we talked about earlier, introducing
-nullness annotations can mean heavy toil.
+nullness annotations can be an awful lot of work.
 
 Let’s move on. Run the checker again on the improved code – `mvn -Pchecker
 compile` –, we’re about to uncover [[a first bug|A-bug-discovered]].
