@@ -105,9 +105,9 @@ a second lesson.
 and for all we know this cannot have been the intent of this code.
 
 Again at the risk of stating the obvious, **it is crucial to examine all issues
-reported by the Checker Framework along with their wider context**. While we did
+reported by the Checker Framework along with their meaning in context**. While we did
 fix all issues reported by the Nullness Checker, we worked with a narrow focus
-on null-safety and some of our fixes may have been a bit shallow. The Pet Clinic
+on null-safety and some of our fixes may have been too shallow. The Pet Clinic
 codebase would still profit from more thorough refactoring done under a holistic
 approach.
 
