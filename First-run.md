@@ -135,8 +135,8 @@ pet.setName("Fip");
 pet.setOwner(owner);
 ```
 
-From a modern programming perspective this is unfortunate. Nowadays we are much
-more aware of the benefits of immutable value classes. A modern design for a
+From a modern programming perspective this is unfortunate. Nowadays we favour
+immutable value classes and non-null defaults. A modern design for a
 `Pet` entity might include a builder or static factory to ensure that fields
 required to be non-null by the business domain are enforced to be non-null on
 the language level.
