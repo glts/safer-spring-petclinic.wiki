@@ -2,7 +2,7 @@
 
 **Checker Framework.** [*The Checker Framework
 Manual*](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html),
-links to which were sprinkled throughout the text, is a plentiful resource worth
+links to which were sprinkled throughout the text, is a great resource worth
 scrolling through.
 
 **`null`.** Tony Hoare, the inventor of the `null` reference famously called his
