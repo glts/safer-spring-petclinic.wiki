@@ -85,8 +85,9 @@ here. This goes in the compiler configuration in the POM, just after the other
 
 I’ve committed this flag in my seventh **commit
 [`1209ed3`](https://github.com/glts/safer-spring-petclinic/commit/1209ed3345dd7651e2efab12ec087751d4884d22)**.
+
 I ask you to also ignore the Joda-Time library, which is responsible for two
-more errors: see the small follow-up **commit
+more errors. See the small follow-up **commit
 [`76f2ac6`](https://github.com/glts/safer-spring-petclinic/commit/76f2ac65aeec574ebeb26cac4287840a66d6688b)**.
 
 With this configuration-only change we’ve managed to cut the number of errors in
