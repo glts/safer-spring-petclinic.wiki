@@ -66,7 +66,7 @@ instead of `null`, failing fast when receiving `null` arguments, and insisting
 on limiting the scope of nullable references where they cannot be avoided. Check
 the [[References]] for more on this topic.
 
-Now, if not using `null` is our guiding principle we can sensibly assume that
+If not using `null` is our guiding principle then we can sensibly assume that
 all references are *not `null` by default*. The case that we want to stand out
 in code is really the *nullable* reference. That’s where we must be on our toes
 and guard against attempts to dereference it.
