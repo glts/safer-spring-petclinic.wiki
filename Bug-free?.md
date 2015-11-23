@@ -5,7 +5,7 @@ let us look at our achievements in numbers.
 
 ## Stats
 
-Here are some key figures about our little project.
+Here are some key figures about this project.
 
 *   1600 <abbr title="source lines of code">sloc</abbr> (3200 <abbr
     title="lines of code">loc</abbr>) analysed
