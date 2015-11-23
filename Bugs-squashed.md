@@ -138,9 +138,8 @@ It’s two left and we’re done.
 The statement on [line
 44](https://github.com/glts/safer-spring-petclinic/blob/07d0b6414c5c4d0aa2010b900569be9f18621e8b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java#L44)
 of `JdbcPetVisitExtractor.mapForeignKey` reads `return null;`. A return value
-`null` is definitely not compatible with the declared non-null [return type
-`Integer`](https://github.com/glts/safer-spring-petclinic/blob/07d0b6414c5c4d0aa2010b900569be9f18621e8b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java#L42),
-read `@NonNull Integer`:
+`null` is definitely not compatible with the declared non-null return type
+`Integer`, read `@NonNull Integer`:
 
 ```java
 protected @NonNull Integer mapForeignKey(@NonNull ResultSet rs)
@@ -150,7 +149,7 @@ The method is `@Nullable` and that’s what must be made explicit here by
 annotating it as such. This is my fifteenth **commit
 [`1c3c1d6`](https://github.com/glts/safer-spring-petclinic/commit/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d)**.
 
-So it has come to this: the final Checker error. A vague notion of déjà vu
+So it has come to this: the final checker error. A vague notion of déjà vu
 strikes us as we glance at
 [`PetTypeFormatter.print`](https://github.com/glts/safer-spring-petclinic/blob/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L53):
 
