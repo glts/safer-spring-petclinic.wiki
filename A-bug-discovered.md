@@ -46,11 +46,11 @@ pets.sort(Comparator.comparing(Pet::toString));
 ```
 
 It might not be obvious, but this code will blow up with a
-`NullPointerException` as soon as there is a pet with no name in the list.
+`NullPointerException` as soon as a pet with no name is encountered.
 
 Fixing this is easy with the JDK’s
 [`Objects.toString`](http://docs.oracle.com/javase/8/docs/api/java/util/Objects.html#toString-java.lang.Object-)
-method.
+method:
 
 ```java
     @Override
