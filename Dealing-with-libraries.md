@@ -72,7 +72,7 @@ certain package. In the case of the Spring Framework the package to ignore is
 `org.springframework`.
 
 One small complication here is that our project, the Pet Clinic, lives in the
-package `org.springframework.samples`, which is inside the package for the
+package `org.springframework.samples`, which is inside the package of the
 Spring Framework itself. Instead of excluding `org.springframework` we’ll have
 to exclude all Spring packages that are not `org.springframework.samples`. A bit
 tedious, so do feel free to copy and paste the list of packages I’ve prepared
