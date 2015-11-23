@@ -76,7 +76,7 @@ pitfall of Java ([JLS
 object. In case `entity.getId()` is null we will attempt to unbox `null`,
 earning us the `NullPointerException`.
 
-This is another error that is ultimately due to poor argument validation. Let’s
+This is another error that is ultimately caused by poor argument validation. Let’s
 not worry and simply make the comparison null-safe by boxing the primitive and
 then using `equals` instead of `==`. I propose the following as a substitute:
 
