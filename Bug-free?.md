@@ -17,7 +17,7 @@ Here are some key figures about this project.
 *   6 assertions added
 *   6 `@SuppressWarnings` annotations added
 
-Of the 46 `@Nullable` annotations that we introduced only one was outside of the
+Of the 46 `@Nullable` annotations we introduced, only one was outside the
 mutable entity classes. We talked about how state in the entity classes is
 nullable (and mutable) through and through, flying in the face of the modern aim
 and the checker’s preference for non-nullness (and immutability) everywhere.
