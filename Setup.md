@@ -119,7 +119,7 @@ small risk of unwanted interaction.
 
 Here is the `checker` profile. You can see in my third **commit
 [`71fe129`](https://github.com/glts/safer-spring-petclinic/commit/71fe12968d3f90fbf9759f4edcc7852ea24a134f)**
-that I’ve added it at the bottom of the Maven POM, just before the final `<url>`
+that I’ve added it at the bottom of the POM, just before the final `<url>`
 tag.
 
 ```xml
