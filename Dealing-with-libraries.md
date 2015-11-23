@@ -68,7 +68,7 @@ command-line flags. Two of the more useful flags are
 The flag most useful for our current task is
 [`-AskipUses`](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#askipuses).
 `-AskipUses` instructs the checker to ignore problems with usage of code below a
-certain package. In the case of Spring Framework usage, the package to ignore is
+certain package. In the case of the Spring Framework the package to ignore is
 `org.springframework`.
 
 One small complication here is that our project, the Pet Clinic, lives in the
