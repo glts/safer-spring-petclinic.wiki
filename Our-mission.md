@@ -41,7 +41,7 @@ on top of the Java one. Something that has a type that includes the `null` value
 a type that cannot hold a `null` value (the parameter of `makeSlug`, `@NonNull
 String`). We can think of these annotations as constituting a *pluggable type
 system*. The Nullness Checker’s job is to make sure our program is type-safe
-with respect to nullness.
+with respect to this nullness type system.
 
 Now, it would be pretty tedious if we had to annotate every reference as either
 `@Nullable` or `@NonNull`. As a convenience, the Nullness Checker makes a
