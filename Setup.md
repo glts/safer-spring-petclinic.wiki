@@ -63,7 +63,8 @@ are provided by the Checker Framework in the package
 `org.checkerframework.checker.nullness.qual`. In this tutorial I am going to
 deviate a little and use the equivalent annotations from the [JSR
 305](https://jcp.org/en/jsr/detail?id=305) effort instead. Nullness annotations
-have been reinvented a few times. ‘JSR 305: Annotations for Software Defect
+have been [reinvented a couple of times](http://stackoverflow.com/q/4963300).
+‘JSR 305: Annotations for Software Defect
 Detection’, was an attempt to standardise these annotations. Unfortunately, this
 effort fizzled out. Still, these nullness annotations are the closest thing to a
 standard that we have today and the Checker Framework understands them without
