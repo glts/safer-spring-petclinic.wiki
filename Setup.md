@@ -3,7 +3,7 @@
 Make sure you have the following ready.
 
 *   Java 8
-*   [Maven](https://maven.apache.org)
+*   [Maven](https://maven.apache.org) (version 3.1 or later)
 *   a text editor or IDE you’re comfortable with
 
 ## Get the code
