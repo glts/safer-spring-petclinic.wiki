@@ -31,6 +31,10 @@ change `java.version` to `1.8`. I’ve made that my first **commit
 +        <java.version>1.8</java.version>
 ```
 
+By the way, if you cannot be bothered to re-enact all of my code commits, just
+use `git checkout` to jump directly to a commit in this repository. (At this
+point, you would run `git checkout e7ab16a`.)
+
 In the project root, run the `install` Maven goal.
 
 ```
