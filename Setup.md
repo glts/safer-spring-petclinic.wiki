@@ -130,13 +130,13 @@ tag.
       <dependency>
         <groupId>org.checkerframework</groupId>
         <artifactId>checker</artifactId>
-        <version>1.9.8</version>
+        <version>1.9.13</version>
         <scope>provided</scope>
       </dependency>
       <dependency>
         <groupId>org.checkerframework</groupId>
         <artifactId>jdk8</artifactId>
-        <version>1.9.8</version>
+        <version>1.9.13</version>
         <scope>provided</scope>
       </dependency>
     </dependencies>
@@ -145,6 +145,7 @@ tag.
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-dependency-plugin</artifactId>
+          <version>2.10</version>
           <executions>
             <execution>
               <goals>
