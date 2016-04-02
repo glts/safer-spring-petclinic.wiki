@@ -41,7 +41,7 @@ diagnostic points out, `toString` is not nullable and shouldn’t be.
 Imagine that somebody were trying to sort pets by their string representation:
 
 ```java
-List<Pet> pets = ...
+List<Pet> pets = ...;
 pets.sort(Comparator.comparing(Pet::toString));
 ```
 
