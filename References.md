@@ -6,7 +6,7 @@ links to which were sprinkled throughout the text, is a great resource worth
 scrolling through. They also have [a
 tutorial](http://types.cs.washington.edu/checker-framework/tutorial/).
 
-**`null`.** Tony Hoare, the inventor of the `null` reference famously called his
+**`null`.** Tony Hoare, the inventor of the null reference famously called his
 invention his [‘billion-dollar
 mistake’](http://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare).
 Assorted remarks about the dangers of `null` are pervasive in the printed Java
