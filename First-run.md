@@ -87,15 +87,20 @@ checker again to see if this reasoning is right). Thus:
     }
 ```
 
-Notice how I’m putting the annotation on the field and on the method. This is
-equivalent to putting the annotation on the type directly, as in the following
-snippet. (Since I chose to go with the JSR 305 annotations though, type use
-annotation is not an option.)
+Notice in these examples how I’m putting the annotations on the field and on the
+method. This is equivalent to putting the annotation on the type directly, as in
+the following snippet. Since I chose to go with the JSR 305 annotations though,
+type use annotation is not an option.
 
 ```java
     private @Nullable String name;
     public @Nullable String getName() { /* ... */ }
 ```
+
+[Annotating type
+use](http://docs.oracle.com/javase/tutorial/java/annotations/type_annotations.html)
+is a new capability of the Java language that arrived with release 1.8, and is
+definitely the right way of using nullability annotations from here on out.
 
 By the way, for very short one-line methods like these I like putting the method
 annotations inline, but that’s just a matter of taste.
