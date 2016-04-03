@@ -142,8 +142,10 @@ is similar.
     }
 ```
 
-By default, values in a `Map` must not be null, but `Owner.getId` is annotated
-as being `@Nullable`.
+What’s the type of the values in the `params` map? Why, it’s
+<code><strong>@NonNull</strong> Object</code> of course, and so adding a `null`
+value to the map is not allowed. That appears to be the problem here, because
+`Owner.getId` is annotated as being `@Nullable`.
 
 Try tracking all incoming calls to `loadPetsAndVisits` in your text editor or
 IDE. You’ll find that this method is used only locally (make it `private`), and
