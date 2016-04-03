@@ -184,7 +184,7 @@ getters and setters. Once we’re past the `owner.getLastName() == null` guard a
 assertion that the last name is now not null is necessary.
 
 I have committed all this in the tenth **commit
-[4518957](https://github.com/glts/safer-spring-petclinic/commit/4518957082eee611acdac630b005e2b52b84820d)**.
+[`4518957`](https://github.com/glts/safer-spring-petclinic/commit/4518957082eee611acdac630b005e2b52b84820d)**.
 
 All that remains now is a couple of real bugs. Give it a try squashing them
 yourself or follow me to the discussion on the [[next page|Bugs-squashed]],
