@@ -101,7 +101,7 @@ following dependency instead:
 <dependency>
   <groupId>org.checkerframework</groupId>
   <artifactId>checker-qual</artifactId>
-  <version>1.9.8</version>
+  <version>1.9.13</version>
 </dependency>
 ```
 
