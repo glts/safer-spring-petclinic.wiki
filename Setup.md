@@ -122,7 +122,7 @@ issue, but with annotation-heavy frameworks like Spring and Hibernate there is a
 small risk of unwanted interaction.
 
 Here is the `checker` profile. You can see in my third **commit
-[`71fe129`](https://github.com/glts/safer-spring-petclinic/commit/71fe12968d3f90fbf9759f4edcc7852ea24a134f)**
+[`877d2cc`](https://github.com/glts/safer-spring-petclinic/commit/877d2cc6f42837bdb2296c5caebabb021c897c57)**
 that I’ve added it at the bottom of the POM, just before the final `<url>`
 tag.
 
