@@ -7,9 +7,9 @@ Run `mvn -Pchecker compile` and take a look at the errors around the middle.
 ## Missing null checks
 
 The half a dozen reports of ‘dereference of possibly-null reference’ in
-[`JdbcPetRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/da8d9aa69dd6e72257e0a836361268e797ed79b2/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L130-L132)
+[`JdbcPetRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/4518957082eee611acdac630b005e2b52b84820d/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L130-L132)
 and
-[`JdbcVisitRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/da8d9aa69dd6e72257e0a836361268e797ed79b2/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java#L76-L78)
+[`JdbcVisitRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/4518957082eee611acdac630b005e2b52b84820d/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcVisitRepositoryImpl.java#L76-L78)
 all look very much the same and can be dealt with swiftly.
 
 Before:
@@ -48,14 +48,14 @@ angle, it is not hard to see that the Pet Clinic code isn’t particularly keen 
 robust argument validation.
 
 We commit this as the eleventh **commit
-[`2d795dd`](https://github.com/glts/safer-spring-petclinic/commit/2d795ddcfa6d7ff98ff46e5c3192c346b5123ad0)**
+[`b6b5c1b`](https://github.com/glts/safer-spring-petclinic/commit/b6b5c1b86e9648e4f7effabf55eae68a2c4660d0)**
 and move on.
 
 ## Unboxing of null
 
 Next on the list is a potential ‘unboxing of nullable’ in `EntityUtils.getById`
 on [line
-47](https://github.com/glts/safer-spring-petclinic/blob/2d795ddcfa6d7ff98ff46e5c3192c346b5123ad0/src/main/java/org/springframework/samples/petclinic/util/EntityUtils.java#L47):
+47](https://github.com/glts/safer-spring-petclinic/blob/b6b5c1b86e9648e4f7effabf55eae68a2c4660d0/src/main/java/org/springframework/samples/petclinic/util/EntityUtils.java#L47):
 
 ```
 [ERROR] src/main/java/org/springframework/samples/petclinic/util/EntityUtils.java:
@@ -85,20 +85,20 @@ Integer.valueOf(entityId).equals(entity.getId())
 ```
 
 Committing this as the twelfth **commit
-[`fd848ce`](https://github.com/glts/safer-spring-petclinic/commit/fd848ce61e618e4045d15a08ed44ba43c8dad7df)**,
+[`a41abc6`](https://github.com/glts/safer-spring-petclinic/commit/a41abc6d78a22d3313aceaaa8174dd8b67ec7080)**,
 but not without making a mental note to write a test. Some day.
 
 ## Success
 
 I will pass over the small change required on [line
-80](https://github.com/glts/safer-spring-petclinic/blob/fd848ce61e618e4045d15a08ed44ba43c8dad7df/src/main/java/org/springframework/samples/petclinic/web/PetController.java#L80)
+80](https://github.com/glts/safer-spring-petclinic/blob/a41abc6d78a22d3313aceaaa8174dd8b67ec7080/src/main/java/org/springframework/samples/petclinic/web/PetController.java#L80)
 of `PetController`, which I committed in **commit
-[`77ad340`](https://github.com/glts/safer-spring-petclinic/commit/77ad34043a58a938ff85c167d7a57f44287cde7e)**.
+[`9f68177`](https://github.com/glts/safer-spring-petclinic/commit/9f681776b297a09ad96f10b866c90fc32606ad29)**.
 (This one is tricky, can you explain why the change silences the error?)
 
 The Checker Framework reports another plain-as-day possible null dereference in
 `PetTypeFormatter.parse` on [line
-59](https://github.com/glts/safer-spring-petclinic/blob/77ad34043a58a938ff85c167d7a57f44287cde7e/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L59).
+59](https://github.com/glts/safer-spring-petclinic/blob/9f681776b297a09ad96f10b866c90fc32606ad29/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L59).
 
 ```java
         for (PetType type : findPetTypes) {
@@ -118,7 +118,7 @@ for null-safe reference comparison, and it is just a perfect fit here.
 ```
 
 Committed as the fourteenth **commit
-[`07d0b64`](https://github.com/glts/safer-spring-petclinic/commit/07d0b6414c5c4d0aa2010b900569be9f18621e8b)**.
+[`659807b`](https://github.com/glts/safer-spring-petclinic/commit/659807b2b87d2f4701c5f2886b150e04e813e26c)**.
 Another `NullPointerException` averted.
 
 It’s two left and we’re done.
@@ -136,7 +136,7 @@ It’s two left and we’re done.
 ```
 
 The statement on [line
-44](https://github.com/glts/safer-spring-petclinic/blob/07d0b6414c5c4d0aa2010b900569be9f18621e8b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java#L44)
+44](https://github.com/glts/safer-spring-petclinic/blob/659807b2b87d2f4701c5f2886b150e04e813e26c/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetVisitExtractor.java#L44)
 of `JdbcPetVisitExtractor.mapForeignKey` reads `return null;`. A return value
 `null` is definitely not compatible with the declared non-null return type
 `Integer`, read `@NonNull Integer`:
@@ -147,11 +147,11 @@ protected @NonNull Integer mapForeignKey(@NonNull ResultSet rs)
 
 The method is `@Nullable` and that’s what must be made explicit by
 annotating it as such. This is my fifteenth **commit
-[`1c3c1d6`](https://github.com/glts/safer-spring-petclinic/commit/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d)**.
+[`5398ab4`](https://github.com/glts/safer-spring-petclinic/commit/5398ab4e432ab6bc84b266c7fbc437a68be06497)**.
 
 So it has come to this: the final checker error. A vague notion of déjà vu
 strikes us as we glance at
-[`PetTypeFormatter.print`](https://github.com/glts/safer-spring-petclinic/blob/1c3c1d6c934c34e6f2cb2e1951846fb06264e12d/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L53):
+[`PetTypeFormatter.print`](https://github.com/glts/safer-spring-petclinic/blob/5398ab4e432ab6bc84b266c7fbc437a68be06497/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java#L53):
 
 ```java
     @Override
@@ -162,11 +162,11 @@ strikes us as we glance at
 
 Haven’t we fixed this bug before? We did fix a variation on the theme in our
 very first bugfix commit
-([`ac6f454`](https://github.com/glts/safer-spring-petclinic/commit/ac6f454c48572468136c0b0eb5916037163ffe63)).
+([`c4068e0`](https://github.com/glts/safer-spring-petclinic/commit/c4068e07ea8704426c920bbc50df51fd24dc4d3b)).
 There we used `Objects.toString` to coerce the nullable return type of `getName`
 to a non-null `String`. We can apply the same fix here and make this our
 sixteenth **commit
-[`963645b`](https://github.com/glts/safer-spring-petclinic/commit/963645b7291e4909f6fa997f46751022289b4441)**.
+[`52ffe51`](https://github.com/glts/safer-spring-petclinic/commit/52ffe51c83e9cdb3bf9b6a1e9d4e4e385786fe19)**.
 
 And with that, finally, `mvn -Pchecker compile` succeeds. We have reached ‘BUILD
 SUCCESS’. A 1600 lines-of-code codebase made null-safe – it wasn’t that much
@@ -185,8 +185,8 @@ Try resolving all errors in the tests too, by running `mvn -Pchecker
 test-compile`.
 
 My solution is in the final three commits, **commit
-[`6f0ede7`](https://github.com/glts/safer-spring-petclinic/commit/6f0ede741a32968bfc8fe19178689ef7f0779951)**,
+[`0741638`](https://github.com/glts/safer-spring-petclinic/commit/07416381c59f6aeb7b738f02156a945144d64bed)**,
 **commit
-[`ca07903`](https://github.com/glts/safer-spring-petclinic/commit/ca07903300aa5403a35b4428ba10ca00044553a5)**,
+[`46e6dbb`](https://github.com/glts/safer-spring-petclinic/commit/46e6dbb1c4a46eef1ebf241a26adbc34832bb754)**,
 and **commit
-[`9586c6c`](https://github.com/glts/safer-spring-petclinic/commit/9586c6c7c4f18b99cd1c8032d633e5a4635150a7)**.
+[`0d6666b`](https://github.com/glts/safer-spring-petclinic/commit/0d6666b102e59579f1470339f7eda8e9e46cd7ec)**.
