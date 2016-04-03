@@ -120,7 +120,7 @@ Let’s see how it works. Open `JdbcPetRepositoryImpl` on [line
 ```
 
 The checker complains that `pet.getId()` is nullable, but `findByPetId` does not
-accept a null argument. Inspecting the code we realise that `pet` at this point
+accept a null argument. Inspecting the code we realise that at this point `pet`
 will always be a `Pet` instance populated from the database. Since the ID of a
 database record cannot be null, neither can the ID of this `pet`. We can state
 this fact about the code with `assert`:
