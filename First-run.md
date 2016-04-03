@@ -38,7 +38,7 @@ The ones at the top seem quite similar. ‘Named entity’, ‘pet’, ‘owner�
 are the entities from the domain model of the Pet Clinic.
 
 Open the class in the first error message,
-[`NamedEntity`](https://github.com/glts/safer-spring-petclinic/blob/71fe12968d3f90fbf9759f4edcc7852ea24a134f/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L30).
+[`NamedEntity`](https://github.com/glts/safer-spring-petclinic/blob/877d2cc6f42837bdb2296c5caebabb021c897c57/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L30).
 The message says that the constructor doesn’t initialise the field `name`. True,
 but what’s wrong with that?
 
@@ -111,7 +111,7 @@ Even for a small project like this one running the checker takes time. When
 there are many similar errors, addressing them in a batch speeds things up.
 
 Try annotating all the entities in
-[`org.springframework.samples.petclinic.model`](https://github.com/glts/safer-spring-petclinic/tree/71fe12968d3f90fbf9759f4edcc7852ea24a134f/src/main/java/org/springframework/samples/petclinic/model)
+[`org.springframework.samples.petclinic.model`](https://github.com/glts/safer-spring-petclinic/tree/877d2cc6f42837bdb2296c5caebabb021c897c57/src/main/java/org/springframework/samples/petclinic/model)
 in the same way. This amounts to annotating
 
 *   fields
@@ -121,7 +121,7 @@ in the same way. This amounts to annotating
 as `@Nullable`.
 
 I have committed my changes in **commit
-[`55f641c`](https://github.com/glts/safer-spring-petclinic/commit/55f641cbf6d6cee7c809421e2863978da2370e78)**.
+[`33aaa27`](https://github.com/glts/safer-spring-petclinic/commit/33aaa2756489236c7fd3cb23932defd3a4a601f5)**.
 This commit is quite big. The annotation work we had to do on the entities was
 considerable: about 45 `@Nullable` annotations. The good news is that this was
 already the bulk of `@Nullable` annotations in this tutorial. Still, let’s take
@@ -130,9 +130,9 @@ a moment to understand what required so much work.
 The annotations we introduced all had to be placed on the attributes of database
 entities. The entities of the Pet Clinic follow the conventions of the [Java
 Persistence
-API](https://jcp.org/aboutJava/communityprocess/final/jsr338/index.html) (JPA).
-JPA is a venerable old spec heavily dependent on *mutable objects* whose fields
-are *null by default*.
+API](https://docs.oracle.com/javaee/7/tutorial/persistence-intro.htm) (JPA). JPA
+is a venerable old spec heavily dependent on *mutable objects* whose fields are
+*null by default*.
 
 ```java
 Pet pet = new Pet();
