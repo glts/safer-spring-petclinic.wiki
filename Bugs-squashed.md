@@ -40,9 +40,8 @@ After:
 ```
 
 The authors of this code got lazy when they chained these method calls. The two
-methods in question carry an `@Nullable` annotation, therefore their return
-values may be `null`. We fix the broken code by adding the necessary null
-checks.
+methods in question are annotated `@Nullable`, therefore their return values may
+be `null`. We fix the broken code by adding the necessary null checks.
 
 This is not an improvement to be too proud of – a better investment of time
 might have been to perform proper argument validation further up. From a wider
