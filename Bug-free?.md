@@ -32,7 +32,7 @@ In this tutorial, we ran the Nullness Checker on the Pet Clinic codebase and
 managed to resolve all the errors that were reported. What have we achieved by
 doing this?
 
-The promise of the Nullness Checker was that when no more errors are reported no
+The promise of the Nullness Checker was that when it reports no more errors, no
 `NullPointerException`s can occur at run-time. I think we can say that all the
 code changes we made we did make with confidence. In each instance the
 justification for suppressing an error seemed to be sound. On the face of it, we
