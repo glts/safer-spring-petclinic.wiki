@@ -42,10 +42,12 @@ Well, we know that in a JPA context an
 [`EntityManager`](http://docs.oracle.com/javaee/7/api/javax/persistence/EntityManager.html)
 annotated with
 [`@PersistenceContext`](http://docs.oracle.com/javaee/7/api/javax/persistence/PersistenceContext.html)
-is meant to be *injected* during application wiring at start-up. As long as the
-application is configured correctly, the application container ensures that `em`
-holds a reference to an `EntityManager` at run-time. Unfortunately, the Checker
-Framework can’t know this and there is no clean way of expressing it.
+is meant to be
+[*injected*](https://docs.oracle.com/javaee/7/tutorial/persistence-intro003.htm#JEETT00682)
+during application wiring at start-up. As long as the application is configured
+correctly, the application container ensures that `em` holds a reference to an
+`EntityManager` at run-time. Unfortunately, the Checker Framework can’t know
+this and there is no clean way of expressing it.
 
 In this case, suppressing the error is the best option. We use the JDK’s
 [`@SuppressWarnings`](http://docs.oracle.com/javase/8/docs/api/java/lang/SuppressWarnings.html)
