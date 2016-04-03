@@ -63,8 +63,7 @@ is part of the Nullness Checker):
 ```
 
 It is usually a good idea to add a comment about why an `@SuppressWarnings`
-annotation (or an `assert`, see in a minute) was thought appropriate in each
-instance.
+annotation (or an `assert`, see in a minute) is justified in each instance.
 
 I’ve made this change to all four injected `EntityManager` instances in the
 ninth **commit
