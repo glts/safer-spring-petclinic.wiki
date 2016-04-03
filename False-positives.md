@@ -60,6 +60,10 @@ is part of the Nullness Checker):
     private EntityManager em;
 ```
 
+It is usually a good idea to add a comment about why an `@SuppressWarnings`
+annotation (or an `assert`, see in a minute) was thought appropriate in each
+instance.
+
 I’ve made this change to all four injected `EntityManager` instances in the
 ninth **commit
 [`eba849f`](https://github.com/glts/safer-spring-petclinic/commit/eba849fd458f13349fe74fca963d161069fc7156)**.
