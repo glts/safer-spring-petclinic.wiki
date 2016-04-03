@@ -7,7 +7,7 @@ messages, and it will cut down our work considerably.
 ## Unannotated libraries
 
 The topmost errors are again in
-[`Owner`](https://github.com/glts/safer-spring-petclinic/blob/01d5c6b06b5ae874cc0f69e80e583a1088a495af/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L149-L155).
+[`Owner`](https://github.com/glts/safer-spring-petclinic/blob/62d3c6d37e3120ee51eaaa1af99d569e87a574cf/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L149-L155).
 The checker reports an error on almost every call to `ToStringCreator.append` in
 the following code.
 
@@ -84,11 +84,11 @@ here. This goes in the compiler configuration in the POM, just after the other
 ```
 
 I’ve committed this flag in my seventh **commit
-[`1209ed3`](https://github.com/glts/safer-spring-petclinic/commit/1209ed3345dd7651e2efab12ec087751d4884d22)**.
+[`5195081`](https://github.com/glts/safer-spring-petclinic/commit/51950817c42d686e06e702594bcf4b7741bc3418)**.
 
 I ask you to also ignore the Joda-Time library, which is responsible for two
 more errors. See the small follow-up **commit
-[`76f2ac6`](https://github.com/glts/safer-spring-petclinic/commit/76f2ac65aeec574ebeb26cac4287840a66d6688b)**.
+[`2787184`](https://github.com/glts/safer-spring-petclinic/commit/27871844b0a323e01405c306df28053067be392c)**.
 
 With this configuration-only change we’ve managed to cut the number of errors in
 half. See for yourself by running `mvn -Pchecker compile` and
