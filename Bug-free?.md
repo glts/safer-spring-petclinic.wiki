@@ -60,7 +60,7 @@ classes*](http://types.cs.washington.edu/checker-framework/current/checker-frame
 
 As a concrete example, one of the errors that `-AskipUses` hid is in this
 fragment from
-[`JdbcPetRowMapper.mapRow`](https://github.com/glts/safer-spring-petclinic/blob/9586c6c7c4f18b99cd1c8032d633e5a4635150a7/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRowMapper.java#L38):
+[`JdbcPetRowMapper.mapRow`](https://github.com/glts/safer-spring-petclinic/blob/0d6666b102e59579f1470339f7eda8e9e46cd7ec/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRowMapper.java#L38):
 
 ```java
         Date birthDate = rs.getDate("birth_date");
