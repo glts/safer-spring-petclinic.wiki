@@ -61,11 +61,11 @@ public class NamedEntity extends BaseEntity {
 ```
 
 Recall that the Checker Framework assumes that unannotated reference types are
-non-null by default. So, the ‘name’ field is really of type `@NonNull String` –
-but a field can only be `@NonNull` if it is initialised to some non-null value,
-and that doesn’t happen here. A `new NamedEntity()` will always have its `name`
-set to `null`. There’s no denying that `name` is `@Nullable`, and that is what
-we must declare:
+*non-null by default*. So, the ‘name’ field is really of type `@NonNull String`
+– but a field can only be `@NonNull` if it is initialised to some non-null
+value, and that doesn’t happen here. A `new NamedEntity()` will always have its
+`name` set to `null`. There’s no denying that `name` is `@Nullable`, and that is
+what we must declare:
 
 ```java
     @Column(name = "name")
