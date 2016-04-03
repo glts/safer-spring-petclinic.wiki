@@ -16,7 +16,7 @@ Let’s take a look.
 
 The first error is again in `NamedEntity`, and the suspicious code is in its
 [`toString`
-method](https://github.com/glts/safer-spring-petclinic/blob/55f641cbf6d6cee7c809421e2863978da2370e78/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L47):
+method](https://github.com/glts/safer-spring-petclinic/blob/33aaa2756489236c7fd3cb23932defd3a4a601f5/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java#L47):
 
 ```
 [ERROR] src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java:
@@ -61,12 +61,12 @@ method:
 
 As good citizens we should also verify the changed behaviour with a test. I have
 done so in my fifth **commit
-[`ac6f454`](https://github.com/glts/safer-spring-petclinic/commit/ac6f454c48572468136c0b0eb5916037163ffe63)**.
+[`c4068e0`](https://github.com/glts/safer-spring-petclinic/commit/c4068e07ea8704426c920bbc50df51fd24dc4d3b)**.
 
 ## And another
 
 The next error on the screen is in `Owner` on [line
-137](https://github.com/glts/safer-spring-petclinic/blob/ac6f454c48572468136c0b0eb5916037163ffe63/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L137):
+137](https://github.com/glts/safer-spring-petclinic/blob/c4068e07ea8704426c920bbc50df51fd24dc4d3b/src/main/java/org/springframework/samples/petclinic/model/Owner.java#L137):
 
 ```
 [ERROR] src/main/java/org/springframework/samples/petclinic/model/Owner.java:
@@ -93,7 +93,7 @@ The next error on the screen is in `Owner` on [line
 A textbook case of a possible null dereference. Clearly, if `pet.getName()` can
 return `null`, calling `toLowerCase` on it is unsafe. The obvious thing to do is
 to add a null check, and that is what I did in my sixth **commit
-[`01d5c6b`](https://github.com/glts/safer-spring-petclinic/commit/01d5c6b06b5ae874cc0f69e80e583a1088a495af)**
+[`62d3c6d`](https://github.com/glts/safer-spring-petclinic/commit/62d3c6d37e3120ee51eaaa1af99d569e87a574cf)**
 (again with a test):
 
 ```java
