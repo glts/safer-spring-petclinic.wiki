@@ -10,7 +10,7 @@ have basically two means: suppressing the errors, and assertions.
 
 Scanning over the remaining errors you’ll notice a few saying ‘the constructor
 does not initialise fields’. For example,
-[`JpaPetRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/76f2ac65aeec574ebeb26cac4287840a66d6688b/src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java#L38)
+[`JpaPetRepositoryImpl`](https://github.com/glts/safer-spring-petclinic/blob/27871844b0a323e01405c306df28053067be392c/src/main/java/org/springframework/samples/petclinic/repository/jpa/JpaPetRepositoryImpl.java#L38)
 appears not to initialise the `em` field.
 
 ```
@@ -62,7 +62,7 @@ is part of the Nullness Checker):
 
 I’ve made this change to all four injected `EntityManager` instances in the
 ninth **commit
-[`b5443b5`](https://github.com/glts/safer-spring-petclinic/commit/b5443b5b8f921739b53e9a604c7cc2b90d25253b)**.
+[`eba849f`](https://github.com/glts/safer-spring-petclinic/commit/eba849fd458f13349fe74fca963d161069fc7156)**.
 
 ## Using assertions
 
@@ -89,7 +89,7 @@ assume that assertions are enabled. (I also run all my JVMs with
 but that may be just me.)
 
 Let’s see how it works. Open `JdbcPetRepositoryImpl` on [line
-100](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L100).
+100](https://github.com/glts/safer-spring-petclinic/blob/eba849fd458f13349fe74fca963d161069fc7156/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcPetRepositoryImpl.java#L100).
 
 ```java
         try {
@@ -127,7 +127,7 @@ this fact about the code with `assert`:
 ```
 
 The error in `JdbcOwnerRepositoryImpl.loadPetsAndVisits` on [line
-112](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java#L112)
+112](https://github.com/glts/safer-spring-petclinic/blob/eba849fd458f13349fe74fca963d161069fc7156/src/main/java/org/springframework/samples/petclinic/repository/jdbc/JdbcOwnerRepositoryImpl.java#L112)
 is similar.
 
 ```java
@@ -158,7 +158,7 @@ confident that `getId` cannot ever return null:
 ```
 
 The final error in this batch is in `OwnerController` on [line
-90](https://github.com/glts/safer-spring-petclinic/blob/b5443b5b8f921739b53e9a604c7cc2b90d25253b/src/main/java/org/springframework/samples/petclinic/web/OwnerController.java#L90).
+90](https://github.com/glts/safer-spring-petclinic/blob/eba849fd458f13349fe74fca963d161069fc7156/src/main/java/org/springframework/samples/petclinic/web/OwnerController.java#L90).
 Blindingly obvious for us but the checker needs a little help.
 
 ```java
@@ -177,7 +177,7 @@ getters and setters. Once we’re past the `owner.getLastName() == null` guard a
 assertion that the last name is now not null is necessary.
 
 I have committed all this in the tenth **commit
-[da8d9aa](https://github.com/glts/safer-spring-petclinic/commit/da8d9aa69dd6e72257e0a836361268e797ed79b2)**.
+[4518957](https://github.com/glts/safer-spring-petclinic/commit/4518957082eee611acdac630b005e2b52b84820d)**.
 
 All that remains now is a couple of real bugs. Give it a try squashing them
 yourself or follow me to the discussion on the [[next page|Bugs-squashed]],
