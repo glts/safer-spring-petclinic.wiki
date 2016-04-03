@@ -73,10 +73,10 @@ the JSR 305 annotations are the closest thing to a standard that we have
 today and the Checker Framework understands them without trouble.
 
 The JSR 305 annotations have a nicer package name (`javax.annotation`) than the
-ones from the Checker Framework, but bear in my mind that they are less
-powerful. Only the Checker Framework annotations can be applied to the *use* of
-a type. The following, ‘a non-null List of nullable Strings’ cannot be expressed
-with the JSR 305 annotations.
+ones from the Checker Framework, but bear in mind that they are less powerful.
+Only the Checker Framework annotations can be applied to the *use* of a type.
+The following, ‘a non-null List of nullable Strings’ cannot be expressed with
+the JSR 305 annotations.
 
 ```java
 private @NonNull List<@Nullable String> list;
