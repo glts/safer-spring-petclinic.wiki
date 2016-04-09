@@ -73,9 +73,10 @@ checks the syntax and usage of strings representing regular expressions.
 @Regex String digitPattern = "\\d+";
 ```
 
-Provided that `@Regex` strings are all annotated properly, you get a *compile
-time* guarantee that no errors from mistaken regex syntax will arise at
-run-time.
+Provided that
+[`@Regex`](http://types.cs.washington.edu/checker-framework/current/api/org/checkerframework/checker/regex/qual/Regex.html)
+strings are all annotated properly, you get a *compile-time* guarantee that no
+errors from mistaken regex syntax will arise at run-time.
 
 The checker we are going to use is the [Nullness
 Checker](http://types.cs.washington.edu/checker-framework/current/checker-framework-manual.html#nullness-checker),
