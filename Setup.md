@@ -56,6 +56,11 @@ Open a browser at `http://localhost:9966/petclinic/`. This is the Pet Clinic.
 You can browse around a little to get familiar with the app. Hit Control-C to
 stop the server when you’re done.
 
+> **Note:** If you’re on Linux, you may encounter the occasional server error as
+> you explore the Pet Clinic. This is an unfortunate [known
+> issue](https://github.com/glts/safer-spring-petclinic/issues/1) but won’t
+> matter for the rest of the tutorial.
+
 ## JSR 305 annotations
 
 The annotations
